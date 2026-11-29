@@ -1,0 +1,144 @@
+---
+id: "ki-saas-churn-prognose"
+translationOf: "ai-for-saas-churn-risk-signals"
+title: "KI-Churn-Prognose im B2B-SaaS: Kündigungsrisiken vor der Verlängerung erkennen"
+authorName: "Josip Ledić"
+date: "2026-11-29"
+tags: ["SaaS", "Customer Success", "Churn-Prognose", "KI für kleine Unternehmen"]
+description: "Wie ein B2B-SaaS-Unternehmen mit KI gefährdete Kundenkonten Monate vor der Vertragsverlängerung erkennt, indem es Produktnutzung, Supporttickets, Gesprächsnotizen und Abrechnungsdaten zusammenführt. Mit der Net Revenue Retention von HubSpot, Freshworks, Braze, Sprout Social und Asana aus ihren aktuellen Geschäftsberichten, dem, was Customer-Success-Plattformen über ihre Preise veröffentlichen, und den Regeln der DSGVO zum Profiling."
+excerpt: "Wie ein B2B-SaaS-Unternehmen mit KI gefährdete Kundenkonten Monate vor der Vertragsverlängerung erkennt, indem es Produktnutzung, Supporttickets, Gesprächsnotizen und Abrechnungsdaten zusammenführt. Mit der Net Revenue Retention von HubSpot, Freshworks, Braze, Sprout Social und Asana aus ihren aktuellen Geschäftsberichten, dem, was Customer-Success-Plattformen über ihre Preise veröffentlichen, und den Regeln der DSGVO zum Profiling."
+---
+
+KI-Churn-Prognose heißt: Ein Modell liest, was Ihr Unternehmen ohnehin über ein Kundenkonto weiß (Logins und Funktionsnutzung, Supporttickets, Gesprächsnotizen, E-Mails, Rechnungen, Änderungen bei den Lizenzen), und zeigt dem Customer-Success-Team, welche Konten auf eine Kündigung zulaufen und warum. Und zwar so früh, dass noch Zeit zum Handeln bleibt. Für ein B2B-SaaS-Unternehmen mit einigen hundert bis einigen tausend Kunden liegt der Nutzen nicht in einem raffinierten Score, sondern darin, dass die Warnung 90 Tage vor der Verlängerung kommt und nicht erst mit der Kündigungsmail.
+
+Neu ist dabei der Text. Nutzungsdashboards gibt es seit Jahren, aber die Gründe, warum Kunden gehen, stehen meist in Worten da: „Wir legen Tools zusammen“, „unsere Ansprechpartnerin ist nicht mehr im Haus“, „der Export geht immer noch nicht“. Ein Sprachmodell kann diese Hinweise aus Tickets, Gesprächen und E-Mails herauslesen und neben die Zahlen legen.
+
+## Wie hoch die Retention bei börsennotierten SaaS-Anbietern ist
+
+Börsennotierte SaaS-Unternehmen müssen berichten, wie viel Umsatz sie mit Bestandskunden halten und ausbauen. Das sind die Net-Retention-Werte aus ihren aktuellen Jahresberichten bei der US-Börsenaufsicht SEC, gelesen am 29. November 2026. Ein Wert über 100 % heißt, dass Erweiterungen die Kündigungen und Herabstufungen ausgeglichen haben. Unter 100 % ist der Bestand geschrumpft.
+
+<Bars title="Net Revenue Retention im aktuellen Jahresbericht" unit="%" caption="Jedes Unternehmen definiert die Kennzahl etwas anders (ARR oder Abo-Umsatz, Stichtag oder Durchschnitt über zwölf Monate). Vergleichen Sie die Richtung, nicht die Nachkommastellen. Geschäftsjahre enden am 31.12.2025, bei Braze und Asana am 31.1.2026." source="Formulare 10-K, SEC EDGAR" href="https://www.sec.gov/edgar/search/" data={[
+  { label: "Braze, alle Kunden", value: 109, display: "109 %" },
+  { label: "Freshworks", value: 108, display: "108 %" },
+  { label: "HubSpot", value: 103.5, display: "103,5 %" },
+  { label: "Sprout Social", value: 100, display: "100 %", highlight: true },
+  { label: "Asana", value: 96, display: "96 %", highlight: true }
+]} />
+
+Die Berichte nennen auch, woher der Druck kommt. Bei [Braze](https://www.sec.gov/Archives/edgar/data/1676238/000167623826000013/brze-20260131.htm) fiel der Wert in drei Jahren von 117 % über 111 % auf 109 %, nach eigener Aussage vor allem wegen Kundenabgängen und Verlängerungen mit geringerem Abo-Umfang. [Sprout Social](https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm) meldet für 2025 100 % nach 104 % im Vorjahr, ohne die kleinen Kunden 102 %. [Asana](https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm) liegt bei 96 %, auch bei Kunden mit mehr als 100.000 $ Jahresumsatz. [Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) hat sich von 103 % auf 108 % verbessert und schreibt, dass Kunden mit Monatsverträgen, 13 % des ARR, schlechter gehalten werden als der Durchschnitt. [HubSpot](https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm) meldet 103,5 % bei durchschnittlich 11.414 $ Abo-Umsatz pro Kunde.
+
+Zwei Dinge lassen sich auf ein kleineres SaaS-Unternehmen übertragen. Herabstufungen zählen genauso wie Kündigungen: Wer mit der Hälfte der Lizenzen verlängert, ist zur Hälfte weg. Und kleine Kunden mit Monatsverträgen gehen am schnellsten, also genau die Gruppe, die kein Customer Success Manager von Hand im Blick behalten kann.
+
+## Warum der übliche Health Score das übersieht
+
+**Er zählt nur Klicks.** Ein Health Score aus Logins und Funktionsnutzung meldet ein Konto als gesund, bis zu dem Tag, an dem die Person geht, die sich immer eingeloggt hat.
+
+**Die Gründe stehen in Texten, die niemand zusammen liest.** Ein Ticket zu einer fehlenden Schnittstelle, ein Vertriebsgespräch, in dem der Einkauf nach einem günstigeren Tarif fragt, eine E-Mail mit neuer Rechnungsadresse nach einer Übernahme. Jedes liegt in einem anderen System. Zusammen sind sie die Warnung.
+
+**Ein CSM betreut zu viele Konten.** [Gainsight](https://www.gainsight.com/pricing/) bemisst seinen Essentials-Tarif mit 10 Nutzern und 100 Kunden pro Nutzer, Enterprise mit 20 Nutzern und je 200 Kunden. Bei 100 bis 200 Konten pro Person liest vor einer Verlängerung niemand jedes Ticket und jede Gesprächsnotiz.
+
+**Kleine Konten bekommen gar keine Aufmerksamkeit.** Konten unterhalb der Schwelle für einen festen Ansprechpartner verlängern oder kündigen, ohne dass jemand hinschaut, obwohl sich die Abwanderung, wie die Berichte oben zeigen, genau dort sammelt.
+
+## Was die KI-Schicht macht
+
+**Führt die Daten pro Konto zusammen.** Produktnutzung aus Ihrer Analytics oder Datenbank, Tickets aus Zendesk, Intercom oder HubSpot, Gesprächsnotizen aus Gong oder Ihrem Meeting-Tool, CRM-Felder, Rechnungen und Lizenzzahlen aus Stripe oder Chargebee, alles einem Konto zugeordnet.
+
+**Liest die Texte auf Risikogründe.** Jedes Ticket, jede Notiz und jede E-Mail wird markiert, etwa mit „Wettbewerber genannt“, „Budget oder Konsolidierung“, „Ansprechpartner geht“, „ungelöster Fehler“, „fehlende Funktion“, „Streit um Rechnung“ oder „Datenexport angefragt“. Jede Markierung verweist auf den Satz, aus dem sie stammt.
+
+**Vergleicht die Nutzung mit dem eigenen Normalwert.** Weniger aktive Nutzer pro Woche, eine Kernfunktion, die seit einem Monat niemand geöffnet hat, Lizenzen, die nach einer Umstrukturierung niemandem zugewiesen sind. Verglichen wird mit dem Konto selbst und mit ähnlichen Konten, nicht mit einem Durchschnitt über alle.
+
+**Schreibt eine Kurzbewertung.** Für jedes markierte Konto eine kurze Zusammenfassung für den CSM: was sich verändert hat, die Belege mit Links, Verlängerungsdatum und ARR und ein Vorschlag für den nächsten Schritt. Entscheiden tut der CSM.
+
+**Deckt auch die kleinen Konten ab.** Für Konten ohne festen Ansprechpartner stößt sie eine persönliche Nachfrage per E-Mail, einen Hinweis in der Anwendung oder ein Schulungsangebot an und gibt Konten mit hohem ARR oder einem Kündigungshinweis an einen Menschen weiter.
+
+**Lernt aus dem Ergebnis.** Jede Verlängerung, Herabstufung und Kündigung wird mit den Signalen davor abgeglichen. So sehen Sie, welche Signale bei Ihren Kunden wirklich auf eine Kündigung hindeuten und welche nur Rauschen sind.
+
+<Flow title="Von verstreuten Hinweisen zur geretteten Verlängerung" caption="Die KI führt zusammen und liest. Menschen sprechen mit dem Kunden und entscheiden über Angebote.">
+<Step title="Sammeln" who="KI" tone="ai" time="nachts">Nutzung, Tickets, Gesprächsnotizen, CRM-Felder und Abrechnung abgerufen und Konten zugeordnet.</Step>
+<Step title="Lesen" who="KI" tone="ai" time="nachts">Texte auf Risikogründe markiert, jede Markierung mit dem Quellsatz verknüpft.</Step>
+<Step title="Markieren" who="KI" tone="ai" time="wöchentlich">Konten nach Risiko und ARR sortiert, Verlängerungen in den nächsten 120 Tagen zuerst.</Step>
+<Step title="Zusammenfassen" who="KI" tone="ai" time="Minuten">Eine Seite pro markiertem Konto mit Belegen und Vorschlag für den nächsten Schritt.</Step>
+<Step title="Handeln" who="CSM" tone="human" time="Tage">Der CSM ruft an, löst das Hindernis oder holt Produkt oder Vertrieb dazu.</Step>
+<Step title="Prüfen" who="Leitung Customer Success" tone="human" time="monatlich">Ergebnisse mit den Signalen abgeglichen, Gewichte und Markierungen angepasst.</Step>
+</Flow>
+
+## Was Kaufen und Bauen kosten
+
+Keine der großen Customer-Success-Plattformen veröffentlicht einen Preis. Am 29. November 2026 verlangten [Gainsight](https://www.gainsight.com/pricing/), [Vitally](https://www.vitally.io/pricing), [Planhat](https://www.planhat.com/pricing) und [Custify](https://www.custify.com/pricing) alle eine Demo oder eine Preisanfrage. HubSpot bietet Health Scores im [Customer-Success-Workspace](https://knowledge.hubspot.com/customer-success/use-the-customer-success-workspace) von Service Hub Professional und Enterprise an. Das hilft, wenn Ihr Team ohnehin in HubSpot arbeitet.
+
+Eine Plattform lohnt sich, wenn fünf oder mehr Leute im Customer Success jeden Tag darin arbeiten. Vorher beantwortet ein kleinerer Aufbau auf den vorhandenen Daten oft zuerst die eigentliche Frage: Welche Signale sagen bei Ihrem Produkt eine Kündigung voraus?
+
+<Calc title="Überschlag: ein SaaS-Unternehmen mit 6 Mio. € ARR" caption="Alle Werte sind Annahmen zur Veranschaulichung. Setzen Sie Ihr eigenes ARR, Ihre Kündigungsquote und Ihre Verlängerungsdaten ein." rows={[
+  ["ARR (Annahme)", "6.000.000 €"],
+  ["Umsatzverlust durch Kündigungen und Herabstufungen pro Jahr (Annahme)", "10 %"],
+  ["Verlorenes ARR pro Jahr", "600.000 €"],
+  ["Anteil davon, der früh genug erkannt wird (Annahme)", "50 %"],
+  ["Anteil der erkannten Konten, die ein rechtzeitiges Gespräch hält (Annahme)", "20 %"]
+]} result={["Gehaltenes ARR pro Jahr in diesem Beispiel", "rund 60.000 €, jedes Jahr, in dem es hält"]} />
+
+Gehaltenes ARR summiert sich, weil das Konto im Jahr darauf wieder verlängert. Deshalb rechnen sich schon wenige gerettete Konten für ein paar Wochen Arbeit. Und deshalb lohnt es sich, die Quote ehrlich zu messen, statt dem Modell Verlängerungen gutzuschreiben, die ohnehin gekommen wären.
+
+## SaaS-Unternehmen haben die Daten und die Übung
+
+<Stats title="KI-Nutzung in Unternehmen der Programmierung und IT-Dienstleistungen, 2025" caption="Unternehmen mit 10 und mehr Beschäftigten in den Wirtschaftszweigen J62 und J63. Eurostat-Erhebung zur IKT-Nutzung in Unternehmen.">
+  <Stat value="34 %" label="der Unternehmen in Deutschland nutzten maschinelles Lernen für Datenanalysen (EU: 33 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="37 %" label="nutzten KI für Marketing oder Vertrieb (EU: 28 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="78 %" label="nutzten mindestens eine KI-Technologie (EU: 66 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+</Stats>
+
+Softwareunternehmen nutzen KI längst, aber vor allem in der Entwicklung. Die Daten für eine Churn-Prognose liegen in vier oder fünf Systemen verschiedener Teams, und so wird sie zum Projekt von niemandem. Eine schmale erste Version, von einer Person aufgebaut, die die Quellen verbindet und der Leitung Customer Success eine Liste von Konten mit Begründung zeigt, ist oft der Anfang.
+
+## Wo es schiefgeht
+
+<Callout title="Ein Risikowert ist ein Anlass für ein Gespräch, keine Entscheidung über den Kunden." tone="warning">
+Lassen Sie den Wert nicht von selbst Preise ändern, Support einschränken oder Rabatte auslösen. Zeigen Sie zu jeder Markierung die Belege, lassen Sie einen Menschen entscheiden, und messen Sie, ob die Gespräche das Ergebnis tatsächlich verändern.
+</Callout>
+
+**Nutzungsdaten sind personenbezogene Daten.** Logins und Funktionsnutzung gehören zu namentlich bekannten Nutzern beim Kunden. Eine Risikobewertung auf Kontoebene stützt sich meist auf das berechtigte Interesse nach Art. 6 Abs. 1 lit. f DSGVO. [Art. 21 DSGVO](https://dsgvo-gesetz.de/art-21-dsgvo/) gibt den Betroffenen ein Widerspruchsrecht gegen ein darauf gestütztes Profiling, und gegen Profiling zur Direktwerbung ein uneingeschränktes. Prüfen Sie, ob Datenschutzhinweise und Kundenverträge die Nutzung der Produktdaten für die Kundenbetreuung abdecken, und bleiben Sie, wo es geht, auf Kontoebene. Maßgeblich ist der Text der [DSGVO im Amtsblatt](https://data.europa.eu/eli/reg/2016/679/oj).
+
+**Menschen bleiben in der Entscheidung.** Nach [Art. 22 DSGVO](https://dsgvo-gesetz.de/art-22-dsgvo/) hat niemand eine ausschließlich automatisierte Entscheidung einschließlich Profiling hinzunehmen, die ihm gegenüber rechtliche Wirkung entfaltet oder ihn in ähnlicher Weise erheblich beeinträchtigt. Wenn ein CSM beschließt, einen Kunden anzurufen, ist das keine solche Entscheidung. Eine automatische Regel, die einen Vertrag ändert, könnte es sein.
+
+**Zusammenhang ist keine Ursache.** Konten, die nie eine Schnittstelle eingerichtet haben, kündigen häufiger. Das heißt nicht, dass ein Pflichttermin zur Einrichtung für alle hilft. Testen Sie Maßnahmen zuerst an einem Teil der markierten Konten.
+
+**Falsch zugeordnete Konten verderben alles.** Tickets von privaten E-Mail-Adressen, Tochtergesellschaften mit eigenen Verträgen, Wiederverkäufer. Stimmt die Zuordnung nicht, stimmt der Wert nicht. Die ersten Wochen gehen zum größten Teil in diese Arbeit.
+
+## Selbst bauen oder kaufen
+
+Kaufen Sie eine Customer-Success-Plattform, wenn Sie ein Team haben, das darin arbeiten wird, klare Abläufe und das Budget für einen Jahresvertrag. Bauen Sie zuerst eine kleinere Schicht, wenn Ihre Daten in Systemen liegen, die die Plattform schlecht anbindet, wenn Sie wissen wollen, welche Signale zählen, bevor Sie Health Scores einrichten, oder wenn Ihre Kündigungen vor allem bei kleinen Konten liegen, für die nie ein Plattformplatz bereitsteht. Die Schicht läuft neben Ihrem CRM und schreibt die Markierungen dorthin zurück. Ihr Team arbeitet also weiter, wo es schon arbeitet, und eine Plattform kann später darauf aufbauen.
+
+<Checklist title="So fangen Sie an" items={[
+  "Verlängerungen, Herabstufungen und Kündigungen der letzten 12 Monate mit ARR pro Konto exportieren",
+  "Produktnutzung, Tickets, Gesprächsnotizen und Abrechnung diesen Konten zuordnen und die Zuordnung bereinigen",
+  "Das Modell die Texte aus den 90 Tagen vor jeder Kündigung markieren lassen und mit verlängerten Konten vergleichen",
+  "Die fünf bis zehn Signale behalten, die beide Gruppen in Ihren Daten wirklich unterscheiden",
+  "Dem Team jede Woche eine Liste der Verlängerungen in den nächsten 120 Tagen mit Gründen und Belegen schicken",
+  "Festhalten, was bei jedem markierten Konto getan wurde, und nach einem Verlängerungszyklus die Quote prüfen"
+]} />
+
+## Fragen zur KI-Churn-Prognose
+
+### Was ist eine KI-Churn-Prognose im SaaS?
+
+Ein Modell schätzt, welche Kundenkonten wahrscheinlich kündigen oder herabstufen, auf Grundlage von Produktnutzung, Supporttickets, Gesprächsnotizen, E-Mails und Abrechnungsdaten. Sprachmodelle können dabei auch die schriftlichen Gründe lesen, etwa einen im Gespräch genannten Wettbewerber, und neben die Nutzungszahlen legen.
+
+### Welche Net Revenue Retention ist im B2B-SaaS gut?
+
+Das hängt von Zielgruppe und Vertragsgröße ab. In ihren aktuellen Jahresberichten meldeten Braze 109 %, Freshworks 108 %, HubSpot 103,5 %, Sprout Social 100 % und Asana 96 %. Wer an kleine Unternehmen mit Monatsverträgen verkauft, hält in der Regel weniger als Anbieter mit Jahresverträgen bei größeren Kunden.
+
+### Welche Daten sagen Kündigungen am besten voraus?
+
+In den meisten B2B-SaaS-Unternehmen sind es weniger aktive Nutzer als im eigenen Normal, ein ungelöster Fehler oder eine fehlende Funktion, die mehrfach angesprochen wurde, ein Ansprechpartner, der geht, und Gespräche über Preis oder Konsolidierung. Welche davon bei Ihrem Produkt zählen, zeigt erst der Vergleich gekündigter mit verlängerten Konten.
+
+### Ist eine Churn-Bewertung nach DSGVO erlaubt?
+
+In der Regel ja, auf Grundlage des berechtigten Interesses, wenn Sie die Nutzer informieren, ihr Widerspruchsrecht nach Art. 21 achten, die Daten auf das Nötige beschränken und Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung nach Art. 22 nicht vollautomatisch treffen. Eine Bewertung auf Kontoebene, die nur ein Gespräch anstößt, hält das Risiko gering.
+
+### Was kostet eine Customer-Success-Plattform?
+
+Gainsight, Vitally, Planhat und Custify nannten im November 2026 auf ihren Preisseiten keine Preise, sondern verwiesen auf Demo oder Angebot. HubSpot hat Health Scores in Service Hub Professional und Enterprise. Fragen Sie nach dem Preis pro Nutzer und pro betreutem Konto, denn die Plattformen bemessen ihre Tarife nach beidem.
+
+## Die Kündigung kommen sehen
+
+Die meisten Kündigungen im SaaS kündigen sich Wochen vorher an, nur nicht an einer Stelle. Führen Sie Nutzung, Tickets und Gespräche pro Konto zusammen, lassen Sie die KI lesen, und geben Sie Ihrem Team eine kurze Liste von Konten mit Begründung, solange noch Zeit ist zu helfen.
+
+Wenn Sie ein B2B-SaaS-Unternehmen führen und Verlängerungen Sie immer wieder überraschen, [schreiben Sie mir, welches CRM, welchen Helpdesk und welches Abrechnungssystem Sie nutzen und wie viele Konten Sie ungefähr haben](/de/kontakt?intent=improve). Ich schlage Ihnen einen kleinen ersten Schritt vor, schrittweise und mit klaren Regeln für Kundendaten. Die Supportseite derselben Daten steht bei der [KI-Ticket-Triage im SaaS-Support](/de/posts/ki-saas-support-ticket-triage), Fitnessstudios lösen ein ähnliches Problem mit [Kündigungen von Mitgliedern](/de/posts/ki-fitnessstudio-kuendigungen-vermeiden), und Versicherungsmakler beim [Jahresgespräch](/de/posts/ki-versicherungsmakler-jahresgespraech).

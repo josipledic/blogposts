@@ -1,0 +1,143 @@
+---
+id: "ai-for-saas-churn-risk-signals"
+title: "AI Churn Prediction for B2B SaaS: Spotting At-Risk Accounts Before the Renewal"
+authorName: "Josip Ledić"
+date: "2026-11-29"
+tags: ["SaaS", "Customer success", "Churn prediction", "AI for small business"]
+description: "How a B2B SaaS company can use AI to flag at-risk accounts months before renewal by combining product usage, support tickets, call notes and billing data, with the net revenue retention of HubSpot, Freshworks, Braze, Sprout Social and Asana from their latest annual reports, what customer success platforms publish about pricing, and the GDPR rules on profiling users."
+excerpt: "How a B2B SaaS company can use AI to flag at-risk accounts months before renewal by combining product usage, support tickets, call notes and billing data, with the net revenue retention of HubSpot, Freshworks, Braze, Sprout Social and Asana from their latest annual reports, what customer success platforms publish about pricing, and the GDPR rules on profiling users."
+---
+
+AI churn prediction means a model reads everything your company already knows about an account (logins and feature usage, support tickets, call notes, emails, invoices, seat changes) and tells the customer success team which accounts are drifting toward cancellation, and why, early enough to do something about it. For a B2B SaaS company with a few hundred to a few thousand customers, the value is not a clever score. It is that the warning arrives 90 days before the renewal instead of in the cancellation email.
+
+The part language models add is the text. Usage dashboards have existed for years, but the reasons customers leave are mostly written down: "we're consolidating tools", "our champion moved on", "the export is still broken". AI can read those signals across tickets, calls and emails and put them next to the numbers.
+
+## What retention looks like at public SaaS companies
+
+Public SaaS companies have to report how much revenue they keep and grow from existing customers. These are the net retention figures from their latest annual reports on file with the SEC, read on 29 November 2026. A figure above 100 % means expansion outweighed churn and downgrades; below 100 % means the existing base shrank.
+
+<Bars title="Net revenue retention in the latest annual report" unit="%" caption="Each company defines the metric slightly differently (ARR or subscription revenue, point in time or trailing average), so compare the direction, not the decimals. Fiscal years end 31 December 2025, except Braze and Asana (31 January 2026)." source="Company 10-K filings, SEC EDGAR" href="https://www.sec.gov/edgar/search/" data={[
+  { label: "Braze, all customers", value: 109, display: "109 %" },
+  { label: "Freshworks", value: 108, display: "108 %" },
+  { label: "HubSpot", value: 103.5, display: "103.5 %" },
+  { label: "Sprout Social", value: 100, display: "100 %", highlight: true },
+  { label: "Asana", value: 96, display: "96 %", highlight: true }
+]} />
+
+The filings also say where the pressure comes from. [Braze](https://www.sec.gov/Archives/edgar/data/1676238/000167623826000013/brze-20260131.htm) reports its rate fell from 117 % to 111 % to 109 % over three years, "primarily due to customer turnover and renewals at lower subscription levels". [Sprout Social](https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm) reports 100 % for 2025, down from 104 %, and 102 % without its SMB customers. [Asana](https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm) reports 96 % overall and 96 % for customers spending more than $100,000 a year. [Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) improved from 103 % to 108 %, and notes that customers on monthly contracts, 13 % of its ARR, retain worse than the average. [HubSpot](https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm) reports 103.5 %, with average subscription revenue of $11,414 per customer.
+
+Two lessons carry over to a smaller SaaS company. Downgrades count as much as cancellations: a customer who renews with half the seats is half churned. And small customers on monthly plans leave fastest, which is exactly the segment no customer success manager has time to watch by hand.
+
+## Why the usual health score misses it
+
+**It only counts clicks.** A health score built from logins and feature usage says an account is healthy right up to the day the champion who did all the logging in leaves the company.
+
+**The reasons are in text nobody reads together.** One ticket about a missing integration, a sales call where procurement asked about a cheaper tier, an email asking for an invoice to a new address after an acquisition. Each sits in a different tool; together they are the warning.
+
+**The CSM covers too many accounts.** [Gainsight's pricing page](https://www.gainsight.com/pricing/) sizes its Essentials plan at 10 full users with 100 customers per user, and Enterprise at 20 users with 200 customers each. At 100 to 200 accounts per person, nobody reads every ticket and call note before a renewal.
+
+**Small accounts get no attention at all.** Accounts below the threshold for a named CSM renew or cancel without anyone looking, even though, as the filings above show, that is where churn concentrates.
+
+## What the AI layer does
+
+**Joins the data per account.** Product usage from your analytics or database, tickets from Zendesk, Intercom or HubSpot, call notes from Gong or your meeting tool, CRM fields, invoices and seat counts from Stripe or Chargebee, all keyed to one account.
+
+**Reads the text for risk reasons.** Each ticket, call note and email is tagged for signals such as competitor mentioned, budget or consolidation, champion leaving, unresolved bug, missing feature, billing dispute, or a request for data export. Every tag links back to the sentence it came from.
+
+**Watches usage against the account's own normal.** A drop in weekly active users, a key feature nobody has opened for a month, seats unassigned after a reorg. It compares the account with itself and with similar accounts, not with a global average.
+
+**Writes the risk brief.** For each flagged account, a short summary for the CSM: what changed, the evidence with links, the renewal date and ARR, and a suggested next step. The CSM decides what to do.
+
+**Covers the long tail.** For accounts without a CSM, it triggers a check-in email from a person, an in-app prompt or a training offer, and escalates the ones with high ARR or a cancellation hint.
+
+**Learns from outcomes.** Every renewal, downgrade and cancellation is recorded against the signals that came before it, so you see which signals really predicted churn in your customer base and which were noise.
+
+<Flow title="From scattered signals to a renewal saved" caption="AI joins and reads. People talk to the customer and decide on offers.">
+<Step title="Collect" who="AI" tone="ai" time="nightly">Usage, tickets, call notes, CRM fields and billing pulled and matched to accounts.</Step>
+<Step title="Read" who="AI" tone="ai" time="nightly">Text tagged for risk reasons, each tag linked to the source sentence.</Step>
+<Step title="Flag" who="AI" tone="ai" time="weekly">Accounts ranked by risk and ARR; renewals in the next 120 days first.</Step>
+<Step title="Brief" who="AI" tone="ai" time="minutes">One-page summary per flagged account with evidence and a suggested next step.</Step>
+<Step title="Act" who="CSM" tone="human" time="days">CSM calls the customer, fixes the blocker or brings in product or sales.</Step>
+<Step title="Review" who="CS lead" tone="human" time="monthly">Outcomes checked against signals; weights and tags adjusted.</Step>
+</Flow>
+
+## What it costs to buy and to build
+
+None of the dedicated customer success platforms publishes a price. On 29 November 2026, [Gainsight](https://www.gainsight.com/pricing/), [Vitally](https://www.vitally.io/pricing), [Planhat](https://www.planhat.com/pricing) and [Custify](https://www.custify.com/pricing) all asked for a demo or a pricing request. HubSpot includes health scores in its [customer success workspace](https://knowledge.hubspot.com/customer-success/use-the-customer-success-workspace) on Service Hub Professional and Enterprise, which helps if your CSMs already live in HubSpot.
+
+A platform makes sense when you have a CS team of five or more who will work in it every day. Before that, a smaller build on the data you already have often answers the real question first: which signals predict churn for your product?
+
+<Calc title="Napkin math: a SaaS company with €6 million ARR" caption="All inputs are assumptions for illustration. Replace them with your own ARR, churn and renewal data." rows={[
+  ["ARR (assumption)", "€6,000,000"],
+  ["Gross revenue churn and downgrades a year (assumption)", "10 %"],
+  ["ARR lost a year", "€600,000"],
+  ["Share of that flagged early enough to act on (assumption)", "50 %"],
+  ["Share of flagged accounts saved by a timely conversation (assumption)", "20 %"]
+]} result={["ARR kept a year in this example", "about €60,000, every year it holds"]} />
+
+Kept ARR compounds, because the saved account renews again next year. That is why even a modest save rate pays for a few weeks of work, and why it matters to measure the save rate honestly rather than credit the model for renewals that would have happened anyway.
+
+## SaaS companies have the data and the habit
+
+<Stats title="AI use in EU computer programming and IT services enterprises, 2025" caption="Enterprises with 10 or more employees in NACE J62 and J63. Eurostat community survey on ICT usage in enterprises.">
+  <Stat value="33 %" label="used machine learning for data analysis (34 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="28 %" label="used AI for marketing or sales (37 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="66 %" label="used at least one AI technology (78 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+</Stats>
+
+Software companies already use AI, but mostly in engineering. The data for churn prediction sits in four or five tools owned by different teams, so it becomes nobody's project. A narrow first version, built by one person who connects the sources and shows the CS lead a list of accounts with reasons, is often what gets it started.
+
+## Where it goes wrong
+
+<Callout title="A risk score is a reason to talk to a customer, not a decision about them." tone="warning">
+Do not let the score change prices, cut off support or trigger retention discounts on its own. Show the evidence behind every flag, let a person decide, and measure whether the conversations actually change outcomes.
+</Callout>
+
+**Usage data is personal data.** Logins and feature usage are tied to named users at your customer. Account-level risk scoring usually rests on legitimate interest under GDPR Article 6(1)(f), and [Article 21](https://gdpr-info.eu/art-21-gdpr/) gives those users a right to object to profiling based on it, and an absolute right to object to profiling for direct marketing. Check that your privacy notice and customer contracts cover using product usage for account management, and keep the analysis at account level where you can. The binding text is the [GDPR in the Official Journal](https://data.europa.eu/eli/reg/2016/679/oj).
+
+**Keep people in the decision.** [Article 22 GDPR](https://gdpr-info.eu/art-22-gdpr/) gives individuals the right not to be subject to a decision based solely on automated processing, including profiling, that has legal or similarly significant effects. A CSM deciding to call an account is not that; an automated rule that changes a contract could be.
+
+**Correlation is not a cause.** Accounts that never set up an integration churn more, but forcing every account through an integration call may not help. Test interventions on part of the at-risk list before rolling them out.
+
+**Bad account matching ruins everything.** Tickets from personal email addresses, subsidiaries with separate contracts, resellers. If the join is wrong, the score is wrong. Most of the first weeks go into getting this right.
+
+## Build or buy
+
+Buy a customer success platform when you have a CS team that will live in it, a clear playbook and the budget for an annual contract. Build a smaller layer first when your data is scattered across tools the platform does not integrate well with, when you want to know which signals matter before you configure health scores, or when your churn sits in small accounts that no platform seat will ever cover. The build runs next to your CRM and writes the flags back into it, so CSMs keep working where they already work, and it can feed a platform later.
+
+<Checklist title="How to start" items={[
+  "Export the last 12 months of renewals, downgrades and cancellations with ARR per account",
+  "Join product usage, tickets, call notes and billing to those accounts and fix the matching",
+  "Let the model tag the text from the 90 days before each cancellation and compare with accounts that renewed",
+  "Keep the five to ten signals that really separate the two groups in your data",
+  "Send CSMs a weekly list of renewals in the next 120 days with risk reasons and evidence",
+  "Record what was done for each flagged account and check save rates after one renewal cycle"
+]} />
+
+## Questions about AI churn prediction
+
+### What is AI churn prediction in SaaS?
+
+It is the use of a model to estimate which customer accounts are likely to cancel or downgrade, based on product usage, support tickets, call notes, emails and billing data. Language models add the ability to read the written reasons, such as a competitor mentioned on a call, next to the usage numbers.
+
+### What is a good net revenue retention for B2B SaaS?
+
+It depends on your segment and contract size. In their latest annual reports, Braze reported 109 %, Freshworks 108 %, HubSpot 103.5 %, Sprout Social 100 % and Asana 96 %. Companies selling to small businesses on monthly plans usually see lower retention than those selling annual contracts to larger customers.
+
+### Which data predicts churn best?
+
+In most B2B SaaS companies, a drop in active users against the account's own normal, an unresolved bug or missing feature raised more than once, a departing champion and price or consolidation talk in calls are strong signals. Which ones matter for your product only shows when you compare accounts that left with accounts that renewed.
+
+### Is churn scoring allowed under GDPR?
+
+Usually yes, on the basis of legitimate interest, as long as you inform users, respect their right to object under Article 21, minimise the data and keep decisions with legal or similarly significant effects out of fully automated processing under Article 22. Scoring at account level and using the score only to prompt a conversation keeps the risk low.
+
+### How much does a customer success platform cost?
+
+Gainsight, Vitally, Planhat and Custify did not publish prices on their pricing pages in November 2026; all ask for a demo or quote. HubSpot includes health scores in Service Hub Professional and Enterprise. Ask for the price per user and per managed account, because platforms size plans by both.
+
+## See the cancellation coming
+
+Most SaaS churn is visible weeks before the cancellation, just not in one place. Join the usage, the tickets and the conversations per account, let AI read them, and give your CSMs a short list of accounts with reasons while there is still time to help.
+
+If you run a B2B SaaS company and renewals keep surprising you, [tell me which CRM, helpdesk and billing tool you use and roughly how many accounts you have](/contact?intent=improve). I'll suggest a first step that fits your data. The support side of the same data is in [AI ticket triage for SaaS support teams](/posts/ai-for-saas-support-ticket-triage), gyms solve a similar problem with [member attendance](/posts/ai-for-gyms-member-retention), and insurance brokers with [policy renewals](/posts/ai-for-insurance-brokers-renewals).
