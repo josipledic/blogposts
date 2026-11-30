@@ -1,0 +1,154 @@
+---
+id: "ki-saas-vertrieb-gespraechsnotizen-crm"
+translationOf: "ai-for-saas-sales-call-notes-crm"
+title: "KI-Gesprächsnotizen im SaaS-Vertrieb: Das CRM aktuell halten, ohne dem Team hinterherzulaufen"
+authorName: "Josip Ledić"
+date: "2026-11-30"
+tags: ["SaaS", "Vertrieb", "CRM", "KI für kleine Unternehmen"]
+description: "Wie ein B2B-SaaS-Vertrieb mit KI aus Gesprächsmitschriften CRM-Einträge entwirft (nächster Schritt, Phase, Abschlussdatum, Risiken), die der Vertriebler in einer Minute freigibt. Mit den Vertriebs- und Marketingkosten börsennotierter SaaS-Anbieter aus ihren Jahresberichten, den Preisen von KI-Notiztools und den Regeln zu Gesprächsaufzeichnung, Betriebsrat und KI-Verordnung."
+excerpt: "Wie ein B2B-SaaS-Vertrieb mit KI aus Gesprächsmitschriften CRM-Einträge entwirft (nächster Schritt, Phase, Abschlussdatum, Risiken), die der Vertriebler in einer Minute freigibt. Mit den Vertriebs- und Marketingkosten börsennotierter SaaS-Anbieter aus ihren Jahresberichten, den Preisen von KI-Notiztools und den Regeln zu Gesprächsaufzeichnung, Betriebsrat und KI-Verordnung."
+---
+
+KI-Gesprächsnotizen im Vertrieb heißt: Ein Modell liest die Mitschrift eines Kundengesprächs und entwirft den CRM-Eintrag, den sonst jemand von Hand tippt. Was der Kunde gesagt hat, der nächste Schritt mit Datum, die Phase der Verkaufschance, das voraussichtliche Abschlussdatum, wer noch mitentscheidet und was den Abschluss gefährden könnte. Die Vertriebsmitarbeiterin prüft den Entwurf, korrigiert eine Zeile und gibt ihn frei. Für ein B2B-SaaS-Unternehmen mit einer Handvoll Account Executives liegt der Nutzen nicht in einer schöneren Zusammenfassung, sondern in einer Pipeline, auf die sich Geschäftsführung, Vertriebsleitung und Customer Success verlassen können, ohne freitags Einträge einzufordern.
+
+Mitschriften sind inzwischen günstig. Die eigentliche Arbeit liegt im letzten Schritt: das Gesagte sauber auf Ihre CRM-Felder und Ihren Vertriebsprozess abzubilden, und zwar so, dass Ihr Team es annimmt.
+
+## Was Vertrieb bei börsennotierten SaaS-Anbietern kostet
+
+Börsennotierte SaaS-Unternehmen weisen aus, wie viel sie für Vertrieb und Marketing ausgeben. Das sind die Werte aus ihren aktuellen Jahresberichten bei der US-Börsenaufsicht SEC, als Anteil am Umsatz, gelesen am 30. November 2026.
+
+<Bars title="Vertriebs- und Marketingkosten in Prozent des Umsatzes, letztes Geschäftsjahr" unit="%" caption="Geschäftsjahre enden am 31.12.2025, bei Braze und Asana am 31.1.2026. Enthalten sind Gehälter und Provisionen, Marketingprogramme und anteilige Gemeinkosten." source="Formulare 10-K, SEC EDGAR" href="https://www.sec.gov/edgar/search/" data={[
+  { label: "Asana", value: 51.5, display: "51,5 %" },
+  { label: "Freshworks", value: 47.1, display: "47,1 %" },
+  { label: "Braze", value: 44.3, display: "44,3 %" },
+  { label: "HubSpot", value: 44.1, display: "44,1 %", highlight: true },
+  { label: "Sprout Social", value: 41.6, display: "41,6 %" }
+]} />
+
+[HubSpot](https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm) hat 2025 bei 3,13 Milliarden $ Umsatz 1,38 Milliarden $ für Vertrieb und Marketing ausgegeben. Bei [Asana](https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm) waren es 407 von 791 Millionen $, bei [Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) 395 von 839 Millionen $, bei [Braze](https://www.sec.gov/Archives/edgar/data/1676238/000167623826000013/brze-20260131.htm) 327 von 738 Millionen $ und bei [Sprout Social](https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm) 191 von 458 Millionen $. Alle fünf lagen anteilig unter dem Vorjahr.
+
+Ein kleineres SaaS-Unternehmen gibt selten anteilig weniger aus. Der Vertrieb ist nach der Entwicklung der größte Kostenblock, und der größte Teil davon ist Arbeitszeit. Jede Stunde, die ein Account Executive mit Gesprächsprotokollen und Feldpflege verbringt, fehlt im Verkauf.
+
+## Warum das CRM nie aktuell ist
+
+**Notizen entstehen zuletzt oder gar nicht.** Nach mehreren Terminen am Stück steht im CRM „gutes Gespräch, nächste Woche nachfassen“. Der Einwand zum SSO-Preis, der Name der neuen Ansprechpartnerin im Einkauf und der erwähnte Wettbewerber gehen verloren.
+
+**Felder entfernen sich von der Wirklichkeit.** Abschlussdaten rutschen Monat für Monat nach hinten, die Phase bleibt beim Stand des Erstgesprächs, der Betrag ist der Listenpreis, über den nie gesprochen wurde.
+
+**Alle anderen hängen davon ab.** Forecast, Bericht an die Gesellschafter, Übergabe an Customer Success und die Auswertung verlorener Deals für das Produktteam lesen dieselben Felder.
+
+**Mehr Disziplin einzufordern hilft wenig.** Erinnerungen und Pflichtfelder liefern Daten, die vollständig und trotzdem falsch sind.
+
+## Was die KI übernimmt
+
+**Gespräch erfassen.** Ein Aufzeichnungsdienst nimmt an Videocalls teil oder liest aus der Telefonanlage, nachdem die Aufzeichnung zu Beginn angekündigt wurde. Mitschrift und Sprecher landen an einer Stelle.
+
+**CRM-Eintrag entwerfen.** Das Modell füllt die Felder, auf die es ankommt: Zusammenfassung, Probleme in den Worten des Kunden, nächster Schritt mit Verantwortlichem und Datum, Phase, Abschlussdatum, Betrag, falls besprochen, Beteiligte und ihre Rolle, genannte Wettbewerber, Risiken. Jedes Feld verweist auf die Stelle im Gespräch, aus der es stammt.
+
+**Mit Ihrem Prozess abgleichen.** Wenn Sie nach MEDDICC, BANT oder einer eigenen Checkliste verkaufen, markiert es, was noch offen ist, etwa dass nach dem dritten Termin noch kein Budgetverantwortlicher genannt wurde.
+
+**Freigabe einholen.** Der Entwurf kommt in Slack, Teams oder direkt im CRM an. Der Vertriebler übernimmt, ändert oder verwirft jede Änderung. Nichts überschreibt das CRM, ohne dass ein Mensch es gesehen hat.
+
+**Nachfass-Mail entwerfen.** Getrennt vom CRM-Eintrag, damit nie eine Zusage beim Kunden landet, die niemand gemacht hat.
+
+**Den Rest des Unternehmens versorgen.** Zusammenfassungen für die Pipeline-Runde, eine Übergabe an Customer Success, Funktionswünsche mit Schlagwort für das Produktteam und Gründe für verlorene Deals, die mehr sagen als „Preis“.
+
+<Flow title="Vom Gespräch zum sauberen CRM-Eintrag" caption="Die KI entwirft. Der Vertriebler gibt jede Änderung frei, bevor sie ins CRM geht.">
+<Step title="Aufzeichnen" who="Aufzeichnung" tone="ai" time="im Gespräch">Mitschrift mit Sprechern, nach angekündigter Einwilligung.</Step>
+<Step title="Entwerfen" who="KI" tone="ai" time="Minuten">Zusammenfassung, Felder, nächster Schritt und Risiken passend zum CRM, jeweils mit Fundstelle.</Step>
+<Step title="Abgleichen" who="KI" tone="ai" time="Sekunden">Lücken gegenüber dem Vertriebsprozess markiert.</Step>
+<Step title="Freigeben" who="Vertrieb" tone="human" time="1 bis 2 Minuten">Änderungen übernommen oder korrigiert, CRM aktualisiert.</Step>
+<Step title="Nachfassen" who="Vertrieb" tone="human" time="am selben Tag">Mail-Entwurf geprüft und selbst verschickt.</Step>
+<Step title="Besprechen" who="Vertriebsleitung" tone="human" time="wöchentlich">Pipeline-Runde auf Basis freigegebener Einträge statt aus dem Gedächtnis.</Step>
+</Flow>
+
+## Was die Werkzeuge kosten
+
+Notiztools, die ins CRM schreiben, sind pro Lizenz günstig. Das sind die Listenpreise am 30. November 2026 bei jährlicher Abrechnung, in US-Dollar:
+
+| Werkzeug | Tarif | Preis pro Lizenz und Monat | CRM-Anbindung |
+|---|---|---|---|
+| [Fireflies](https://fireflies.ai/pricing) | Business | 19 $ | CRM unter den Integrationen |
+| [Fathom](https://www.fathom.ai/pricing) | Business | 25 $, mindestens zwei Nutzer | Unbegrenzt viele Nutzer mit CRM-Anbindung |
+| [Avoma](https://www.avoma.com/pricing) | Startup | 19 $ pro aufzeichnender Lizenz | Speichert Notizen automatisch am CRM-Datensatz |
+| [Avoma](https://www.avoma.com/pricing) | Zusatzmodul Revenue Intelligence | 29 $ | Felder in beide Richtungen, Warnungen zu Deal-Risiken |
+| [Gong](https://www.gong.io/pricing) | Nicht veröffentlicht | Lizenz pro Nutzer plus Plattformgebühr | Individuelles Angebot |
+
+Die fertigen Tools sind gut bei Mitschrift und Zusammenfassung. Für ein kleineres SaaS-Team fehlt oft das letzte Stück: Ihre eigenen Felder, Ihre Phasendefinitionen, Ihre Produktnamen, der richtige Datensatz (Verkaufschance, Firma oder Kontakt) und ein Freigabeschritt, den Ihr Team wirklich nutzt. Das sind einige Wochen Konfiguration und Anbindung auf dem Aufzeichnungsdienst Ihrer Wahl, keine neue Plattform.
+
+<Calc title="Überschlag: ein SaaS-Vertrieb mit acht Account Executives" caption="Alle Werte sind Annahmen zur Veranschaulichung. Setzen Sie Ihre eigene Teamgröße, Gesprächszahl und Zeit pro Eintrag ein." rows={[
+  ["Account Executives (Annahme)", "8"],
+  ["Kundengespräche pro Person und Woche (Annahme)", "12"],
+  ["Minuten für Notizen und CRM-Pflege pro Gespräch heute (Annahme)", "10"],
+  ["Minuten pro Gespräch mit KI-Entwurf zur Freigabe (Annahme)", "2"],
+  ["Gesparte Stunden pro Woche im Team", "etwa 13"]
+]} result={["Gewonnene Verkaufszeit im Jahr", "etwa 600 Stunden, rund ein Drittel einer Stelle"]} />
+
+Die Zeit ist der kleinere Gewinn. Der größere ist ein Forecast, der auf dem beruht, was Kunden gesagt haben, nicht auf dem, was jemand einzutragen daran gedacht hat.
+
+## Die Bausteine sind in der Branche schon im Einsatz
+
+<Stats title="KI-Nutzung in Unternehmen der Softwareentwicklung und IT-Dienstleistung, 2025" caption="Unternehmen ab 10 Beschäftigten in den Wirtschaftszweigen J62 und J63, Anteil an allen Unternehmen der Branche. Eurostat, Erhebung zur IKT-Nutzung in Unternehmen.">
+  <Stat value="38 %" label="nutzten in Deutschland Spracherkennung (EU 29 %), gegenüber 11 % in der gesamten gewerblichen Wirtschaft" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="47 %" label="nutzten in Deutschland KI zur Analyse geschriebener Sprache (EU 44 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="37 %" label="nutzten in Deutschland KI für Marketing oder Vertrieb (EU 28 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+</Stats>
+
+Softwareunternehmen sind bei Spracherkennung und Textanalyse anderen Branchen weit voraus. Was meist fehlt, ist nicht das Werkzeug, sondern die Verbindung zwischen Mitschrift und den CRM-Feldern, aus denen der Forecast entsteht.
+
+## Wo es schiefgeht
+
+<Callout title="Das Modell ändert nie selbst eine Verkaufschance." tone="warning">
+Ein falsches Abschlussdatum oder eine falsche Phase, still ins CRM geschrieben, ist schlimmer als ein leeres Feld, weil man ihm vertraut. Jede Änderung geht über den Vertriebler, und jedes Feld zeigt das Zitat, aus dem es stammt.
+</Callout>
+
+**Aufzeichnen nur mit Einwilligung.** Wer unbefugt das nichtöffentlich gesprochene Wort eines anderen aufnimmt, macht sich nach [§ 201 StGB](https://www.gesetze-im-internet.de/stgb/__201.html) strafbar. Kündigen Sie die Aufzeichnung zu Beginn jedes Gesprächs an, lassen Sie dem Kunden die Wahl, und informieren Sie nach [Art. 13 DSGVO](https://dsgvo-gesetz.de/art-13-dsgvo/).
+
+**Keine Emotionserkennung bei Mitarbeitenden.** Die KI-Verordnung verbietet seit Februar 2025 in [Art. 5 Abs. 1 Buchst. f](https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-5) KI-Systeme, die am Arbeitsplatz Emotionen von Menschen ableiten, außer aus medizinischen oder Sicherheitsgründen. Manche Gesprächsanalyse-Tools bieten Stimmungs- oder Emotionsauswertungen an. Alles, was Emotionen aus den Stimmen Ihrer Beschäftigten liest, bleibt ausgeschaltet.
+
+**Der Betriebsrat redet mit.** Nach [§ 87 Abs. 1 Nr. 6 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html) bestimmt der Betriebsrat bei technischen Einrichtungen mit, die dazu bestimmt sind, Verhalten oder Leistung der Arbeitnehmer zu überwachen. Gesprächsaufzeichnung und Auswertungen wie Redeanteile fallen in aller Regel darunter. Klären Sie Zweck und Grenzen in einer Betriebsvereinbarung, bevor es losgeht.
+
+**Fachbegriffe stören die Mitschrift.** Produktnamen, Tarife und Integrationen werden oft falsch verstanden. Geben Sie Spracherkennung und Modell Ihr Glossar mit, und prüfen Sie die Entwürfe der ersten Wochen genau.
+
+**Falscher Datensatz.** Gespräche mit mehreren Kontakten verschiedener Firmen, mit Partnern oder Wiederverkäufern landen ohne saubere Zuordnung bei der falschen Verkaufschance. Hier steckt der größte Teil der Arbeit.
+
+## Selbst bauen oder kaufen
+
+Eine Plattform für Gesprächsanalyse lohnt sich ab etwa 15 Personen im Vertrieb, mit jemandem, der die Coaching-Funktionen tatsächlich nutzt, und mit Budget für eine Plattformgebühr. Mit einem kleineren Team fangen Sie besser mit einem günstigen Aufzeichnungsdienst an und bauen den Teil, der zu Ihnen gehört: die Zuordnung zu Ihren CRM-Feldern, die Freigabe und die Übergaben an Customer Success und Produkt. Den Aufzeichnungsdienst können Sie später wechseln, ohne diese Arbeit zu verlieren.
+
+<Checklist title="So fangen Sie an" items={[
+  "Die acht bis zwölf CRM-Felder aufschreiben, von denen Forecast und Übergaben wirklich abhängen",
+  "Einen Satz zur Einwilligung für Gespräche festlegen und, falls vorhanden, zuerst mit dem Betriebsrat sprechen",
+  "Einen Aufzeichnungsdienst mit API-Export wählen und an zehn echten Gesprächen mit Ihrem Glossar testen",
+  "Zwei Wochen lang nur Entwürfe erzeugen, nichts schreiben, und mit den Einträgen des Teams vergleichen",
+  "Die Freigabe in Slack oder Teams für zwei Personen einschalten, danach für das ganze Team",
+  "Nach einem Quartal Forecast-Genauigkeit und Zeit bis zur Nachfass-Mail vorher und nachher vergleichen"
+]} />
+
+## Fragen zu KI-Gesprächsnotizen im Vertrieb
+
+### Kann KI das CRM nach einem Verkaufsgespräch aktualisieren?
+
+Ja. Ein Modell liest die Gesprächsmitschrift und entwirft Änderungen an Verkaufschance, Firma und Kontakt, etwa nächster Schritt, Phase, Abschlussdatum, Beteiligte und Risiken. Sicher ist der Aufbau, wenn der Vertriebler jede Änderung freigibt, bevor sie gespeichert wird, und jedes Feld auf die Stelle im Gespräch verweist.
+
+### Darf man Verkaufsgespräche in Deutschland aufzeichnen?
+
+Nur mit Einwilligung der Beteiligten. Wer das nichtöffentlich gesprochene Wort eines anderen unbefugt aufnimmt, macht sich nach § 201 StGB strafbar. Kündigen Sie die Aufzeichnung zu Beginn an, bieten Sie an, sie abzuschalten, und informieren Sie nach Art. 13 DSGVO. Gibt es einen Betriebsrat, braucht die Aufzeichnung und Auswertung in der Regel dessen Zustimmung nach § 87 Abs. 1 Nr. 6 BetrVG.
+
+### Was kosten KI-Notiztools für den Vertrieb?
+
+Am 30. November 2026 kostete Fireflies Business 19 $ und Fathom Business 25 $ pro Nutzer und Monat (mindestens zwei Nutzer), jeweils bei jährlicher Abrechnung. Avoma verlangte 19 $ pro aufzeichnender Lizenz und 29 $ pro Lizenz für das Zusatzmodul mit Feldaktualisierung in beide Richtungen. Gong veröffentlicht keine Preise und kalkuliert eine Lizenz pro Nutzer plus Plattformgebühr.
+
+### Ist Stimmungsanalyse in Vertriebsgesprächen erlaubt?
+
+Systeme, die am Arbeitsplatz Emotionen von Menschen ableiten, sind nach Art. 5 Abs. 1 Buchst. f der KI-Verordnung seit Februar 2025 verboten, außer aus medizinischen oder Sicherheitsgründen. Für die eigenen Vertriebsmitarbeitenden sollten solche Funktionen deshalb ausgeschaltet bleiben.
+
+### Brauche ich dafür Gong?
+
+Nein. Große Plattformen für Gesprächsanalyse bringen Coaching, Auswertungen und Forecasting für große Vertriebsteams. Für ein Team mit wenigen Account Executives reichen ein günstiger Aufzeichnungsdienst und eine kleine Anbindung, die Mitschriften auf Ihre CRM-Felder abbildet und Änderungen zur Freigabe vorlegt.
+
+## Ein CRM, das zeigt, was Kunden gesagt haben
+
+Ihre Kunden sagen Ihrem Vertrieb schon alles, was der Forecast braucht. Zeichnen Sie es mit Einwilligung auf, lassen Sie die KI den Eintrag in der Sprache Ihres CRM entwerfen, und lassen Sie den Vertriebler ihn in einer Minute freigeben. Die Pipeline wird besser, ohne eine weitere Erinnerung, Felder zu pflegen.
+
+Wenn Sie ein B2B-SaaS-Unternehmen führen und Ihr CRM nie zu dem passt, was in den Gesprächen passiert ist, [schreiben Sie mir, welches CRM und welche Gesprächstools Sie nutzen und wie viele Personen verkaufen](/de/kontakt?intent=improve). Ich schlage Ihnen einen kleinen ersten Schritt vor, schrittweise und mit klaren Regeln für Kundendaten und Betriebsrat. Dieselben Gesprächsnotizen helfen bei der [KI-Churn-Prognose im B2B-SaaS](/de/posts/ki-saas-churn-prognose), die Supportseite steht bei der [KI-Ticket-Triage im SaaS-Support](/de/posts/ki-saas-support-ticket-triage), und Makler lösen ein ähnliches Nachfassproblem bei [Interessentenanfragen](/de/posts/ki-makler-interessenten-nachfassen).
