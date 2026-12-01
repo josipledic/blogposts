@@ -1,0 +1,152 @@
+---
+id: "ai-for-saas-product-feedback-feature-requests"
+title: "AI for SaaS Product Feedback: Sorting Feature Requests by Theme and Revenue"
+authorName: "Josip Ledić"
+date: "2026-12-01"
+tags: ["SaaS", "Product management", "Customer feedback", "AI for small business"]
+description: "How a B2B SaaS product team can use AI to pull feature requests out of support tickets, sales calls and churn notes, merge duplicates into themes and weight each theme by the revenue of the accounts asking, with what public SaaS companies spend on research and development according to their annual reports, what feedback tools charge, and the GDPR rules that apply to customer feedback."
+excerpt: "How a B2B SaaS product team can use AI to pull feature requests out of support tickets, sales calls and churn notes, merge duplicates into themes and weight each theme by the revenue of the accounts asking, with what public SaaS companies spend on research and development according to their annual reports, what feedback tools charge, and the GDPR rules that apply to customer feedback."
+---
+
+AI product feedback analysis means a model reads what customers already tell you in support tickets, sales calls, churn surveys and community posts, picks out every feature request and complaint about the product, merges the duplicates into themes, and attaches the accounts and revenue behind each theme. The product manager gets a short list that says "SSO for Azure AD: 14 accounts, about 180,000 in ARR, three of them in renewal next quarter" instead of a board of 600 cards nobody has read. The decisions stay with the product team. The model only does the reading and counting nobody has time for.
+
+The requests are not missing. They are spread across five tools and written in fifty different ways.
+
+## What product work costs at public SaaS companies
+
+Engineering time is the most expensive thing a SaaS company spends, after selling. These are the research and development expenses from the latest annual reports filed with the SEC, as a share of revenue, read on 1 December 2026.
+
+<Bars title="Research and development expense as a share of revenue, latest fiscal year" unit="%" caption="Fiscal years end 31 December 2025, except Asana and Braze (31 January 2026). Research and development covers engineering, product and design staff and related costs." source="Company 10-K filings, SEC EDGAR" href="https://www.sec.gov/edgar/search/" data={[
+  { label: "Asana", value: 38.1, display: "38.1 %" },
+  { label: "HubSpot", value: 28.9, display: "28.9 %", highlight: true },
+  { label: "Braze", value: 22.6, display: "22.6 %" },
+  { label: "Sprout Social", value: 22.1, display: "22.1 %" },
+  { label: "Freshworks", value: 19.5, display: "19.5 %" }
+]} />
+
+[HubSpot](https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm) spent $906 million on research and development in 2025 on revenue of $3.13 billion. [Asana](https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm) spent $301 million of $791 million, [Braze](https://www.sec.gov/Archives/edgar/data/1676238/000167623826000013/brze-20260131.htm) $167 million of $738 million, [Sprout Social](https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm) $101 million of $458 million and [Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) $163 million of $839 million.
+
+A smaller SaaS company usually spends a larger share, because the product is still being built. Every sprint spent on a feature only one loud customer wanted is a big part of that budget. Knowing which requests come from many paying accounts is one of the cheapest ways to spend it better.
+
+## Why feature requests get lost
+
+**They arrive everywhere.** A support ticket ends with "would be great if you could export to Excel". A prospect on a sales call asks about SSO. A churned customer writes "missing integrations" in the cancellation form. Each lands in a different tool.
+
+**The same request has fifty names.** "Bulk edit", "change many records at once" and "mass update" are one request. Keyword tags and manual voting boards count them as three.
+
+**The loudest voice wins.** The request the sales lead repeated in the Monday meeting gets built. The one 30 small accounts asked for in tickets never reaches the roadmap.
+
+**Nobody closes the loop.** When the feature ships, nobody can tell which customers asked for it, so the release note goes to everyone and the people who waited for it never hear.
+
+## What the AI layer does
+
+**Collects from every source.** Tickets from Zendesk, Intercom or Freshdesk, call transcripts or CRM notes, churn and NPS survey answers, community posts and the existing feature board. Each item keeps its link back to the original.
+
+**Extracts the requests.** One ticket can hold a bug report, a how-to question and two feature requests. The model splits them and writes each request in one plain sentence, with the customer's own words quoted.
+
+**Merges duplicates into themes.** Similar requests are grouped by meaning, not keywords, and matched to existing items on your board or in Jira or Linear. A product manager approves new themes and merges, so the list stays in your product's language.
+
+**Weights by revenue.** Each request is linked to the account in your CRM or billing system: plan, ARR, renewal date, whether the account is a prospect, a customer or churned. A theme gets the number of accounts and the revenue behind it, not just a vote count.
+
+**Writes the weekly digest.** New themes, fastest-growing themes, requests from accounts up for renewal and requests that blocked deals, each with links to the evidence.
+
+**Closes the loop.** When a feature ships, the list of accounts who asked is ready for the release email and for the account managers.
+
+<Flow title="From scattered feedback to a ranked theme list" caption="AI reads, splits, groups and counts. The product team decides what to build.">
+<Step title="Collect" who="Integrations" tone="ai" time="daily">Tickets, call notes, surveys and board posts pulled with links to the original.</Step>
+<Step title="Extract" who="AI" tone="ai" time="minutes">Each request written as one sentence with the customer's quote.</Step>
+<Step title="Group" who="AI" tone="ai" time="minutes">Duplicates merged into themes and matched to existing board items.</Step>
+<Step title="Weight" who="AI" tone="ai" time="seconds">Accounts, ARR, plan and renewal date attached from the CRM.</Step>
+<Step title="Review" who="Product manager" tone="human" time="30 minutes a week">New themes and merges approved; digest shared.</Step>
+<Step title="Decide" who="Product team" tone="human" time="planning cycle">Roadmap set with evidence; askers told when it ships.</Step>
+</Flow>
+
+## What the tools cost
+
+Feedback tools have become cheap at the small end and opaque at the top. These are the list prices on 1 December 2026:
+
+| Tool | Plan | Price | What you get |
+|---|---|---|---|
+| [Canny](https://canny.io/pricing) | Free | $0 | 25 tracked users, AI capture from support and sales conversations |
+| [Canny](https://canny.io/pricing) | Pro | from $79 a month, billed yearly | 100+ tracked users, PM integrations; CRM integrations only on the custom-priced Business plan |
+| [Dovetail](https://dovetail.com/pricing/) | Bronze | $4,800 a year plus AI credits at 15 cents each | 5 users, 40+ integrations, chat across feedback |
+| [Productboard](https://www.productboard.com/pricing/) | Business, Enterprise | Not published | AI feedback summaries and insights, request a demo |
+
+The tools do the grouping well. Where smaller SaaS teams often get stuck is the part that makes the list useful: linking each request to the right account and its revenue, which needs a clean match between your helpdesk, your CRM and your billing system, and themes that use your product's own areas. Canny keeps the CRM link for its custom plan, and Dovetail and Productboard put revenue segments in the tiers that go through sales. A few weeks of integration work on top of the tool you already have, or on top of a plain database, often gets you there.
+
+<Calc title="Napkin math: a SaaS company with 400 customers" caption="All inputs are assumptions for illustration. Replace them with your own ticket volume, share of requests and time per item." rows={[
+  ["Support tickets and call notes per month (assumption)", "1,500"],
+  ["Share that contains a product request (assumption)", "10 %"],
+  ["Minutes to read, tag and link one request by hand (assumption)", "4"],
+  ["Hours of manual tagging a month", "about 10"],
+  ["Hours with AI drafts and a weekly review (assumption)", "about 2"]
+]} result={["Product time gained a year", "about 100 hours, plus every request counted instead of a sample"]} />
+
+The hours are the smaller part. The bigger one is that the roadmap discussion starts from accounts and revenue rather than from whoever spoke last.
+
+## SaaS companies already use the building blocks
+
+<Stats title="AI use in EU computer programming and IT services enterprises, 2025" caption="Enterprises with 10 or more employees in NACE J62 and J63, share of all enterprises in the sector. Eurostat community survey on ICT usage in enterprises.">
+  <Stat value="44 %" label="used AI to analyse written language (47 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="29 %" label="used AI for research and development or innovation (28 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="66 %" label="used at least one AI technology (78 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+</Stats>
+
+Text analysis is already common in software companies. Pointing it at customer feedback and joining the result to revenue data is the step most have not taken.
+
+## Where it goes wrong
+
+<Callout title="A ranked list is evidence, not a roadmap." tone="warning">
+Revenue-weighted counts favour your biggest accounts and ignore what new segments need. Use the list to see who is asking and why, then decide with strategy, effort and the customers you want next.
+</Callout>
+
+**Feedback contains personal data.** Tickets and call notes hold names, email addresses and sometimes details about your customers' own users. Under [Article 5(1)(c) GDPR](https://gdpr-info.eu/art-5-gdpr/) you should process only what is needed, so strip contact details before the text goes to the model and keep only the account ID for the revenue link.
+
+**The model provider is a processor.** If an outside AI service reads customer data on your behalf, you need a data processing agreement that meets [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/), including where the data is processed and whether it is used for training. Most business API plans offer one; check before the first export.
+
+**Themes drift.** A grouping that looked right in month one splits or merges badly by month four as the product changes. Review the theme list each quarter and keep the product manager as the owner of names and merges.
+
+**Bad account matching ruins the numbers.** A request from a user whose email domain is not in the CRM, or from a reseller, ends up on no account or the wrong one. Most of the build time goes into this matching.
+
+**Silent customers count too.** Usage data often says more than requests. If the theme is "reporting is slow", check how many accounts actually open reports before ranking it.
+
+## Build or buy
+
+Buy a feedback platform when you have several product managers, a public feature board customers already use, and the budget for its higher tiers. With one or two product people, start with what you have: export from the helpdesk and CRM, let a model extract and group requests into a simple table, and review it weekly. If the habit sticks, move it into Canny, Productboard or Linear later. The matching and the theme list you built carry over.
+
+<Checklist title="How to start" items={[
+  "List every place customers ask for things: helpdesk, call notes, churn survey, community, sales Slack channel",
+  "Write down your 10 to 20 product areas so the themes use your language",
+  "Export three months of tickets and call notes and strip contact details",
+  "Let a model extract and group the requests, then check 50 of them by hand",
+  "Join each request to the account, plan, ARR and renewal date from the CRM or billing system",
+  "Send a weekly digest to the product team for one quarter and compare with what you planned anyway"
+]} />
+
+## Questions about AI for product feedback
+
+### Can AI sort feature requests automatically?
+
+Yes. A model can read support tickets, call notes and survey answers, pick out each feature request, write it as one sentence and group requests that mean the same thing into themes. A product manager should approve new themes and merges, because the model does not know your strategy or which product areas belong together.
+
+### How do I prioritise feature requests by revenue?
+
+Link every request to the account that made it and pull the plan, ARR and renewal date from your CRM or billing system. Each theme then shows how many accounts asked and how much revenue sits behind them, separately for customers, prospects and churned accounts. Use this as one input next to effort and strategy, not as the ranking itself.
+
+### How much do feedback management tools cost?
+
+On 1 December 2026, Canny had a free plan for 25 tracked users and a Pro plan from $79 a month billed yearly, with CRM integrations on its custom-priced Business plan. Dovetail Bronze cost $4,800 a year for five users plus AI credits at 15 cents each. Productboard did not publish prices for its Business and Enterprise plans.
+
+### Is it GDPR compliant to analyse customer feedback with AI?
+
+It can be. Remove contact details the analysis does not need, keep only an account ID for the revenue link, and sign a data processing agreement under Article 28 GDPR with any AI provider that reads the data. Tell customers in your privacy notice that feedback is used to improve the product.
+
+### Where should feature requests come from?
+
+From everywhere customers talk to you: support tickets, sales and customer success calls, cancellation and NPS surveys, community posts and your feature board. Requests from prospects and churned accounts matter as much as those from current customers, but keep them apart in the counts.
+
+## A roadmap built on what customers asked
+
+Your customers tell you every week what they need. They do it in tickets, calls and cancellation forms rather than on your feature board. Let AI read all of it, group it in your product's language and put revenue next to each theme, and the roadmap discussion gets shorter and more honest.
+
+If you run a B2B SaaS company and feature requests live in five tools without a count, [tell me which helpdesk, CRM and product tools you use](/contact?intent=improve). I'll suggest a first step that fits your setup. The tickets come from [AI ticket triage for SaaS support teams](/posts/ai-for-saas-support-ticket-triage), the call side is in [AI sales call notes for B2B SaaS](/posts/ai-for-saas-sales-call-notes-crm), and the churned accounts in [AI churn prediction for B2B SaaS](/posts/ai-for-saas-churn-risk-signals) are some of the most useful feedback you have.
