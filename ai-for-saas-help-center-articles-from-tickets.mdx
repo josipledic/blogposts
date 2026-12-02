@@ -1,0 +1,150 @@
+---
+id: "ai-for-saas-help-center-articles-from-tickets"
+title: "AI for SaaS Help Centers: Finding Gaps and Drafting Articles from Support Tickets"
+authorName: "Josip Ledić"
+date: "2026-12-02"
+tags: ["SaaS", "Customer support", "Help center", "AI for small business"]
+description: "How a B2B SaaS support team can use AI to find the questions its help center does not answer, draft new and updated articles from solved tickets and keep them current after each release, with what public SaaS companies spend on hosting and support according to their annual reports, what Zendesk, HubSpot and Intercom charge for AI help center features, and the GDPR and AI Act rules that apply."
+excerpt: "How a B2B SaaS support team can use AI to find the questions its help center does not answer, draft new and updated articles from solved tickets and keep them current after each release, with what public SaaS companies spend on hosting and support according to their annual reports, what Zendesk, HubSpot and Intercom charge for AI help center features, and the GDPR and AI Act rules that apply."
+---
+
+AI for a help center means a model reads your solved support tickets, finds the questions customers keep asking that no article answers, and drafts the missing articles from the answers your agents already gave. It also flags articles that a release made wrong and articles that customers read right before opening a ticket anyway. A support lead reviews every draft before it goes live. The writing is the cheap part. Knowing which twenty articles matter, out of the hundreds you could write, is what the AI does well.
+
+This matters more now than two years ago, because the AI agents in Intercom, Zendesk and Freshdesk answer customers from your help center. A gap or an outdated article no longer just sends someone to the queue. It produces a wrong answer that sounds right, and you pay per conversation for it.
+
+## What support costs at public SaaS companies
+
+Support sits in cost of revenue, next to hosting. These are the latest annual reports filed with the SEC, read on 2 December 2026, for three companies whose 10-K says customer support staff are part of that line.
+
+<Bars title="Cost of revenue as a share of revenue, fiscal year 2025" unit="%" caption="Cost of revenue includes hosting, third-party services and customer support staff, as each 10-K describes it. Fiscal years end 31 December 2025." source="Company 10-K filings, SEC EDGAR" href="https://www.sec.gov/edgar/search/" data={[
+  { label: "Sprout Social", value: 22.4, display: "22.4 %" },
+  { label: "HubSpot", value: 16.2, display: "16.2 %", highlight: true },
+  { label: "Freshworks", value: 15.0, display: "15.0 %" }
+]} />
+
+[HubSpot](https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm) reported $508 million cost of revenue on $3.13 billion revenue, and its filing lists "employee-related costs ... for our customer support team" in it. [Sprout Social](https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm) reported $103 million of $458 million, covering hosting, customer success and customer support. [Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) reported $126 million of $839 million, including its product support staff.
+
+Every point of that share comes straight off gross margin, which is the number investors and acquirers look at first. A question your help center answers once costs nothing the second time. A question your agents answer by hand costs the same every time.
+
+## Why help centers fall behind
+
+**Nobody owns the gaps.** Agents answer the same question in tickets fifty times a month. Each answer is good. None of them becomes an article, because writing it is nobody's job this week.
+
+**Releases break articles quietly.** A renamed setting or a moved menu makes ten articles wrong. Nobody notices until a customer follows the steps and opens a ticket, or until the AI agent repeats the old steps.
+
+**Articles are written from the product, not the question.** The help center explains every screen. Customers ask "why did my invoice double" or "how do I move my data from the old workspace", which no screen-by-screen article answers.
+
+**Search hides the problem.** Customers who search the help center, find nothing useful and open a ticket look like ordinary tickets in your reports.
+
+## What the AI layer does
+
+**Finds the gaps.** It groups solved tickets by the question behind them and checks each group against your help center. The output is a ranked list: questions with many tickets and no article, and questions where an article exists but customers still write in after reading it.
+
+**Drafts from your own answers.** For each gap it writes an article from the best agent replies in the solved tickets, in your help center's format and tone, with the tickets it used linked for the reviewer. Customer names, emails and account details are removed before drafting.
+
+**Flags stale articles.** It reads release notes, changelogs or merged tickets in Jira or Linear and lists articles that mention a changed setting, screen or limit, with the sentence that is now wrong.
+
+**Checks what the AI agent gets wrong.** Conversations where the bot handed over to a human, or the customer came back within a day, point to articles that are unclear, incomplete or contradict each other.
+
+**Leaves publishing to a person.** The support lead or a product expert edits, approves and publishes. The model never pushes an article live on its own.
+
+<Flow title="From solved tickets to a help center that keeps up" caption="AI finds and drafts. The support team decides what customers read.">
+<Step title="Collect" who="Helpdesk export" tone="ai" time="weekly">Solved tickets, help center search terms, bot handovers and release notes.</Step>
+<Step title="Group" who="AI" tone="ai" time="minutes">Tickets grouped by the question behind them and matched to existing articles.</Step>
+<Step title="Rank" who="AI" tone="ai" time="seconds">Gaps and stale articles ordered by ticket count and accounts affected.</Step>
+<Step title="Draft" who="AI" tone="ai" time="minutes">New and updated articles written from the best agent answers, personal data removed.</Step>
+<Step title="Review" who="Support lead" tone="human" time="2 to 3 hours a week">Drafts checked against the product, edited and published.</Step>
+</Flow>
+
+## What the vendors charge
+
+The big helpdesks now sell this as a feature. These are the published terms on 2 December 2026:
+
+| Vendor | Help center feature | Price |
+|---|---|---|
+| [Zendesk](https://support.zendesk.com/hc/en-us/articles/9409324793498-Creating-help-center-content-using-ticket-data-and-generative-AI) | Generates a help center structure with up to 40 proposed articles from ticket data, saved as drafts | Suite Growth and higher, or Support with Knowledge Professional and higher |
+| [HubSpot](https://www.hubspot.com/products/service/ai-knowledge-base-agent) | Knowledge base agent (beta) scans conversations, finds gaps, drafts articles | $2 (200 credits) per generated article; Service Hub Professional and Enterprise |
+| [Intercom](https://www.intercom.com/pricing) | Fin AI Agent answers from your articles, snippets and external content | $0.99 per outcome, on top of $29 to $132 per seat and month |
+
+Zendesk says in its own documentation that the generator "is best for building a new or outdated help center, not improving a well-maintained one". HubSpot charges per article, which is cheap. The limit is the same for both: they see what is in their own helpdesk. Release notes in Linear, the questions your account managers get in Slack and the call notes in your CRM stay outside. [Intercom's guide to Fin](https://www.intercom.com/help/en/articles/7837514-fin-ai-agent-explained) puts the dependency plainly: "The more relevant content Fin AI Agent has, the better it answers."
+
+The prices of the AI agents themselves (Intercom $0.99 per outcome, [Zendesk](https://www.zendesk.com/pricing/) $1.50 per automated resolution on a committed volume and $2.00 pay as you go, [Freshdesk](https://www.freshworks.com/freshdesk/pricing/) $49 per 100 sessions) are compared in [AI ticket triage for SaaS support teams](/posts/ai-for-saas-support-ticket-triage). Each one only earns its fee on questions your articles answer correctly.
+
+<Calc title="Napkin math: a SaaS company with 2,000 tickets a month" caption="All inputs are assumptions for illustration. Replace them with your own ticket volume, share of repeat questions and handling time." rows={[
+  ["Support tickets per month (assumption)", "2,000"],
+  ["Share that are how-to questions with no good article (assumption)", "15 %"],
+  ["Of those, share a good article would answer (assumption)", "half, about 150 tickets"],
+  ["Agent minutes per how-to ticket (assumption)", "8"],
+  ["Agent hours a month on questions an article could answer", "about 20"],
+  ["Review time for drafted articles (assumption)", "about 10 hours a month at first"]
+]} result={["Net agent time a month", "about 10 hours at first, more as the gap list shrinks and review time falls"]} />
+
+The hours are modest. The bigger effect is on the AI agent: every question your help center answers well is one it can resolve, and every one it cannot is a handover, a wrong answer or a fee for nothing.
+
+## Software companies already use the building blocks
+
+<Stats title="AI use in EU computer programming and IT services enterprises, 2025" caption="Enterprises with 10 or more employees in NACE J62 and J63, share of all enterprises in the sector. Eurostat community survey on ICT usage in enterprises.">
+  <Stat value="46 %" label="used AI to generate written or spoken language or code (51 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="44 %" label="used AI to analyse written language (47 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="66 %" label="used at least one AI technology (78 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+</Stats>
+
+Text generation and text analysis are both common in software companies. Pointing them at your own tickets, with a person approving what gets published, is a small step from there.
+
+## Where it goes wrong
+
+<Callout title="Tickets are full of personal data, and help articles are public." tone="warning">
+A draft built from tickets can carry a customer's name, email, workspace name or screenshot into a public page. Remove personal data before the text reaches the model, and check every draft again before it is published.
+</Callout>
+
+**Only use what the drafting needs.** [Article 5(1)(c) GDPR](https://gdpr-info.eu/art-5-gdpr/) limits processing to what is necessary. For drafting articles that is the question and the answer, not who asked. [Article 25](https://gdpr-info.eu/art-25-gdpr/) asks you to build that in from the start, so the redaction step belongs in the pipeline, not in the reviewer's head.
+
+**The model provider is a processor.** If an outside AI service reads ticket text on your behalf, you need a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/) that covers where the data goes and whether it is used for training.
+
+**Say when customers talk to a bot.** Since 2 August 2026, [Article 50(1) of the EU AI Act](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) requires that people are told they are interacting with an AI system unless that is obvious. The help articles themselves are reviewed and published by your team; the AI agent answering from them has to be labelled.
+
+**Agent answers are not always right.** The best-rated reply in a ticket can still be a workaround for a bug that is fixed now. A product expert has to check drafts against the current product, not just for style.
+
+**More articles is not the goal.** Ten clear articles for the questions that drive half the tickets beat two hundred thin ones. Duplicates and near-duplicates confuse both customers and the AI agent.
+
+## Build or buy
+
+If you are on Zendesk Suite Growth or HubSpot Service Hub Professional, try the built-in generator first. It costs little and shows quickly whether your tickets hold good answers. Build your own pipeline when your knowledge lives in several tools (helpdesk, Linear or Jira, Slack, the CRM), when you want stale-article checks tied to your releases, or when you need control over what leaves your systems. The core is small: an export, a grouping step, a drafting prompt with your style guide and a review queue.
+
+<Checklist title="How to start" items={[
+  "Export three months of solved tickets and your help center search terms",
+  "Remove names, emails and account details before anything goes to a model",
+  "Group tickets by the question behind them and match each group to existing articles",
+  "Pick the ten biggest gaps and draft those articles from the best agent answers",
+  "Have a product expert review each draft against the current product",
+  "After each release, list the articles that mention a changed setting or screen",
+  "Track ticket volume and bot handovers for the covered questions over the next two months"
+]} />
+
+## Questions about AI for help centers
+
+### Can AI write knowledge base articles from support tickets?
+
+Yes. A model can group solved tickets by the question behind them and draft an article from the answers your agents gave, in your help center's format. A person should review every draft against the current product and remove anything personal before it is published.
+
+### How do I find gaps in my help center?
+
+Group recent tickets by the question behind them, then check each group against your existing articles. Groups with many tickets and no article are gaps. Groups where customers still write in after reading an article point to articles that are unclear or out of date. Help center searches with no click and bot handovers show the same from the other side.
+
+### What do Zendesk and HubSpot charge for AI-generated help articles?
+
+On 2 December 2026, Zendesk's ticket-based help center generator was included in Suite Growth and higher plans and created up to 40 article drafts. HubSpot's knowledge base agent, in beta, cost $2 (200 HubSpot credits) per generated article on Service Hub Professional and Enterprise. Edits and suggestions did not use credits.
+
+### Why does the help center matter for an AI chatbot?
+
+AI agents like Intercom Fin, Zendesk's AI agents and Freddy in Freshdesk answer from your help center and other content you connect. Missing articles mean handovers to humans; outdated articles mean confident wrong answers. Fixing the help center first is usually the cheapest way to raise the bot's resolution rate.
+
+### Is it GDPR compliant to use support tickets for help articles?
+
+It can be. Remove names, contact details and account data before the text reaches the model, sign a data processing agreement under Article 28 GDPR with any AI provider involved, and check each draft for personal data before publishing. The article needs the question and the answer, not the customer.
+
+## A help center that learns from the queue
+
+Your agents already write the answers. They write them in tickets, one customer at a time. Let AI find the ones worth keeping, draft them in your format and flag what each release breaks, and the help center starts to keep up with the product.
+
+If you run a B2B SaaS company and your agents answer the same questions every week, [tell me which helpdesk and help center you use](/contact?intent=improve). I'll suggest a first step that fits your setup. Sorting the queue itself is in [AI ticket triage for SaaS support teams](/posts/ai-for-saas-support-ticket-triage), and the feature requests hiding in the same tickets are in [AI for SaaS product feedback](/posts/ai-for-saas-product-feedback-feature-requests).
