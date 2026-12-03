@@ -1,0 +1,153 @@
+---
+id: "ki-saas-lead-qualifizierung"
+translationOf: "ai-for-saas-inbound-lead-qualification"
+title: "KI-Lead-Qualifizierung im B2B-SaaS: Demo-Anfragen und Testzugänge sortieren, bevor der Vertrieb sie sieht"
+authorName: "Josip Ledić"
+date: "2026-12-03"
+tags: ["SaaS", "Vertrieb", "Lead-Qualifizierung", "KI für kleine Unternehmen"]
+description: "Wie ein B2B-SaaS-Anbieter mit KI eingehende Demo-Anfragen und Testzugänge recherchiert, bewertet und weiterleitet, damit die wenigen Konten, die den Großteil des Umsatzes bringen, schnell beim Vertrieb ankommen. Mit Zahlen zur Umsatzverteilung börsennotierter SaaS-Anbieter, den Preisen von HubSpot, Chili Piper und Default und den Regeln aus DSGVO und KI-Verordnung für Bewertung und Anreicherung von Leads."
+excerpt: "Wie ein B2B-SaaS-Anbieter mit KI eingehende Demo-Anfragen und Testzugänge recherchiert, bewertet und weiterleitet, damit die wenigen Konten, die den Großteil des Umsatzes bringen, schnell beim Vertrieb ankommen. Mit Zahlen zur Umsatzverteilung börsennotierter SaaS-Anbieter, den Preisen von HubSpot, Chili Piper und Default und den Regeln aus DSGVO und KI-Verordnung für Bewertung und Anreicherung von Leads."
+---
+
+KI-Lead-Qualifizierung heißt: Ein Sprachmodell liest jede eingehende Demo-Anfrage und jede Anmeldung zum Testzugang, recherchiert das Unternehmen dahinter, vergleicht es mit Ihren bestehenden Kunden und schlägt vor, wohin die Anfrage gehört: direkt zu einem Account Executive, in den Self-Service oder in die weitere Betreuung per E-Mail. Für den Vertrieb schreibt es eine kurze Begründung. Wer angerufen wird, entscheidet weiterhin Ihr Team. Die KI sorgt dafür, dass die richtigen Anfragen nach Minuten oben liegen und nicht erst morgen in der Warteschlange.
+
+Im SaaS lohnt sich das, weil der Umsatz ungleich verteilt ist. Ein kleiner Teil der Anmeldungen wird zum größten Teil des wiederkehrenden Umsatzes. Aufgabe der Qualifizierung ist es, diese Konten früh zu erkennen, ohne alle anderen schlecht zu behandeln.
+
+## Wie ungleich der Umsatz im SaaS verteilt ist
+
+Börsennotierte SaaS-Anbieter berichten, wie viele ihrer Kunden bestimmte Umsatzschwellen überschreiten. Das sind die jüngsten Jahresberichte bei der US-Börsenaufsicht SEC, gelesen am 3. Dezember 2026.
+
+<Bars title="Kunden über einer Umsatzschwelle, Anteil an allen zahlenden Kunden" unit="%" caption="Freshworks: rund 75.000 zahlende Kunden am 31. Dezember 2025. Asana: über 180.000 zahlende Kunden am 31. Januar 2026, die Anteile sind daher Obergrenzen." source="10-K-Berichte, SEC EDGAR" href="https://www.sec.gov/edgar/search/" data={[
+  { label: "Freshworks, über 5.000 $ ARR", value: 33.0, display: "33 %", highlight: true },
+  { label: "Asana, ab 5.000 $ im Jahr", value: 14.4, display: "14 %" },
+  { label: "Freshworks, ab 50.000 $ ARR", value: 5.0, display: "5 %" },
+  { label: "Asana, ab 100.000 $ im Jahr", value: 0.45, display: "0,5 %" }
+]} />
+
+[Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) hatte Ende 2025 knapp 75.000 zahlende Kunden. 24.762 davon brachten jeweils mehr als 5.000 Dollar wiederkehrenden Jahresumsatz (ARR), zusammen 91 Prozent des gesamten ARR. Rund ein Drittel der Kunden steht also für neun Zehntel des Umsatzes. [Asana](https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm) hatte über 180.000 zahlende Kunden, davon 25.928 mit mindestens 5.000 Dollar und 817 mit mindestens 100.000 Dollar im Jahr.
+
+Freshworks beschreibt im selben Bericht auch den Weg dorthin: Interessenten kommen über Inbound-Marketing in einen Testzugang, die Vertriebsteams sind nach Kundengröße organisiert. Genau das ist die Aufgabe der Qualifizierung. Die meisten Anmeldungen brauchen nie ein Verkaufsgespräch. Einige wenige brauchen es heute.
+
+## Warum die Qualifizierung bei kleineren SaaS-Anbietern hakt
+
+**Jedes Formular sieht gleich aus.** Eine Studentin, ein Wettbewerber, eine Zwei-Personen-Agentur und ein Logistikunternehmen mit 2.000 Beschäftigten füllen dieselben fünf Felder aus. Im CRM landen fünf Felder.
+
+**Recherche geschieht von Hand oder gar nicht.** Für jede Anfrage öffnet jemand LinkedIn und die Website des Unternehmens. Bei 30 Anfragen am Tag ist der Vormittag weg, und die guten Anfragen warten.
+
+**Punktwerte, denen niemand traut.** Die Regeln für Jobtitel und Seitenaufrufe hat vor zwei Jahren jemand angelegt, der nicht mehr da ist. Der Vertrieb ignoriert den Wert und sortiert nach Gefühl.
+
+**Testzugänge bleiben ungelesen.** Das Produkt weiß, wer am ersten Tag zehn Kollegen eingeladen und eine Integration verbunden hat. Der Vertrieb weiß es nicht, weil diese Daten in der Produktdatenbank liegen und nicht im CRM.
+
+## Was die KI dabei übernimmt
+
+**Sie recherchiert das Unternehmen.** Für jede Anfrage liest sie die Website, wo vorhanden Handelsregister oder Geschäftsberichte, Stellenanzeigen und Hinweise auf eingesetzte Software, und fasst in drei Zeilen zusammen: was das Unternehmen macht, wie groß es ungefähr ist und was es vermutlich von Ihnen will.
+
+**Sie vergleicht mit Ihren besten Kunden.** Bewertet wird gegen die Kunden, die Ihnen tatsächlich am meisten zahlen, nicht gegen ein allgemeines Wunschkundenprofil. Branche, Größe, Anwendungsfall und vorhandene Werkzeuge werden mit Ihren umsatzstärksten Konten verglichen.
+
+**Sie liest, was im Freitextfeld steht.** „Wir brauchen SSO für 400 Nutzer vor unserem Audit im März“ sagt oft mehr als alle anderen Felder zusammen. Das Modell zieht Größe, Dringlichkeit, Anforderungen und genannte Wettbewerber heraus.
+
+**Sie ergänzt Signale aus dem Produkt.** Eingeladene Nutzer, verbundene Integrationen und genutzte Funktionen in den ersten Tagen kommen aus Ihrer Produktanalyse in den Datensatz.
+
+**Sie leitet weiter und begründet.** Hohe Passung geht mit Terminlink und Recherchenotiz an einen Account Executive, mittlere an das Team für Erstkontakte, geringe in den Self-Service oder die Betreuung per E-Mail. Jede Entscheidung hat eine kurze Begründung, die der Vertrieb prüfen kann.
+
+**Sie wird an den Ergebnissen gemessen.** Jeden Monat werden die Bewertungen mit dem verglichen, was passiert ist: Termine, Verkaufschancen, Abschlüsse. Regeln, die immer wieder die falschen Anfragen zum Vertrieb schicken, ändert ein Mensch, nicht still das Modell.
+
+<Flow title="Vom Formular zum richtigen Gespräch" caption="Die KI recherchiert und schlägt vor. Entscheidung und Gespräch bleiben beim Vertrieb.">
+<Step title="Erfassen" who="Formular oder Anmeldung" tone="ai" time="sofort">Demo-Anfrage, Testzugang oder Kontaktformular, mit Freitextfeld.</Step>
+<Step title="Recherchieren" who="KI" tone="ai" time="unter einer Minute">Website, Größe, Branche, eingesetzte Software und das Anliegen der Anfrage.</Step>
+<Step title="Bewerten" who="KI" tone="ai" time="Sekunden">Passung zu Ihren umsatzstärksten Kunden, Dringlichkeit und Produktsignale.</Step>
+<Step title="Weiterleiten" who="KI" tone="ai" time="Sekunden">Account Executive, Erstkontakt, Self-Service oder E-Mail-Betreuung, mit kurzer Begründung.</Step>
+<Step title="Entscheiden" who="Vertrieb" tone="human" time="Minuten">Die Notiz lesen, übernehmen oder ändern und Kontakt aufnehmen.</Step>
+</Flow>
+
+## Was die Werkzeuge kosten
+
+Bewertung, Anreicherung und Weiterleitung gibt es als eigene Produkte oder als Funktion im CRM. Das sind die veröffentlichten Konditionen am 3. Dezember 2026:
+
+| Werkzeug | Was es tut | Preis |
+|---|---|---|
+| [HubSpot Lead-Scoring](https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool) | Regelbasierte Werte für Passung und Interaktion bei Kontakten, Unternehmen und Deals; mit KI erstellte Kontaktwerte | Marketing Hub oder Sales Hub Professional und Enterprise; KI-Kontaktwerte nur mit Marketing Hub Enterprise |
+| [Chili Piper](https://www.chilipiper.com/pricing) | Vom Formular direkt zum Termin, Anreicherung, Chat-KI, die qualifiziert und bucht | Growth ab 1.250 $ im Monat mit 15 Plätzen; Scale ab 3.500 $ im Monat mit 30 Plätzen und Chat-KI |
+| [Default](https://www.default.com/pricing) | Formulare, mehrstufige Anreicherung, Bewertung, Weiterleitung und Terminplanung | Growth 12.000 $ im Jahr mit 24.000 Anreicherungs-Credits, dazu 540 $ pro Routing-Platz im Jahr |
+
+Diese Werkzeuge erledigen die Technik gut: Formular abfangen, Datensatz anreichern, Termin in den richtigen Kalender legen. Was keines von ihnen von sich aus weiß, ist, welche Ihrer Kunden am meisten wert sind und warum. Das steht in Ihrer Abrechnung und in Ihren Produktdaten. Diese Daten mit den Regeln für die Weiterleitung zu verbinden, bringt den größten Nutzen.
+
+<Calc title="Überschlag: ein SaaS-Anbieter mit 400 Anfragen im Monat" caption="Alle Eingaben sind Annahmen zur Veranschaulichung. Ersetzen Sie sie durch Ihr eigenes Volumen, Ihre Recherchezeit und Ihre Abschlussquoten." rows={[
+  ["Demo-Anfragen und relevante Testzugänge pro Monat (Annahme)", "400"],
+  ["Minuten für Recherche und Weiterleitung je Anfrage von Hand (Annahme)", "10"],
+  ["Stunden im Monat für Recherche und Weiterleitung", "rund 67"],
+  ["Anteil der Anfragen, die für ein Verkaufsgespräch nicht passen (Annahme)", "50 %"],
+  ["Prüfzeit für die Begründungen der KI (Annahme)", "rund 15 Stunden im Monat"]
+]} result={["Gewonnene Zeit im Monat", "rund 50 Stunden, dazu schnellere Antworten auf die wichtigsten Anfragen"]} />
+
+Die Stunden sind real, aber nicht der Kern. Wenn der Umsatz so ungleich verteilt ist wie bei Freshworks, schmerzt vor allem das eine große Konto, das einen Tag auf Antwort gewartet und die Demo beim Wettbewerber gebucht hat.
+
+## Softwareunternehmen nutzen die Bausteine schon
+
+<Stats title="KI-Nutzung in Unternehmen der Programmierung und IT-Dienstleistungen in der EU, 2025" caption="Unternehmen mit 10 und mehr Beschäftigten in NACE J62 und J63, Anteil an allen Unternehmen der Branche. Eurostat-Erhebung zur IKT-Nutzung in Unternehmen.">
+  <Stat value="37 %" label="nutzen in Deutschland KI für Marketing oder Vertrieb (EU: 28 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="34 %" label="nutzen in Deutschland maschinelles Lernen zur Datenanalyse (EU: 33 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="47 %" label="nutzen in Deutschland KI zur Analyse geschriebener Sprache (EU: 44 %)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+</Stats>
+
+Mehr als ein Drittel der deutschen Softwareunternehmen setzt KI bereits in Marketing oder Vertrieb ein. Die eigenen Anfragen mit den eigenen Kundendaten zu bewerten, ist ein überschaubarer, klar abgegrenzter Einstieg.
+
+## Worauf Sie achten sollten
+
+<Callout title="Lead-Scoring ist Profiling, und auch B2B-Kontakte sind Menschen." tone="warning">
+Eine Demo-Anfrage enthält einen Namen, eine geschäftliche E-Mail-Adresse und oft eine Telefonnummer. Wer diese Person recherchiert und bewertet, verarbeitet personenbezogene Daten im Sinne der DSGVO, auch wenn der Käufer ein Unternehmen ist.
+</Callout>
+
+**Über Anreicherung informieren.** Wenn Sie Daten ergänzen, die Sie nicht von der Person selbst haben, etwa Unternehmensgröße, Rolle oder Angaben aus LinkedIn, verlangt [Art. 14 DSGVO](https://dsgvo-gesetz.de/art-14-dsgvo/), dass Sie mitteilen, was Sie woher und wozu erhoben haben. Üblich sind die Datenschutzhinweise und die erste E-Mail.
+
+**Widersprüche gegen Werbe-Profiling beachten.** B2B-Lead-Scoring stützt sich meist auf das berechtigte Interesse. Nach [Art. 21 DSGVO](https://dsgvo-gesetz.de/art-21-dsgvo/) kann eine Person der Verarbeitung zu Zwecken der Direktwerbung jederzeit widersprechen, einschließlich des Profilings, soweit es damit zusammenhängt. Danach ist Schluss. Der Widerspruch braucht ein Feld im CRM, das die Bewertung berücksichtigt.
+
+**Einen Menschen entscheiden lassen, wo es zählt.** [Art. 22 DSGVO](https://dsgvo-gesetz.de/art-22-dsgvo/) beschränkt Entscheidungen, die ausschließlich automatisiert getroffen werden und eine Person erheblich beeinträchtigen. Eine Weiterleitung in den Self-Service erreicht diese Schwelle selten. Wenn der Vertrieb jede Entscheidung sehen und ändern kann, sind Sie trotzdem klar auf der sicheren Seite und fangen Fehler des Modells ab.
+
+**Den Chatbot kennzeichnen.** Stellt ein Chat-Agent auf Ihrer Website qualifizierende Fragen, müssen Besucher seit dem 2. August 2026 nach [Art. 50 Abs. 1 der KI-Verordnung](https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-50) erfahren, dass sie mit einem KI-System sprechen, sofern das nicht offensichtlich ist.
+
+**Nicht nach Dingen bewerten, die nichts aussagen.** Freemail-Adressen, ein Land oder ein Jobtitel können nützliche Signale sein oder bequeme Platzhalter. Wenn unter Ihren besten Kunden Gründer sind, die sich mit Gmail angemeldet haben, sortiert eine Gmail-Regel genau diese aus. Prüfen Sie jede Regel an Ihren gewonnenen Abschlüssen.
+
+**Große Konten im Self-Service im Blick behalten.** Manche große Kunden beginnen mit einem Team und einer Kreditkarte. Wer sie ohne zweiten Blick in den Self-Service schickt, verpasst das Gespräch über die Ausweitung.
+
+## Selbst bauen oder kaufen
+
+Wenn Sie HubSpot Professional nutzen und das Volumen überschaubar ist, beginnen Sie mit dem regelbasierten Scoring und einem sauberen Formular. Brauchen Sie für mehrere Vertriebler den direkten Weg vom Formular zum Termin, leisten Chili Piper und Default das gut. Eine eigene Schicht darüber lohnt sich, wenn Ihre besten Signale außerhalb des CRM liegen: ARR je Konto in der Abrechnung, Nutzung in der Produktdatenbank, das Freitextfeld, das niemand liest. Der Kern ist klein: ein Webhook für neue Leads, ein Rechercheschritt, ein Bewertungsprompt, der Ihre besten Kunden kennt, und das Zurückschreiben ins CRM samt Begründung.
+
+<Checklist title="So fangen Sie an" items={[
+  "Gewonnene Abschlüsse und aktuelle Kunden mit ARR, Branche, Größe und Herkunft exportieren",
+  "In einem Absatz beschreiben, was die umsatzstärksten 20 Prozent Ihrer Kunden gemeinsam haben",
+  "Die Anfragen des letzten Quartals von einem Modell recherchieren und gegen diese Beschreibung bewerten lassen",
+  "Die Bewertungen mit dem vergleichen, was aus diesen Anfragen tatsächlich geworden ist",
+  "Mit dem Vertrieb drei Wege festlegen und klären, wer für welchen zuständig ist",
+  "Anreicherung und Profiling in die Datenschutzhinweise aufnehmen und ein Widerspruchsfeld im CRM anlegen",
+  "Neue Anfragen einen Monat lang durchlaufen lassen, mit sichtbarer Begründung und Änderungsmöglichkeit für den Vertrieb"
+]} />
+
+## Fragen zur KI-Lead-Qualifizierung
+
+### Was ist KI-Lead-Qualifizierung?
+
+Ein Sprachmodell recherchiert jede eingehende Anfrage, vergleicht sie mit Ihren bestehenden Kunden und schlägt vor, wohin sie gehört, etwa in ein Verkaufsgespräch, in den Self-Service oder in die Betreuung per E-Mail. Zu jeder Entscheidung schreibt es eine kurze Begründung. Eine Person im Vertrieb prüft sie und kann sie ändern.
+
+### Worin unterscheidet sich KI-Lead-Scoring vom Lead-Scoring in HubSpot?
+
+Das Standard-Scoring in HubSpot vergibt und zieht Punkte nach Regeln, die Sie für Eigenschaften und Ereignisse festlegen. Mit Marketing Hub Enterprise kann es Kontaktwerte auch mit KI erstellen. Eine eigene KI-Schicht kann zusätzlich das Freitextfeld lesen, das Unternehmen im Web recherchieren und die Anfrage mit Ihren umsatzstärksten Kunden aus der Abrechnung vergleichen.
+
+### Was kosten Werkzeuge für die Lead-Weiterleitung?
+
+Am 3. Dezember 2026 begann der Growth-Tarif von Chili Piper bei 1.250 Dollar im Monat mit 15 Plätzen, der Scale-Tarif mit Chat-KI bei 3.500 Dollar im Monat mit 30 Plätzen. Der Growth-Tarif von Default kostete 12.000 Dollar im Jahr mit 24.000 Anreicherungs-Credits, dazu 540 Dollar pro Routing-Platz im Jahr.
+
+### Sollte jede Demo-Anfrage ein Verkaufsgespräch bekommen?
+
+Meist nicht. Laut Jahresbericht 2025 von Freshworks brachte rund ein Drittel der zahlenden Kunden jeweils mehr als 5.000 Dollar ARR, zusammen 91 Prozent des gesamten ARR. Anfragen, die eher nach kleinen Konten aussehen, sind mit einem guten Self-Service oft besser bedient. Die übrigen sollten schnell beim Vertrieb landen.
+
+### Ist KI-Lead-Scoring nach der DSGVO zulässig?
+
+Das kann es sein. Bewertung und Anreicherung von B2B-Leads ist Profiling personenbezogener Daten, meist auf Grundlage des berechtigten Interesses. Sie müssen über Daten aus anderen Quellen informieren, das Profiling für Werbezwecke nach einem Widerspruch beenden und sicherstellen, dass ein Mensch Entscheidungen prüfen kann, die jemanden erheblich betreffen.
+
+## Die richtigen Anfragen zuerst
+
+Ihre besten künftigen Kunden füllen Ihre Formulare schon aus. Sie ähneln den Kunden, die Ihnen heute am meisten zahlen. Lassen Sie die KI die Recherche erledigen, die ein guter Vertriebler machen würde, jede Anfrage gegen diese Kunden bewerten und ihre Gründe nennen. Dann spricht Ihr Vertrieb morgens mit den Konten, auf die es ankommt.
+
+Wenn Sie ein B2B-SaaS-Anbieter sind und viele Anfragen, aber wenig Pipeline haben, [schreiben Sie mir, welches CRM und welche Formulare Sie nutzen und wie viele Anfragen Sie ungefähr im Monat bekommen](/de/kontakt?intent=improve). Ich schlage Ihnen einen kleinen ersten Schritt vor, schrittweise und mit klaren Regeln für personenbezogene Daten. Was nach dem ersten Gespräch passiert, steht bei den [KI-Gesprächsnotizen im SaaS-Vertrieb](/de/posts/ki-saas-vertrieb-gespraechsnotizen-crm), und dieselben Kundendaten helfen bei der [KI-Churn-Prognose im B2B-SaaS](/de/posts/ki-saas-churn-prognose).

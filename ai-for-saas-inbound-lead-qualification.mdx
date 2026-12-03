@@ -1,0 +1,152 @@
+---
+id: "ai-for-saas-inbound-lead-qualification"
+title: "AI Lead Qualification for B2B SaaS: Sorting Demo Requests and Trial Signups Before Sales Sees Them"
+authorName: "Josip Ledić"
+date: "2026-12-03"
+tags: ["SaaS", "Sales", "Lead qualification", "AI for small business"]
+description: "How a B2B SaaS company can use AI to research, score and route inbound demo requests and trial signups so the few accounts that bring most of the revenue reach a rep fast, with what public SaaS companies report about revenue concentration, what HubSpot, Chili Piper and Default charge, and the GDPR and AI Act rules for scoring and enriching leads."
+excerpt: "How a B2B SaaS company can use AI to research, score and route inbound demo requests and trial signups so the few accounts that bring most of the revenue reach a rep fast, with what public SaaS companies report about revenue concentration, what HubSpot, Chili Piper and Default charge, and the GDPR and AI Act rules for scoring and enriching leads."
+---
+
+AI lead qualification means a model reads every inbound demo request and trial signup, looks up the company behind it, compares it with the customers you already have and decides where it goes: straight to an account executive, to a self-serve path, or to nurture. It writes a short note for the rep explaining why. Your sales team still decides who gets a call. The AI makes sure the right requests are on top within minutes instead of in tomorrow's queue.
+
+The reason it pays off in SaaS is that revenue is concentrated. A small share of the people who sign up turn into most of your ARR, and the job of qualification is to find them early without insulting everyone else.
+
+## How concentrated SaaS revenue is
+
+Public SaaS companies report how many of their customers pass certain spending thresholds. These are the latest annual reports filed with the SEC, read on 3 December 2026.
+
+<Bars title="Customers above a spending threshold, as a share of all paying customers" unit="%" caption="Freshworks: about 75,000 paying customers on 31 December 2025. Asana: over 180,000 paying customers on 31 January 2026, so its shares are upper bounds." source="Company 10-K filings, SEC EDGAR" href="https://www.sec.gov/edgar/search/" data={[
+  { label: "Freshworks, over $5,000 ARR", value: 33.0, display: "33 %", highlight: true },
+  { label: "Asana, $5,000 a year or more", value: 14.4, display: "14 %" },
+  { label: "Freshworks, $50,000 ARR or more", value: 5.0, display: "5 %" },
+  { label: "Asana, $100,000 a year or more", value: 0.45, display: "0.5 %" }
+]} />
+
+[Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) had nearly 75,000 paying customers at the end of 2025. 24,762 of them contributed more than $5,000 in ARR, and those customers "represented 91% ... of total ARR". About a third of customers bring in nine tenths of the revenue. [Asana](https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm) had over 180,000 paying customers, of which 25,928 spent $5,000 or more a year and 817 spent $100,000 or more.
+
+Freshworks also describes its funnel in the same filing: an inbound motion where "leads are ushered into a trial", with sales teams "organized by customer size". That is the qualification problem in one sentence. Most signups should never talk to a rep. A few should talk to one today.
+
+## Why inbound qualification breaks at small SaaS companies
+
+**Every form looks the same.** A student, a competitor, a two-person agency and a 2,000-person logistics company all fill in the same five fields. The CRM gets five fields.
+
+**Research happens by hand, or not at all.** An SDR opens LinkedIn and the company website for each request. At 30 requests a day that is the whole morning, and the good ones wait.
+
+**Scores are rules nobody trusts.** Points for job titles and page visits were set up two years ago by someone who left. Reps ignore the score and pick leads by gut.
+
+**Trial signups go unread.** The product sees who invited ten colleagues and connected an integration on day one. Sales does not, because that data sits in the product database, not the CRM.
+
+## What the AI layer does
+
+**Researches the company.** For each request it reads the company website, public filings or registry entries where they exist, job postings and the domain's tech stack signals, and writes three lines: what the company does, roughly how big it is, and what it probably wants from you.
+
+**Compares with your best customers.** It scores fit against the customers that actually pay you the most, not against a generic ideal customer profile. Industry, size, use case and the tools they already run are compared with your top accounts by ARR.
+
+**Reads what they wrote.** The free-text field ("we need SSO for 400 users before our audit in March") often says more than every other field together. The model pulls out size, urgency, requirements and competitors mentioned.
+
+**Adds product signals for trials.** Invited users, connected integrations and features used in the first days come from your product analytics and are added to the lead record.
+
+**Routes and explains.** High fit goes to an account executive with a booking link and the research note. Middle goes to an SDR. Low fit goes to self-serve onboarding or nurture. Every routing decision carries a one-paragraph reason a rep can check.
+
+**Learns from outcomes.** Every month it compares its scores with what happened: meetings held, opportunities opened, deals won. Rules that keep sending the wrong leads to sales get changed by a person, not silently by the model.
+
+<Flow title="From form fill to the right conversation" caption="AI researches and suggests. Sales owns the decision and the conversation.">
+<Step title="Capture" who="Form or signup" tone="ai" time="instant">Demo request, trial signup or contact form, with the free-text field.</Step>
+<Step title="Research" who="AI" tone="ai" time="under a minute">Company website, size, industry, tech stack and what the request asks for.</Step>
+<Step title="Score" who="AI" tone="ai" time="seconds">Fit against your top customers by ARR, plus urgency and product signals.</Step>
+<Step title="Route" who="AI" tone="ai" time="seconds">Account executive, SDR, self-serve or nurture, with a short written reason.</Step>
+<Step title="Decide" who="Sales" tone="human" time="minutes">Rep reads the note, accepts or overrides, and reaches out.</Step>
+</Flow>
+
+## What the tools cost
+
+Lead scoring, enrichment and routing are sold as separate products or as CRM features. These are the published terms on 3 December 2026:
+
+| Tool | What it does | Price |
+|---|---|---|
+| [HubSpot lead scoring](https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool) | Rule-based fit and engagement scores for contacts, companies and deals; AI-built contact scores | Marketing Hub or Sales Hub Professional and Enterprise; AI contact scores need Marketing Hub Enterprise |
+| [Chili Piper](https://www.chilipiper.com/pricing) | Form-to-meeting routing, enrichment, Chat AI that qualifies and books | Growth from $1,250 a month with 15 seats; Scale from $3,500 a month with 30 seats and Chat AI |
+| [Default](https://www.default.com/pricing) | Inbound forms, waterfall enrichment, scoring, routing and scheduling | Growth $12,000 a year with 24,000 enrichment credits, plus $540 per routing seat a year |
+
+These tools are good at the plumbing: catching the form, enriching the record and putting a meeting on the right calendar. What none of them knows out of the box is which of your customers are worth the most and why. That lives in your billing system and product data, and connecting it to the routing rules is where most of the value is.
+
+<Calc title="Napkin math: a SaaS company with 400 inbound requests a month" caption="All inputs are assumptions for illustration. Replace them with your own volume, research time and conversion rates." rows={[
+  ["Demo requests and qualified trial signups per month (assumption)", "400"],
+  ["SDR minutes to research and route one request by hand (assumption)", "10"],
+  ["SDR hours a month on research and routing", "about 67"],
+  ["Share of requests that are a poor fit for a sales call (assumption)", "50 %"],
+  ["Review time for AI routing notes (assumption)", "about 15 hours a month"]
+]} result={["Net SDR time a month", "about 50 hours, plus faster first replies to the requests that matter most"]} />
+
+The hours are real but not the main point. With revenue as concentrated as the Freshworks numbers show, the cost that hurts is the one large account that waited a day for a reply and booked a demo with a competitor instead.
+
+## Software companies already use the building blocks
+
+<Stats title="AI use in EU computer programming and IT services enterprises, 2025" caption="Enterprises with 10 or more employees in NACE J62 and J63, share of all enterprises in the sector. Eurostat community survey on ICT usage in enterprises.">
+  <Stat value="28 %" label="used AI for marketing or sales (37 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="33 %" label="used machine learning for data analysis (34 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+  <Stat value="44 %" label="used AI to analyse written language (47 % in Germany)" source="Eurostat, isoc_eb_ain2" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table" />
+</Stats>
+
+More than a quarter of software companies in the EU already use AI in marketing or sales. Scoring your own inbound with your own customer data is a narrow, well-defined place to start.
+
+## Where it goes wrong
+
+<Callout title="Lead scoring is profiling, and B2B contacts are still people." tone="warning">
+A demo request comes with a name, a work email and often a phone number. Researching and scoring that person is processing personal data under the GDPR, even if your buyer is a company.
+</Callout>
+
+**Tell people about enrichment.** When you add data you did not get from the person (company size, role, LinkedIn details), [Article 14 GDPR](https://gdpr-info.eu/art-14-gdpr/) requires you to tell them what you collected, from where and why. Your privacy notice and the first email are the usual places.
+
+**Respect objections to marketing profiling.** Most B2B lead scoring relies on legitimate interest. Under [Article 21 GDPR](https://gdpr-info.eu/art-21-gdpr/), a person can object at any time to processing for direct marketing, "which includes profiling to the extent that it is related to such direct marketing", and you then have to stop. The objection needs a field in the CRM that the scoring respects.
+
+**Keep a person in the loop for decisions that matter.** [Article 22 GDPR](https://gdpr-info.eu/art-22-gdpr/) restricts decisions "based solely on automated processing" that significantly affect someone. Routing a lead to self-serve rarely reaches that bar, but a rep who can see and override every routing decision keeps you clearly on the safe side and catches the model's mistakes.
+
+**Label the bot.** If a chat agent on your website asks qualifying questions, [Article 50(1) of the EU AI Act](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) has required since 2 August 2026 that visitors are told they are talking to an AI system unless that is obvious.
+
+**Do not score on things that do not matter.** Free email domains, a country or a job title can be useful signals or lazy proxies. If your best customers include founders who signed up with Gmail, a rule that drops Gmail drops them too. Check every rule against your won deals.
+
+**Look at what self-serve does to big accounts.** Some large customers start with one team on a credit card. A score that sends them to self-serve without a second look loses the expansion conversation.
+
+## Build or buy
+
+If you are on HubSpot Professional and your volume is modest, start with its rule-based scoring and a clean form. If you need form-to-meeting routing for a team of reps, Chili Piper and Default do that well. Build your own layer on top when your best signals sit outside the CRM: ARR by account in billing, usage in the product database, the free-text field nobody reads. The core is small: a webhook on new leads, a research step, a scoring prompt that knows your top customers, and a write-back to the CRM with the reason attached.
+
+<Checklist title="How to start" items={[
+  "Export your won deals and current customers with ARR, industry, size and how they first came in",
+  "Describe in a paragraph what your top 20 percent of customers by ARR have in common",
+  "Take last quarter's inbound requests and let a model research and score them against that description",
+  "Compare the scores with what actually happened to those leads",
+  "Agree with sales on three routes and who owns each one",
+  "Add enrichment and profiling to your privacy notice and an objection field to the CRM",
+  "Run new leads through it for a month with reps seeing the reason and able to override"
+]} />
+
+## Questions about AI lead qualification
+
+### What is AI lead qualification?
+
+It is the use of a language model to research each inbound lead, compare it with your existing customers and suggest where it should go, such as a sales call, self-serve onboarding or nurture. The model writes a short reason for each decision. A person on the sales team reviews and can override it.
+
+### How is AI lead scoring different from HubSpot lead scoring?
+
+HubSpot's standard lead scoring adds and subtracts points based on rules you set for properties and events. On Marketing Hub Enterprise it can also build contact scores with AI. A custom AI layer can additionally read the free-text field, research the company on the web and compare the lead with your highest-paying customers from billing data.
+
+### How much do lead routing tools cost?
+
+On 3 December 2026, Chili Piper's Growth plan started at $1,250 a month including 15 seats, and its Scale plan with Chat AI at $3,500 a month including 30 seats. Default's Growth plan cost $12,000 a year with 24,000 enrichment credits, plus $540 per routing seat a year.
+
+### Should every demo request get a sales call?
+
+Usually not. In Freshworks' 2025 annual report, about a third of paying customers contributed more than $5,000 in ARR and those customers made up 91 percent of total ARR. Requests that look like the smaller accounts are often better served by a good self-serve path, while the rest should reach a rep quickly.
+
+### Is AI lead scoring allowed under the GDPR?
+
+It can be. Scoring and enriching B2B leads is profiling of personal data, usually based on legitimate interest. You have to tell people about data you collected from other sources, stop profiling for marketing when someone objects, and keep a person able to review decisions that significantly affect someone.
+
+## The right leads, first
+
+Your best future customers are already filling in your forms. They look like the customers who pay you most today. Let AI do the research a good SDR would do, score each request against those customers and explain its reasoning, and your reps spend their mornings talking to the accounts that matter.
+
+If you run a B2B SaaS company and your inbound queue is long but your pipeline is thin, [tell me which CRM and forms you use and roughly how many requests you get a month](/contact?intent=improve). I'll suggest a first step that fits your setup. What happens after the first call is in [AI sales call notes for B2B SaaS](/posts/ai-for-saas-sales-call-notes-crm), and the same customer data that powers scoring also feeds [AI churn prediction for B2B SaaS](/posts/ai-for-saas-churn-risk-signals).
