@@ -1,0 +1,138 @@
+---
+id: "ai-for-saas-release-notes-changelog"
+title: "AI for SaaS Release Notes: From Merged Pull Requests to Changelogs Customers Read"
+authorName: "Josip Ledić"
+date: "2026-12-04"
+tags: ["SaaS", "Product management", "Release notes", "AI for small business"]
+description: "How a B2B SaaS team can use AI to turn merged pull requests and Jira or Linear tickets into a public changelog, a brief for sales and customer success and targeted in-app announcements, with what Pendo found about unused features, how much of Atlassian's and GitLab's growth comes from existing customers, what Beamer, AnnounceKit and LaunchNotes charge, and what must never leak into release notes."
+excerpt: "How a B2B SaaS team can use AI to turn merged pull requests and Jira or Linear tickets into a public changelog, a brief for sales and customer success and targeted in-app announcements, with what Pendo found about unused features, how much of Atlassian's and GitLab's growth comes from existing customers, what Beamer, AnnounceKit and LaunchNotes charge, and what must never leak into release notes."
+---
+
+AI for release notes means a model reads what your team merged since the last release (pull requests, the Jira or Linear tickets behind them, feature flag changes) and drafts the notes for each audience: a public changelog in plain language, a short brief for sales and customer success, and in-app announcements aimed at the accounts that asked for the feature. A product manager edits and approves every version. The model does the reading and the first draft, which is the part that makes release notes late or skipped.
+
+The writing is not the hard part. The hard part is that the information sits in four tools, the engineers who know it are on the next sprint, and the person writing the notes has to guess what a customer cares about from a PR title like "refactor billing webhooks".
+
+## Why release notes are a revenue problem
+
+Most SaaS revenue growth comes from customers you already have, and customers only expand into features they know about.
+
+<Stats title="Growth from existing customers at two public SaaS companies" caption="Figures from the latest annual reports filed with the SEC, read on 4 December 2026.">
+  <Stat value="$6.57bn" label="Atlassian revenue in fiscal 2026, up 26 %, growth primarily attributable to existing customers" source="Atlassian 10-K, FY ended 30 June 2026" href="https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm" />
+  <Stat value="57,334" label="Atlassian customers with more than $10,000 in Cloud ARR, the majority of its Cloud revenue" source="Atlassian 10-K, FY ended 30 June 2026" href="https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm" />
+  <Stat value="118 %" label="GitLab dollar-based net retention, with 1,456 customers above $100,000 ARR" source="GitLab 10-K, FY ended 31 January 2026" href="https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/gtlb-20260131.htm" />
+</Stats>
+
+A net retention of 118 % means GitLab's existing customers paid 18 % more than a year earlier, before a single new logo. Atlassian's 10-K says its 26 % revenue growth was "primarily attributable to increased demand for our offerings from existing customers". Neither company gets there by shipping features nobody hears about.
+
+The other side of that is old but still the most cited number in product management. Pendo's [2019 Feature Adoption Report](https://go.pendo.io/rs/185-LQW-370/images/2019%20Feature%20Adoption%20Report%20Digital.pdf), based on usage across 615 of its own customers' products, found that 80 % of features in the average product are rarely or never used, and that 12 % of features generate 80 % of daily usage. It is vendor data from one customer base, and it does not say why features go unused. But some share of "never used" is "never heard of", and that share is the one release notes fix.
+
+## Why release notes stay bad
+
+**The source material is written for engineers.** PR titles and ticket summaries describe the change from the inside. "Add retry to Salesforce sync job" is a fix for a customer who lost data twice last month, and nobody tells that customer.
+
+**It is nobody's main job.** The product manager writes the notes on Friday afternoon from memory, or a developer pastes the merged PR list. Both are faster than doing it properly, and both produce notes customers skip.
+
+**One version for everyone.** Customers want to know what changed for them. Sales wants to know what they can now promise. Support wants to know which articles are wrong now. One changelog page serves none of them well.
+
+**Requests and releases are not connected.** The feature request in the CRM, the ten tickets asking for it and the PR that delivered it live in different tools. The accounts that asked never hear that it shipped.
+
+## What the AI layer does
+
+**Collects the release.** It pulls the pull requests merged since the last tag, the Jira or Linear tickets linked to them, and feature flags switched on for everyone. Internal changes (refactors, test fixes, dependency bumps) are grouped and dropped from customer-facing versions.
+
+**Explains each change from the customer's side.** For every customer-visible change it reads the ticket, the PR description and, where they exist, the support tickets and feature requests that led to it, and writes what changed, who it is for and what to do now. Engineering terms are translated, not copied.
+
+**Writes one version per audience.** A public changelog entry. An internal brief for sales and customer success with the accounts that requested the feature. An in-app announcement for the segment that uses the affected area. A list of help center articles that mention a changed screen or setting.
+
+**Matches releases to requests.** It links shipped tickets to the feature requests and support conversations they answer, so customer success can tell the people who asked. That loop is covered in more detail in [AI for SaaS product feedback](/posts/ai-for-saas-product-feedback-feature-requests).
+
+**Leaves the final word to a person.** The product manager approves what is said publicly and when. Nothing is published by the model.
+
+<Flow title="From merged pull requests to notes each audience reads" caption="AI reads and drafts. The product manager decides what customers see.">
+<Step title="Collect" who="GitHub, Jira or Linear" tone="ai" time="at each release">Merged PRs since the last tag, linked tickets, feature flags turned on.</Step>
+<Step title="Sort" who="AI" tone="ai" time="minutes">Customer-visible changes separated from internal work, grouped by product area.</Step>
+<Step title="Connect" who="AI" tone="ai" time="minutes">Each change matched to the feature requests, tickets and accounts behind it.</Step>
+<Step title="Draft" who="AI" tone="ai" time="minutes">Changelog, sales and CS brief, in-app announcement and help center update list.</Step>
+<Step title="Approve" who="Product manager" tone="human" time="30 to 60 minutes a release">Facts checked, wording fixed, timing set, then published.</Step>
+</Flow>
+
+## What the tools charge
+
+Changelog tools handle publishing and in-app widgets well. Some now add an AI writing assistant. Prices are the published ones on 4 December 2026:
+
+| Tool | What it does | Price |
+|---|---|---|
+| [GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes) | Automatically generated release notes: list of merged PRs, contributors and a full changelog link, grouped by label via `.github/release.yml` | Included |
+| [Beamer](https://www.getbeamer.com/pricing) | In-app and standalone changelog, segmentation from Scale | Starter $49, Pro $99, Scale $249 a month billed annually ($59, $119, $299 monthly) |
+| [AnnounceKit](https://announcekit.app/pricing) | Changelog with AI assist in the post editor; in-app notifications $99 a month extra | Changelog $59 a month |
+| [LaunchNotes](https://www.launchnotes.com/pricing) | Announcements, roadmap and feedback with Smart Draft | Growth $799 a month billed annually, $999 monthly |
+
+GitHub's generated notes are the cheapest starting point and say exactly what they are: a list of pull requests. That is a changelog for developers, not for a finance team using your product. The changelog tools are good at distribution, and their AI helpers write a nicer paragraph from what you paste in. None of them reads your Jira tickets, your support queue and your CRM together to decide what each audience should hear. The [Atlassian Marketplace](https://marketplace.atlassian.com/search?query=release%20notes%20ai) has several AI release notes apps for Jira, which work from Jira issues alone.
+
+<Calc title="Napkin math: a SaaS company shipping every two weeks" caption="All inputs are assumptions for illustration. Replace them with your own release rhythm and how long notes take today." rows={[
+  ["Releases per month (assumption)", "2"],
+  ["Product manager hours per release on notes today, all versions (assumption)", "4"],
+  ["Hours per release with AI drafts and review (assumption)", "1"],
+  ["Product manager hours saved a month", "about 6"],
+  ["Accounts told directly that their request shipped (assumption)", "10 a month instead of none"]
+]} result={["What changes", "6 hours back each month, and the accounts that asked for a feature hear about it from you"]} />
+
+The hours matter less than the second line. An account that asked for a feature, got it and was told is the easiest expansion conversation your customer success team will have this quarter. The same accounts are the ones whose silence shows up later in [churn risk signals](/posts/ai-for-saas-churn-risk-signals).
+
+## Where it goes wrong
+
+<Callout title="Release notes are public, and the source material is not." tone="warning">
+PRs and tickets contain unreleased features behind flags, security fix details, customer names and internal opinions. The pipeline has to remove them before drafting, and a person has to check every public version.
+</Callout>
+
+**Unreleased features.** A PR can be merged while the feature stays behind a flag for weeks. Only changes that are switched on for the audience reading the notes belong in them. Read flag state, not merge state.
+
+**Security fixes.** A detailed description of a fixed vulnerability helps attackers against customers who have not updated, which matters if you also ship self-hosted or mobile versions. Keep security wording to what your disclosure policy allows.
+
+**Customer names.** Tickets name the customers who asked. The internal brief can list accounts; the public changelog cannot. Under [Article 5(1)(c) GDPR](https://gdpr-info.eu/art-5-gdpr/) personal data in support tickets should only be processed as far as needed, and the public notes need none of it. If an outside model reads ticket text, you need a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/).
+
+**Overclaiming.** A model that writes "faster" or "more secure" because it sounds good creates promises sales will repeat. Every claim in the draft has to trace back to a ticket or PR; the reviewer checks that.
+
+**Noise.** Forty small items a fortnight trains customers to ignore the changelog. Group minor fixes into one line and lead with the two changes people will notice.
+
+## Build or buy
+
+If you have no changelog yet, start with GitHub's generated notes for engineers and a tool like Beamer or AnnounceKit for customers, and have a person write the customer version. Build the AI layer when releases are frequent, the information sits in several tools, and you want sales, customer success and support to get their own version without someone rewriting it three times. The core is small: a script that collects PRs and tickets at each tag, a drafting prompt with your style guide and a review step in the tool where the PM already works.
+
+<Checklist title="How to start" items={[
+  "Decide which audiences get notes: public changelog, sales and CS brief, in-app, support",
+  "Agree on one label or ticket field that marks a change as customer-visible",
+  "Collect PRs, linked tickets and flag changes for the last three releases",
+  "Draft all versions with AI and compare them to what you actually published",
+  "Add a filter for flags, security fixes and customer names before anything is drafted",
+  "Link shipped tickets to the feature requests and accounts behind them",
+  "Track adoption of announced features in the four weeks after each release"
+]} />
+
+## Questions about AI for release notes
+
+### Can AI write release notes from pull requests?
+
+Yes. A model can read the merged pull requests since the last release and the tickets linked to them, separate customer-visible changes from internal work and draft notes in plain language. A product manager should check the facts and decide what is announced, because PRs often include work that is not released yet.
+
+### Does GitHub generate release notes automatically?
+
+Yes. GitHub's automatically generated release notes list the merged pull requests, the contributors and a link to the full changelog for a release. You can group pull requests by label and exclude labels or authors in a `.github/release.yml` file. The output is written for developers, not customers.
+
+### What is the difference between a changelog and release notes?
+
+A changelog is the running list of changes, usually per version. Release notes explain a release to a specific audience: what changed for them and what to do now. Most SaaS teams need one changelog and several versions of release notes for customers, sales, customer success and support.
+
+### How much do changelog tools cost?
+
+On 4 December 2026, Beamer cost $49 to $249 a month billed annually, AnnounceKit's changelog $59 a month, and LaunchNotes Growth $799 a month billed annually. GitHub's generated release notes are included in GitHub.
+
+### What should never go into public release notes?
+
+Features still behind a feature flag, details of security fixes beyond what your disclosure policy allows, customer names and internal comments from tickets, and claims nobody can back with a ticket or measurement.
+
+## Tell the customers who asked
+
+Your team already ships what customers asked for. Most of those customers never find out. Let AI read the release, connect it to the requests behind it and draft the notes for each audience, and every release becomes a reason to talk to the accounts that matter.
+
+If you run a B2B SaaS company and your release notes are late, thin or written for engineers, [tell me which tools you ship with](/contact?intent=improve). I'll suggest a first step that fits your setup. Keeping help articles in step with each release is covered in [AI for SaaS help centers](/posts/ai-for-saas-help-center-articles-from-tickets).

@@ -1,0 +1,139 @@
+---
+id: "ki-saas-release-notes-changelog"
+translationOf: "ai-for-saas-release-notes-changelog"
+title: "KI für Release Notes im SaaS: Vom gemergten Pull Request zum Changelog, den Kunden lesen"
+authorName: "Josip Ledić"
+date: "2026-12-04"
+tags: ["SaaS", "Produktmanagement", "Release Notes", "KI für kleine Unternehmen"]
+description: "Wie ein B2B-SaaS-Team mit KI aus gemergten Pull Requests und Jira- oder Linear-Tickets einen öffentlichen Changelog, eine Kurzinfo für Vertrieb und Customer Success und gezielte In-App-Hinweise macht. Mit Pendos Zahlen zu ungenutzten Funktionen, dem Anteil der Bestandskunden am Wachstum von Atlassian und GitLab, den Preisen von Beamer, AnnounceKit und LaunchNotes und dem, was nie in Release Notes gehört."
+excerpt: "Wie ein B2B-SaaS-Team mit KI aus gemergten Pull Requests und Jira- oder Linear-Tickets einen öffentlichen Changelog, eine Kurzinfo für Vertrieb und Customer Success und gezielte In-App-Hinweise macht. Mit Pendos Zahlen zu ungenutzten Funktionen, dem Anteil der Bestandskunden am Wachstum von Atlassian und GitLab, den Preisen von Beamer, AnnounceKit und LaunchNotes und dem, was nie in Release Notes gehört."
+---
+
+KI für Release Notes heißt: Ein Modell liest, was Ihr Team seit dem letzten Release gemergt hat, also Pull Requests, die Jira- oder Linear-Tickets dahinter und umgeschaltete Feature Flags, und entwirft daraus die Hinweise für jede Zielgruppe. Einen öffentlichen Changelog in verständlicher Sprache, eine kurze Information für Vertrieb und Customer Success und In-App-Hinweise für genau die Kunden, die sich die Funktion gewünscht haben. Jede Fassung prüft und gibt das Produktmanagement frei. Das Modell übernimmt das Zusammensuchen und den ersten Entwurf, also den Teil, an dem Release Notes meist scheitern oder liegen bleiben.
+
+Das Schreiben selbst ist nicht das Problem. Schwierig ist, dass die Informationen in vier Werkzeugen stecken, die Entwickler schon am nächsten Sprint sitzen und wer die Notes schreibt, aus einem PR-Titel wie „refactor billing webhooks“ erraten muss, was davon einen Kunden interessiert.
+
+## Warum Release Notes eine Umsatzfrage sind
+
+Der größte Teil des Wachstums im SaaS kommt von Kunden, die Sie schon haben. Und Kunden nutzen nur Funktionen, von denen sie wissen.
+
+<Stats title="Wachstum aus dem Bestand bei zwei börsennotierten SaaS-Anbietern" caption="Zahlen aus den aktuellen Jahresberichten (10-K) bei der US-Börsenaufsicht SEC, gelesen am 4. Dezember 2026.">
+  <Stat value="6,57 Mrd. $" label="Umsatz von Atlassian im Geschäftsjahr 2026, plus 26 %, vor allem durch bestehende Kunden" source="Atlassian 10-K, Geschäftsjahr bis 30. Juni 2026" href="https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm" />
+  <Stat value="57.334" label="Atlassian-Kunden mit mehr als 10.000 $ Cloud-ARR, die den Großteil des Cloud-Umsatzes bringen" source="Atlassian 10-K, Geschäftsjahr bis 30. Juni 2026" href="https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm" />
+  <Stat value="118 %" label="Net Revenue Retention von GitLab, bei 1.456 Kunden mit über 100.000 $ ARR" source="GitLab 10-K, Geschäftsjahr bis 31. Januar 2026" href="https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/gtlb-20260131.htm" />
+</Stats>
+
+Eine Net Revenue Retention von 118 % heißt: Die Bestandskunden von GitLab zahlten 18 % mehr als ein Jahr zuvor, ohne einen einzigen Neukunden. Atlassian führt sein Umsatzplus von 26 % im Jahresbericht „vor allem“ auf höhere Nachfrage bestehender Kunden zurück. Beides erreicht man nicht mit Funktionen, von denen niemand erfährt.
+
+Die Kehrseite ist eine ältere, aber im Produktmanagement immer noch viel zitierte Zahl. Pendos [Feature Adoption Report 2019](https://go.pendo.io/rs/185-LQW-370/images/2019%20Feature%20Adoption%20Report%20Digital.pdf) wertete die Nutzung in 615 Produkten eigener Kunden aus: 80 % der Funktionen eines durchschnittlichen Produkts werden selten oder nie genutzt, 12 % der Funktionen erzeugen 80 % der täglichen Nutzung. Das sind Daten eines Anbieters aus seinem eigenen Kundenstamm, und sie sagen nicht, warum Funktionen ungenutzt bleiben. Ein Teil von „nie genutzt“ ist aber „nie davon gehört“. Genau diesen Teil können Release Notes ändern.
+
+## Warum Release Notes oft schwach bleiben
+
+**Das Ausgangsmaterial ist für Entwickler geschrieben.** PR-Titel und Ticket-Zusammenfassungen beschreiben die Änderung von innen. Hinter „Add retry to Salesforce sync job“ steckt ein Kunde, dem letzten Monat zweimal Daten verloren gingen, und der davon nie erfährt.
+
+**Es ist niemandes Hauptaufgabe.** Das Produktmanagement schreibt die Notes freitagnachmittags aus dem Gedächtnis, oder jemand aus der Entwicklung kopiert die Liste der gemergten PRs hinein. Beides geht schneller als eine sorgfältige Fassung, und beides überspringen Kunden.
+
+**Eine Fassung für alle.** Kunden wollen wissen, was sich für sie ändert. Der Vertrieb will wissen, was er jetzt zusagen kann. Der Support will wissen, welche Artikel nicht mehr stimmen. Eine einzige Changelog-Seite bedient keinen davon gut.
+
+**Wünsche und Releases sind nicht verbunden.** Der Feature-Wunsch im CRM, die zehn Tickets dazu und der PR, der ihn umsetzt, liegen in verschiedenen Werkzeugen. Die Kunden, die gefragt haben, erfahren nicht, dass es jetzt da ist.
+
+## Was die KI übernimmt
+
+**Sie sammelt das Release.** Sie holt die seit dem letzten Tag gemergten Pull Requests, die verknüpften Jira- oder Linear-Tickets und die für alle eingeschalteten Feature Flags. Interne Änderungen wie Refactorings, Testanpassungen oder Abhängigkeits-Updates werden gebündelt und fallen aus den Kundenfassungen heraus.
+
+**Sie erklärt jede Änderung aus Kundensicht.** Für jede sichtbare Änderung liest sie Ticket, PR-Beschreibung und, wo vorhanden, die Supporttickets und Feature-Wünsche, die dazu geführt haben. Daraus schreibt sie, was sich geändert hat, für wen es gedacht ist und was jetzt zu tun ist. Fachbegriffe aus der Entwicklung werden übersetzt, nicht übernommen.
+
+**Sie schreibt eine Fassung je Zielgruppe.** Einen Eintrag im öffentlichen Changelog. Eine interne Kurzinfo für Vertrieb und Customer Success mit den Kunden, die sich die Funktion gewünscht haben. Einen In-App-Hinweis für die Nutzer des betroffenen Bereichs. Und eine Liste der Hilfe-Center-Artikel, die einen geänderten Bildschirm oder eine geänderte Einstellung beschreiben.
+
+**Sie verbindet Releases mit Wünschen.** Ausgelieferte Tickets werden den Feature-Wünschen und Supportanfragen zugeordnet, die sie beantworten. So kann Customer Success genau den Kunden Bescheid geben, die gefragt haben. Wie man diese Wünsche überhaupt erst sortiert, steht in [KI für Kundenfeedback im SaaS](/de/posts/ki-saas-kundenfeedback-feature-requests).
+
+**Das letzte Wort hat ein Mensch.** Was öffentlich gesagt wird und wann, entscheidet das Produktmanagement. Das Modell veröffentlicht nichts selbst.
+
+<Flow title="Vom gemergten Pull Request zu Hinweisen, die jede Zielgruppe liest" caption="Die KI liest und entwirft. Was Kunden sehen, entscheidet das Produktmanagement.">
+<Step title="Sammeln" who="GitHub, Jira oder Linear" tone="ai" time="bei jedem Release">Gemergte PRs seit dem letzten Tag, verknüpfte Tickets, eingeschaltete Feature Flags.</Step>
+<Step title="Sortieren" who="KI" tone="ai" time="Minuten">Für Kunden sichtbare Änderungen von interner Arbeit getrennt, nach Produktbereich gruppiert.</Step>
+<Step title="Verbinden" who="KI" tone="ai" time="Minuten">Jede Änderung den Feature-Wünschen, Tickets und Kunden dahinter zugeordnet.</Step>
+<Step title="Entwerfen" who="KI" tone="ai" time="Minuten">Changelog, Kurzinfo für Vertrieb und Customer Success, In-App-Hinweis und Liste betroffener Hilfeartikel.</Step>
+<Step title="Freigeben" who="Produktmanagement" tone="human" time="30 bis 60 Minuten je Release">Fakten geprüft, Formulierungen angepasst, Zeitpunkt festgelegt, dann veröffentlicht.</Step>
+</Flow>
+
+## Was die Werkzeuge kosten
+
+Changelog-Werkzeuge sind gut darin, Hinweise zu veröffentlichen und im Produkt anzuzeigen. Einige bieten inzwischen einen KI-Schreibassistenten. Die Preise sind die veröffentlichten Listenpreise am 4. Dezember 2026, in US-Dollar und ohne Mehrwertsteuer:
+
+| Werkzeug | Was es macht | Preis |
+|---|---|---|
+| [GitHub](https://docs.github.com/de/repositories/releasing-projects-on-github/automatically-generated-release-notes) | Automatisch generierte Release Notes: Liste der gemergten PRs, Beitragende und Link zum vollständigen Changelog, gruppiert über Labels in `.github/release.yml` | Enthalten |
+| [Beamer](https://www.getbeamer.com/pricing) | Changelog im Produkt und als eigene Seite, Segmentierung ab Scale | Starter 49 $, Pro 99 $, Scale 249 $ im Monat bei Jahreszahlung (59 $, 119 $, 299 $ monatlich) |
+| [AnnounceKit](https://announcekit.app/pricing) | Changelog mit KI-Unterstützung im Editor; In-App-Hinweise 99 $ im Monat zusätzlich | Changelog 59 $ im Monat |
+| [LaunchNotes](https://www.launchnotes.com/pricing) | Ankündigungen, Roadmap und Feedback mit „Smart Draft“ | Growth 799 $ im Monat bei Jahreszahlung, 999 $ monatlich |
+
+Die von GitHub generierten Notes sind der günstigste Einstieg und sagen ehrlich, was sie sind: eine Liste von Pull Requests. Das ist ein Changelog für Entwickler, nicht für die Buchhaltung, die Ihr Produkt nutzt. Die Changelog-Werkzeuge sind stark in der Verteilung, und ihre KI-Helfer formulieren aus dem, was Sie hineinkopieren, einen schöneren Absatz. Keines davon liest Ihre Jira-Tickets, Ihre Supportanfragen und Ihr CRM zusammen und entscheidet, was welche Zielgruppe erfahren soll. Im [Atlassian Marketplace](https://marketplace.atlassian.com/search?query=release%20notes%20ai) gibt es mehrere KI-Apps für Release Notes, die nur mit Jira-Vorgängen arbeiten.
+
+<Calc title="Überschlag: ein SaaS-Anbieter mit Release alle zwei Wochen" caption="Alle Eingaben sind Annahmen zur Veranschaulichung. Ersetzen Sie sie durch Ihren eigenen Release-Rhythmus und Ihren heutigen Aufwand." rows={[
+  ["Releases im Monat (Annahme)", "2"],
+  ["Stunden im Produktmanagement je Release für alle Fassungen heute (Annahme)", "4"],
+  ["Stunden je Release mit KI-Entwurf und Prüfung (Annahme)", "1"],
+  ["Eingesparte Stunden im Produktmanagement pro Monat", "etwa 6"],
+  ["Kunden, die direkt erfahren, dass ihr Wunsch umgesetzt ist (Annahme)", "10 im Monat statt keiner"]
+]} result={["Was sich ändert", "6 Stunden pro Monat zurück, und die Kunden, die eine Funktion wollten, erfahren es von Ihnen"]} />
+
+Die Stunden sind dabei weniger wichtig als die letzte Zeile. Ein Kunde, der sich eine Funktion gewünscht hat, sie bekommt und davon erfährt, ist das einfachste Gespräch über eine Erweiterung, das Ihr Customer Success in diesem Quartal führen wird. Dieselben Kunden fallen sonst später durch ihr Schweigen in der [KI-Churn-Prognose](/de/posts/ki-saas-churn-prognose) auf.
+
+## Worauf Sie achten müssen
+
+<Callout title="Release Notes sind öffentlich, das Ausgangsmaterial nicht." tone="warning">
+PRs und Tickets enthalten Funktionen hinter Feature Flags, Details zu Sicherheitslücken, Kundennamen und interne Einschätzungen. Das muss vor dem Entwurf herausgefiltert werden, und jede öffentliche Fassung prüft ein Mensch.
+</Callout>
+
+**Noch nicht freigegebene Funktionen.** Ein PR kann gemergt sein, während die Funktion noch wochenlang hinter einem Flag liegt. In die Notes gehört nur, was für die jeweilige Zielgruppe eingeschaltet ist. Maßgeblich ist der Zustand des Flags, nicht der Merge.
+
+**Sicherheitskorrekturen.** Eine genaue Beschreibung einer behobenen Lücke hilft Angreifern gegen Kunden, die noch nicht aktualisiert haben. Das zählt, sobald Sie auch selbst gehostete oder mobile Versionen ausliefern. Formulieren Sie Sicherheitsthemen nur so weit, wie Ihre Offenlegungsrichtlinie es vorsieht.
+
+**Kundennamen.** Tickets nennen, wer gefragt hat. Die interne Kurzinfo darf Kunden aufführen, der öffentliche Changelog nicht. Nach dem Grundsatz der Datenminimierung in [Art. 5 Abs. 1 lit. c DSGVO](https://dsgvo-gesetz.de/art-5-dsgvo/) dürfen personenbezogene Daten aus Tickets nur verarbeitet werden, soweit es nötig ist, und die öffentlichen Notes brauchen davon nichts. Liest ein externes Modell Tickettexte, brauchen Sie einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/).
+
+**Übertreibungen.** Ein Modell, das „schneller“ oder „sicherer“ schreibt, weil es gut klingt, erzeugt Versprechen, die der Vertrieb weitergibt. Jede Aussage im Entwurf muss sich auf ein Ticket oder einen PR zurückführen lassen. Das prüft die Freigabe.
+
+**Zu viel Kleinkram.** Vierzig Kleinigkeiten alle zwei Wochen gewöhnen Kunden daran, den Changelog zu übergehen. Fassen Sie kleine Korrekturen in einer Zeile zusammen und stellen Sie die zwei Änderungen nach vorn, die Nutzer bemerken werden.
+
+## Selbst bauen oder kaufen
+
+Wenn Sie noch keinen Changelog haben, fangen Sie mit den generierten GitHub-Notes für die Entwicklung und einem Werkzeug wie Beamer oder AnnounceKit für Kunden an, und lassen Sie die Kundenfassung von einem Menschen schreiben. Eine eigene KI-Schicht lohnt sich, wenn Sie häufig ausliefern, die Informationen in mehreren Werkzeugen liegen und Vertrieb, Customer Success und Support jeweils ihre eigene Fassung bekommen sollen, ohne dass jemand alles dreimal umschreibt. Der Kern ist klein: ein Skript, das bei jedem Tag PRs und Tickets einsammelt, ein Prompt mit Ihrem Styleguide und ein Freigabeschritt dort, wo das Produktmanagement ohnehin arbeitet.
+
+<Checklist title="So fangen Sie an" items={[
+  "Festlegen, welche Zielgruppen Hinweise bekommen: Changelog, Vertrieb und Customer Success, In-App, Support",
+  "Ein Label oder Ticketfeld vereinbaren, das eine Änderung als für Kunden sichtbar markiert",
+  "PRs, verknüpfte Tickets und Flag-Änderungen der letzten drei Releases sammeln",
+  "Alle Fassungen per KI entwerfen und mit dem vergleichen, was tatsächlich veröffentlicht wurde",
+  "Vor jedem Entwurf Flags, Sicherheitskorrekturen und Kundennamen herausfiltern",
+  "Ausgelieferte Tickets mit den Feature-Wünschen und Kunden dahinter verknüpfen",
+  "Die Nutzung angekündigter Funktionen in den vier Wochen nach jedem Release verfolgen"
+]} />
+
+## Häufige Fragen zu KI für Release Notes
+
+### Kann KI Release Notes aus Pull Requests schreiben?
+
+Ja. Ein Modell kann die seit dem letzten Release gemergten Pull Requests und die verknüpften Tickets lesen, für Kunden sichtbare Änderungen von interner Arbeit trennen und Hinweise in verständlicher Sprache entwerfen. Das Produktmanagement sollte die Fakten prüfen und entscheiden, was angekündigt wird, weil PRs oft Arbeit enthalten, die noch nicht freigegeben ist.
+
+### Erstellt GitHub Release Notes automatisch?
+
+Ja. Die automatisch generierten Release Notes von GitHub listen die gemergten Pull Requests, die Beitragenden und einen Link zum vollständigen Changelog eines Releases. Über eine Datei `.github/release.yml` lassen sich PRs nach Labels gruppieren und Labels oder Personen ausschließen. Das Ergebnis richtet sich an Entwickler, nicht an Kunden.
+
+### Was ist der Unterschied zwischen Changelog und Release Notes?
+
+Ein Changelog ist die fortlaufende Liste der Änderungen, meist je Version. Release Notes erklären ein Release einer bestimmten Zielgruppe: was sich für sie ändert und was jetzt zu tun ist. Die meisten SaaS-Teams brauchen einen Changelog und mehrere Fassungen von Release Notes für Kunden, Vertrieb, Customer Success und Support.
+
+### Was kosten Changelog-Werkzeuge?
+
+Am 4. Dezember 2026 kostete Beamer 49 bis 249 $ im Monat bei Jahreszahlung, der Changelog von AnnounceKit 59 $ im Monat und LaunchNotes Growth 799 $ im Monat bei Jahreszahlung. Die generierten Release Notes von GitHub sind in GitHub enthalten.
+
+### Was gehört nie in öffentliche Release Notes?
+
+Funktionen, die noch hinter einem Feature Flag liegen, Details zu Sicherheitskorrekturen über Ihre Offenlegungsrichtlinie hinaus, Kundennamen und interne Kommentare aus Tickets sowie Aussagen, die sich durch kein Ticket und keine Messung belegen lassen.
+
+## Sagen Sie es den Kunden, die gefragt haben
+
+Ihr Team liefert längst, was Kunden sich wünschen. Die meisten dieser Kunden erfahren es nie. Lassen Sie die KI das Release lesen, mit den Wünschen dahinter verbinden und die Hinweise für jede Zielgruppe entwerfen. Dann wird jedes Release zu einem guten Anlass, mit den Kunden zu sprechen, auf die es ankommt.
+
+Wenn Sie ein B2B-SaaS-Unternehmen führen und Ihre Release Notes spät, dünn oder nur für Entwickler geschrieben sind, [schreiben Sie mir, mit welchen Werkzeugen Sie ausliefern](/de/kontakt?intent=improve). Ich schlage Ihnen einen ersten, überschaubaren Schritt vor, der zu Ihrer Umgebung passt. Wie das Hilfe-Center mit jedem Release Schritt hält, steht in [KI für das Hilfe-Center im SaaS](/de/posts/ki-saas-hilfe-center-artikel-aus-tickets).
