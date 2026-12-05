@@ -1,0 +1,143 @@
+---
+id: "ai-for-saas-onboarding-activation"
+title: "AI for SaaS Onboarding: Finding Stuck Accounts Before the Trial Ends"
+authorName: "Josip Ledić"
+date: "2026-12-05"
+tags: ["SaaS", "Customer success", "Onboarding", "AI for small business"]
+description: "How a B2B SaaS team can use AI to spot new accounts that stall during a trial or onboarding, using product events, kickoff call notes, support tickets and the CRM, and to draft the next step for each one. With what Dropbox, HubSpot, Sprout Social and Freshworks report about trials and onboarding, what Userpilot, Appcues, Chameleon, UserGuiding and Pendo charge, and the data rules for onboarding emails and product tracking."
+excerpt: "How a B2B SaaS team can use AI to spot new accounts that stall during a trial or onboarding, using product events, kickoff call notes, support tickets and the CRM, and to draft the next step for each one. With what Dropbox, HubSpot, Sprout Social and Freshworks report about trials and onboarding, what Userpilot, Appcues, Chameleon, UserGuiding and Pendo charge, and the data rules for onboarding emails and product tracking."
+---
+
+AI for SaaS onboarding means a model watches every new account during its trial or first weeks (which setup steps are done, who has logged in, what the kickoff call promised, which support tickets came in) and flags the accounts that are stuck, with a short reason and a drafted next step: an email from the account owner, a task for customer success, or a fix to an in-app guide. People decide what gets sent. The model does the daily reading across tools that nobody on a small team has time for.
+
+In B2B the unit that converts and renews is the account, not the user. One person clicking through a product tour does not mean the company connected its data, invited its team or got the result it bought the product for. That gap is where most onboarding tools stop and where AI helps.
+
+## Why onboarding decides revenue
+
+Most SaaS companies let customers start on their own, and a free trial or self-serve signup is the front door. The annual reports of public SaaS companies show how much depends on what happens after signup.
+
+<Stats title="What public SaaS companies report about trials and onboarding" caption="Figures from the latest annual reports filed with the SEC, read on 5 December 2026.">
+  <Stat value="18.08m of 700m+" label="Dropbox paying users out of more than 700 million registered users; over 90 % of revenue comes from self-serve" source="Dropbox 10-K, FY 2025" href="https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm" />
+  <Stat value="$67.3m vs $63.2m" label="HubSpot revenue from onboarding, training, consulting and Payments, against the cost of delivering it" source="HubSpot 10-K, FY 2025" href="https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm" />
+  <Stat value="30 days" label="the initial free trial Sprout Social encourages the majority of its customers to start with" source="Sprout Social 10-K, FY 2025" href="https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm" />
+</Stats>
+
+Dropbox is the extreme case: a product most people use for free, where its 10-K counts only 18.08 million paying users among more than 700 million registered ones and says growth depends on converting registered users "through in-product prompts and notifications, and time-limited trials". A B2B tool with a 14-day trial converts a far higher share, but the logic is the same: a trial that never reaches its first result is a lost sale.
+
+The HubSpot line is the one I find most telling. HubSpot sells onboarding as a service, and in 2025 that revenue (which also includes Payments) was $67.3 million against $63.2 million of cost. In 2023 it was $46.8 million of revenue against $54.7 million of cost, a loss. Even the company that wrote the playbook on inbound treats hands-on onboarding as something to break even on, not to profit from. It is worth doing because it protects the subscription. That is why the hours a customer success manager spends checking accounts by hand are the thing to cut, not the onboarding itself.
+
+[Freshworks' 10-K](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) describes the same setup most smaller SaaS companies copy: 14-day free trials, and digital onboarding, directly or with partners, for all customers. Sprout Social adds that a significant portion of its customers subscribe without talking to sales. When nobody from sales is involved, the product and the onboarding emails are the only things that can notice an account is stuck.
+
+## Where onboarding breaks in a small SaaS company
+
+**Activation is defined per user, but bought per account.** The analytics tool says 40 people finished the tour. It does not say that only 3 of 12 trial companies connected their CRM, which is the step that predicts a purchase.
+
+**The signals sit in five tools.** Product events in the analytics tool, the kickoff call notes in the CRM or a call recorder, setup questions in the helpdesk, billing in Stripe, and the CSM's own notes in a spreadsheet. No one looks at all five for every account every day.
+
+**Emails are sent by schedule, not by situation.** Day 3 gets the "invite your team" email, even if the account invited its team on day 1 and is stuck on the import instead.
+
+**The kickoff call is forgotten.** The customer said on the call that they need the Salesforce sync live before their board meeting on the 20th. That sentence is in a transcript nobody reads again.
+
+**Customer success finds out too late.** The first sign of trouble is a cancelled trial or a renewal call where the customer says they never really got started. That pattern is covered in [AI for SaaS churn risk signals](/posts/ai-for-saas-churn-risk-signals).
+
+## What the AI layer does
+
+**Keeps one onboarding record per account.** Every day it pulls product events (setup steps, logins by role, integrations connected, data imported), CRM fields, call notes, support tickets and billing status into one record per trial or new customer.
+
+**Compares each account with the ones that converted.** You define the milestones that matter (for example: data source connected, second user invited, first report shared). The model checks where each account is against your own converted accounts at the same day of the trial, and reads the free text for what the numbers miss: "waiting on IT for SSO", "evaluating against a competitor", "champion on holiday until Monday".
+
+**Explains why an account is stuck.** Not a score, but a sentence a person can act on: "Connected HubSpot on day 2, import failed twice (ticket 4812), no login since. Kickoff notes say go-live is planned before 20 January."
+
+**Drafts the next step.** A short email from the account owner that refers to what actually happened, a task in the CRM for the CSM, or a suggestion to the product team when ten accounts stall on the same screen. The CSM edits and sends; nothing goes out on its own at first.
+
+**Turns the kickoff call into a plan.** From the call transcript it drafts a written onboarding plan with the customer's goal, dates, owners and the milestones above, and checks progress against it every day.
+
+<Flow title="From signup to a person deciding the next step" caption="AI reads and drafts. Customer success decides what is sent.">
+<Step title="Collect" who="Product analytics, CRM, helpdesk, billing" tone="ai" time="daily">Setup steps, logins by role, integrations, tickets, call notes and trial dates per account.</Step>
+<Step title="Compare" who="AI" tone="ai" time="minutes">Each account checked against the milestones of accounts that converted, on the same trial day.</Step>
+<Step title="Explain" who="AI" tone="ai" time="minutes">Stuck accounts listed with the reason in one or two sentences and the evidence linked.</Step>
+<Step title="Draft" who="AI" tone="ai" time="minutes">Email, CRM task or product fix suggestion for each stuck account.</Step>
+<Step title="Decide" who="Customer success or account owner" tone="human" time="20 to 30 minutes a day">Drafts edited, sent or dropped; patterns passed to product.</Step>
+</Flow>
+
+## What the onboarding tools charge
+
+In-app onboarding tools are good at what they do: product tours, checklists, tooltips and in-app surveys, priced by monthly active or tracked users. Several now have AI assistants that help build guides. Published prices on 5 December 2026:
+
+| Tool | What you get | Published price |
+|---|---|---|
+| [Userpilot](https://userpilot.com/pricing/) | In-app guides, segmentation, analytics, AI agent | Starter $299 a month up to 2,000 MAU, Growth from $849 a month |
+| [Appcues](https://www.appcues.com/pricing) | In-app and lifecycle engagement | Grow from $9,000 a year, scaling with MAU up to 50,000 |
+| [Chameleon](https://www.chameleon.io/pricing) | Product tours, AI copilot for building and testing | Startup from $279 for 2,000 MTUs, Pro from $750 a month for 5,000 MTUs |
+| [UserGuiding](https://www.userguiding.com/pricing) | Guides, checklists, resource center | Starter from $249 a month ($2,988 a year), Growth from $499 a month |
+| [Pendo](https://www.pendo.io/pricing/) | Product analytics and in-app guides | Free up to 500 MAU, paid plans on request |
+
+These tools see what users do inside the product. They do not read the kickoff call, the support ticket about the failed import or the CRM note that the champion left. If your product is simple and users can reach value alone, a tour tool may be all you need. If onboarding involves integrations, data imports, several roles and a human CSM, the problem is not the tour. It is that nobody sees the whole account.
+
+<Calc title="Napkin math: 60 new trials a month" caption="All inputs are assumptions for illustration. Replace them with your own trial volume, conversion and contract value." rows={[
+  ["New trial accounts a month (assumption)", "60"],
+  ["Trial to paid conversion today (assumption)", "15 %, 9 accounts"],
+  ["Average first-year contract (assumption)", "$6,000"],
+  ["Extra accounts converted because stuck ones were caught in time (assumption)", "2 a month"],
+  ["Added first-year contract value a month", "$12,000"]
+]} result={["What changes", "2 more paying accounts a month is about $144,000 of first-year contract value a year"]} />
+
+The point of the example is the shape, not the numbers. Two saved trials a month pays for the whole setup many times over, and the CSM spends the morning on the five accounts that need a person instead of checking forty dashboards.
+
+## Where it goes wrong
+
+<Callout title="Onboarding data is personal data, and onboarding emails can be marketing." tone="warning">
+Product events and call transcripts are tied to named people. Decide what you track, on what legal basis, and which emails are service messages and which are advertising, before an AI drafts anything.
+</Callout>
+
+**Tracking without a basis.** If your analytics script stores or reads information on the user's device, the ePrivacy rules apply in the EU. In Germany, [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html) requires consent unless the access is strictly necessary for the service the user asked for. Server-side events from your own backend avoid most of that question; a third-party tracker in the browser does not.
+
+**Onboarding emails that are really upsells.** An email about a failed import is a service message. An email pushing a higher plan is advertising, and under [Article 6 GDPR](https://gdpr-info.eu/art-6-gdpr/) and national rules such as § 7 UWG in Germany it needs a legal basis of its own. Keep the two apart in the drafts.
+
+**Sending call transcripts to a model.** Kickoff calls contain names, internal plans and sometimes customer data shown on screen. If an outside model reads them, you need a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/), and you should strip what the onboarding plan does not need.
+
+**Wrong milestones.** If the milestones are not the ones that predict a purchase, the model will chase the wrong accounts very efficiently. Check them against your own converted and lost trials before trusting the list.
+
+**Too many automated nudges.** A trial that gets an AI email every day learns to ignore you. Start with drafts that a person sends, and send fewer, better messages.
+
+## Build or buy
+
+If users can reach value inside the product alone, buy a tour and checklist tool and spend your time on the product. Build the AI layer when onboarding needs integrations, imports, several roles or a kickoff call, when your CSMs check accounts by hand, and when the signals already exist in your analytics, CRM and helpdesk. The core is a daily job that pulls those sources into one record per account, a comparison against your converted accounts, and a short list with drafts in the tool customer success already uses.
+
+<Checklist title="How to start" items={[
+  "List the three or four milestones your converted accounts reached and your lost trials did not",
+  "Check that each milestone is tracked per account, not only per user",
+  "Pull product events, CRM, call notes and tickets for last quarter's trials into one table",
+  "Let a model explain, for each lost trial, where it stalled, and compare with what the CSM remembers",
+  "Run a daily stuck-account list with drafted emails for four weeks, sent only after review",
+  "Separate service emails from upsell emails and check the legal basis for each",
+  "Measure trial conversion and time to first milestone before and after"
+]} />
+
+## Questions about AI for SaaS onboarding
+
+### How can AI improve SaaS onboarding?
+
+AI reads product usage, CRM data, kickoff call notes and support tickets for every new account and flags the ones that stall, with the reason and a drafted next step. A customer success manager reviews the list and decides what to send. It replaces manual account checks, not the people doing onboarding.
+
+### What is activation in B2B SaaS?
+
+Activation is the point at which a new account first gets the result it signed up for, defined by a few milestones such as connecting a data source, inviting colleagues or sharing a first report. In B2B it should be measured per account, because a company buys and renews, not a single user.
+
+### How much do user onboarding tools cost?
+
+On 5 December 2026, Userpilot started at $299 a month for up to 2,000 monthly active users, Appcues at $9,000 a year, Chameleon at $279 for 2,000 tracked users, UserGuiding at $249 a month, and Pendo had a free plan for up to 500 monthly active users with paid plans on request.
+
+### Can AI write onboarding emails?
+
+Yes, and it writes better ones when it knows what happened in the account: which step failed, what the customer said on the kickoff call and which ticket is open. Start with drafts that a person reviews, and keep service messages separate from upsell emails, which need their own legal basis in the EU.
+
+### Do I need consent to track product usage in onboarding?
+
+In the EU, storing or reading information on a user's device needs consent unless it is strictly necessary for the service the user requested; in Germany that is § 25 TDDDG. Events recorded by your own backend raise fewer questions than a third-party tracker in the browser. The processing itself also needs a legal basis under the GDPR.
+
+## Catch the accounts that are about to go quiet
+
+Every SaaS company has trials that would have converted if someone had noticed on day 4 that the import failed. AI can do that noticing every day, across every tool, and hand your team a short list with the reason and a draft.
+
+If you run a B2B SaaS company and your trials or new customers stall during onboarding, [tell me where your onboarding data lives](/contact?intent=improve). I'll suggest a first step that fits your setup. Answering the setup questions that come in during onboarding is covered in [AI for SaaS support ticket triage](/posts/ai-for-saas-support-ticket-triage), and keeping setup guides current in [AI for SaaS help centers](/posts/ai-for-saas-help-center-articles-from-tickets).
