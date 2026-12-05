@@ -1,0 +1,144 @@
+---
+id: "ki-saas-onboarding-aktivierung"
+translationOf: "ai-for-saas-onboarding-activation"
+title: "KI im SaaS-Onboarding: Festgefahrene Testkonten erkennen, bevor die Testphase endet"
+authorName: "Josip Ledić"
+date: "2026-12-05"
+tags: ["SaaS", "Customer Success", "Onboarding", "KI für kleine Unternehmen"]
+description: "Wie ein B2B-SaaS-Team mit KI neue Konten erkennt, die in der Testphase oder im Onboarding hängen bleiben, aus Produktdaten, Kickoff-Notizen, Support-Tickets und CRM, und für jedes Konto den nächsten Schritt entwirft. Mit den Angaben von Dropbox, HubSpot, Sprout Social und Freshworks zu Testphasen und Onboarding, den Preisen von Userpilot, Appcues, Chameleon, UserGuiding und Pendo und den Regeln aus TDDDG, UWG und DSGVO."
+excerpt: "Wie ein B2B-SaaS-Team mit KI neue Konten erkennt, die in der Testphase oder im Onboarding hängen bleiben, aus Produktdaten, Kickoff-Notizen, Support-Tickets und CRM, und für jedes Konto den nächsten Schritt entwirft. Mit den Angaben von Dropbox, HubSpot, Sprout Social und Freshworks zu Testphasen und Onboarding, den Preisen von Userpilot, Appcues, Chameleon, UserGuiding und Pendo und den Regeln aus TDDDG, UWG und DSGVO."
+---
+
+KI im SaaS-Onboarding heißt: Ein Modell sieht sich jedes neue Konto während der Testphase oder der ersten Wochen an, also welche Einrichtungsschritte erledigt sind, wer sich angemeldet hat, was im Kickoff-Gespräch vereinbart wurde und welche Support-Tickets eingegangen sind. Konten, die nicht weiterkommen, meldet es mit einer kurzen Begründung und einem Entwurf für den nächsten Schritt: eine E-Mail der zuständigen Person, eine Aufgabe für Customer Success oder ein Hinweis an das Produktteam. Was verschickt wird, entscheiden Menschen. Das Modell übernimmt das tägliche Lesen über mehrere Werkzeuge hinweg, für das in einem kleinen Team niemand Zeit hat.
+
+Im B2B-Geschäft kauft und verlängert ein Unternehmen, nicht ein einzelner Nutzer. Dass eine Person eine Produkttour durchgeklickt hat, heißt noch nicht, dass die Firma ihre Daten angebunden, das Team eingeladen und das erreicht hat, wofür sie das Produkt testet. Genau dort hören die meisten Onboarding-Werkzeuge auf, und dort hilft KI.
+
+## Warum das Onboarding über den Umsatz entscheidet
+
+Die meisten SaaS-Anbieter lassen neue Kunden selbst starten, über eine kostenlose Testphase oder eine Selbstregistrierung. Die Jahresberichte börsennotierter SaaS-Unternehmen zeigen, wie viel davon abhängt, was nach der Anmeldung passiert.
+
+<Stats title="Was börsennotierte SaaS-Unternehmen zu Testphasen und Onboarding berichten" caption="Zahlen aus den jüngsten Jahresberichten (Form 10-K) bei der US-Börsenaufsicht SEC, gelesen am 5. Dezember 2026.">
+  <Stat value="18,08 Mio. von 700 Mio.+" label="zahlende Nutzer bei Dropbox unter mehr als 700 Millionen registrierten; über 90 % des Umsatzes kommen aus dem Selbstbedienungskanal" source="Dropbox 10-K, Geschäftsjahr 2025" href="https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm" />
+  <Stat value="67,3 vs. 63,2 Mio. $" label="Umsatz von HubSpot mit Onboarding, Schulung, Beratung und Payments, gegenüber den Kosten dafür" source="HubSpot 10-K, Geschäftsjahr 2025" href="https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm" />
+  <Stat value="30 Tage" label="kostenlose Testphase, mit der Sprout Social die Mehrheit seiner Kunden starten lässt" source="Sprout Social 10-K, Geschäftsjahr 2025" href="https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm" />
+</Stats>
+
+Dropbox ist der Extremfall: ein Produkt, das die meisten kostenlos nutzen. Der Jahresbericht nennt 18,08 Millionen zahlende Nutzer bei über 700 Millionen registrierten und sagt ausdrücklich, dass das Wachstum davon abhängt, registrierte Nutzer über Hinweise im Produkt und befristete Testphasen zu zahlenden zu machen. Ein B2B-Werkzeug mit 14 Tagen Testphase wandelt einen viel größeren Anteil um, aber das Prinzip ist dasselbe: Eine Testphase, die nie beim ersten Ergebnis ankommt, ist ein verlorener Abschluss.
+
+Am aufschlussreichsten finde ich die Zahl von HubSpot. HubSpot verkauft Onboarding als Dienstleistung. 2025 standen diesem Umsatz (in dem auch Payments steckt) 67,3 Millionen Dollar Erlös und 63,2 Millionen Dollar Kosten gegenüber. 2023 waren es 46,8 Millionen Erlös und 54,7 Millionen Kosten, also ein Verlust. Selbst dort ist begleitetes Onboarding etwas, das sich gerade so trägt. Es lohnt sich, weil es das Abonnement sichert. Deshalb sollte man die Stunden einsparen, in denen Customer Success Konten von Hand durchsieht, und nicht das Onboarding selbst.
+
+Der [Jahresbericht von Freshworks](https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm) beschreibt das Modell, das viele kleinere SaaS-Anbieter übernehmen: 14 Tage kostenlos testen und ein digitales Onboarding für alle Kunden, selbst oder über Partner. Sprout Social ergänzt, dass ein erheblicher Teil der Kunden abschließt, ohne je mit dem Vertrieb gesprochen zu haben. Wenn kein Vertrieb beteiligt ist, können nur das Produkt und die Onboarding-Nachrichten bemerken, dass ein Konto feststeckt.
+
+## Wo das Onboarding in kleinen SaaS-Unternehmen hakt
+
+**Aktivierung wird pro Nutzer gemessen, gekauft wird pro Konto.** Das Analysewerkzeug meldet, dass 40 Personen die Tour abgeschlossen haben. Es meldet nicht, dass nur 3 von 12 Testfirmen ihr CRM angebunden haben, und genau dieser Schritt sagt einen Kauf voraus.
+
+**Die Signale liegen in fünf Werkzeugen.** Produktereignisse in der Analyse, Kickoff-Notizen im CRM oder im Gesprächsrecorder, Einrichtungsfragen im Helpdesk, Zahlungen in Stripe und die eigenen Notizen von Customer Success in einer Tabelle. Niemand sieht sich alle fünf für jedes Konto jeden Tag an.
+
+**E-Mails folgen dem Kalender, nicht der Lage.** An Tag 3 kommt die Mail „Laden Sie Ihr Team ein“, auch wenn das Team längst eingeladen ist und der Import hängt.
+
+**Das Kickoff-Gespräch gerät in Vergessenheit.** Der Kunde hat gesagt, dass die Salesforce-Anbindung vor der Beiratssitzung am 20. laufen muss. Dieser Satz steht in einem Transkript, das niemand mehr liest.
+
+**Customer Success erfährt es zu spät.** Das erste Anzeichen ist eine abgebrochene Testphase oder ein Verlängerungsgespräch, in dem der Kunde sagt, er sei nie richtig gestartet. Dieses Muster beschreibe ich in [KI-Churn-Prognose für SaaS](/de/posts/ki-saas-churn-prognose).
+
+## Was die KI übernimmt
+
+**Eine Onboarding-Akte pro Konto.** Jeden Tag führt sie Produktereignisse (Einrichtungsschritte, Anmeldungen nach Rolle, angebundene Integrationen, importierte Daten), CRM-Felder, Gesprächsnotizen, Support-Tickets und den Zahlungsstatus zu einer Akte pro Testkonto oder Neukunde zusammen.
+
+**Der Vergleich mit Konten, die gekauft haben.** Sie legen die Meilensteine fest, auf die es ankommt, etwa Datenquelle angebunden, zweite Person eingeladen, erster Bericht geteilt. Das Modell prüft, wo jedes Konto im Vergleich zu Ihren eigenen gewonnenen Konten am selben Tag der Testphase steht, und liest aus dem Freitext, was die Zahlen nicht zeigen: „wartet auf die IT wegen SSO“, „vergleicht mit Wettbewerber“, „Ansprechpartnerin bis Montag im Urlaub“.
+
+**Eine Begründung statt einer Punktzahl.** Ein Satz, mit dem jemand arbeiten kann: „HubSpot an Tag 2 angebunden, Import zweimal fehlgeschlagen (Ticket 4812), seitdem keine Anmeldung. Laut Kickoff soll der Start vor dem 20. Januar sein.“
+
+**Ein Entwurf für den nächsten Schritt.** Eine kurze E-Mail der zuständigen Person, die sich auf das bezieht, was tatsächlich passiert ist, eine Aufgabe im CRM oder ein Hinweis an das Produktteam, wenn zehn Konten an derselben Stelle hängen. Customer Success prüft und verschickt. Anfangs geht nichts automatisch hinaus.
+
+**Ein Onboarding-Plan aus dem Kickoff.** Aus dem Gesprächstranskript entsteht ein schriftlicher Plan mit Ziel, Terminen, Zuständigkeiten und den Meilensteinen, gegen den der Fortschritt täglich geprüft wird.
+
+<Flow title="Von der Anmeldung bis zur Entscheidung über den nächsten Schritt" caption="Die KI liest und entwirft. Customer Success entscheidet, was verschickt wird.">
+<Step title="Sammeln" who="Produktanalyse, CRM, Helpdesk, Abrechnung" tone="ai" time="täglich">Einrichtungsschritte, Anmeldungen nach Rolle, Integrationen, Tickets, Gesprächsnotizen und Testzeitraum je Konto.</Step>
+<Step title="Vergleichen" who="KI" tone="ai" time="Minuten">Jedes Konto gegen die Meilensteine gewonnener Konten am selben Testtag.</Step>
+<Step title="Begründen" who="KI" tone="ai" time="Minuten">Festgefahrene Konten mit Grund in ein bis zwei Sätzen und verlinkten Belegen.</Step>
+<Step title="Entwerfen" who="KI" tone="ai" time="Minuten">E-Mail, CRM-Aufgabe oder Hinweis ans Produktteam je Konto.</Step>
+<Step title="Entscheiden" who="Customer Success oder Kundenbetreuung" tone="human" time="20 bis 30 Minuten am Tag">Entwürfe angepasst, verschickt oder verworfen; wiederkehrende Muster gehen ans Produkt.</Step>
+</Flow>
+
+## Was Onboarding-Werkzeuge kosten
+
+In-App-Onboarding-Werkzeuge können, wofür sie gebaut sind: Produkttouren, Checklisten, Tooltips und Umfragen im Produkt, abgerechnet nach monatlich aktiven oder erfassten Nutzern. Mehrere bieten inzwischen KI-Assistenten zum Erstellen von Anleitungen. Veröffentlichte Preise am 5. Dezember 2026:
+
+| Werkzeug | Was Sie bekommen | Veröffentlichter Preis |
+|---|---|---|
+| [Userpilot](https://userpilot.com/pricing/) | In-App-Anleitungen, Segmente, Analyse, KI-Agent | Starter 299 $ im Monat bis 2.000 aktive Nutzer, Growth ab 849 $ im Monat |
+| [Appcues](https://www.appcues.com/pricing) | In-App- und Lifecycle-Ansprache | Grow ab 9.000 $ im Jahr, steigt mit aktiven Nutzern bis 50.000 |
+| [Chameleon](https://www.chameleon.io/pricing) | Produkttouren, KI-Copilot zum Erstellen und Testen | Startup ab 279 $ für 2.000 erfasste Nutzer, Pro ab 750 $ im Monat für 5.000 |
+| [UserGuiding](https://www.userguiding.com/pricing) | Anleitungen, Checklisten, Hilfebereich | Starter ab 249 $ im Monat (2.988 $ im Jahr), Growth ab 499 $ im Monat |
+| [Pendo](https://www.pendo.io/pricing/) | Produktanalyse und In-App-Anleitungen | kostenlos bis 500 aktive Nutzer, bezahlte Pläne auf Anfrage |
+
+Diese Werkzeuge sehen, was Nutzer im Produkt tun. Das Kickoff-Gespräch, das Ticket zum fehlgeschlagenen Import oder die CRM-Notiz, dass die Ansprechpartnerin gewechselt hat, lesen sie nicht. Wenn Ihr Produkt einfach ist und Nutzer allein zum Ergebnis kommen, reicht ein Tour-Werkzeug vielleicht völlig. Wenn zum Onboarding Integrationen, Datenimporte, mehrere Rollen und eine Betreuerin gehören, liegt das Problem nicht in der Tour, sondern darin, dass niemand das ganze Konto im Blick hat.
+
+<Calc title="Überschlag: 60 neue Testkonten im Monat" caption="Alle Werte sind Annahmen zur Veranschaulichung. Setzen Sie Ihre eigenen Testzahlen, Abschlussquote und Vertragswerte ein." rows={[
+  ["Neue Testkonten im Monat (Annahme)", "60"],
+  ["Abschlussquote heute (Annahme)", "15 %, also 9 Konten"],
+  ["Durchschnittlicher Vertragswert im ersten Jahr (Annahme)", "6.000 $"],
+  ["Zusätzlich gewonnene Konten, weil Festgefahrene rechtzeitig auffallen (Annahme)", "2 im Monat"],
+  ["Zusätzlicher Vertragswert im ersten Jahr, pro Monat", "12.000 $"]
+]} result={["Was sich ändert", "2 zusätzliche zahlende Konten im Monat ergeben rund 144.000 $ Vertragswert im ersten Jahr, aufs Jahr gerechnet"]} />
+
+Es geht um die Größenordnung, nicht um die genauen Zahlen. Zwei gerettete Testphasen im Monat tragen den Aufbau um ein Vielfaches, und Customer Success verbringt den Vormittag mit den fünf Konten, die wirklich eine Person brauchen, statt vierzig Dashboards durchzusehen.
+
+## Worauf Sie achten müssen
+
+<Callout title="Onboarding-Daten sind personenbezogen, und Onboarding-Mails können Werbung sein." tone="warning">
+Produktereignisse und Gesprächstranskripte hängen an benannten Personen. Klären Sie, was Sie erfassen, auf welcher Rechtsgrundlage und welche Mails Servicenachrichten und welche Werbung sind, bevor eine KI etwas entwirft.
+</Callout>
+
+**Erfassung ohne Einwilligung.** Wenn Ihr Analyseskript Informationen auf dem Gerät des Nutzers speichert oder ausliest, gilt [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html): Das ist nur mit Einwilligung zulässig, es sei denn, es ist unbedingt erforderlich, damit Sie den ausdrücklich gewünschten Dienst bereitstellen können. Ereignisse, die Ihr eigenes Backend aufzeichnet, werfen diese Frage meist nicht auf, ein Tracker eines Drittanbieters im Browser schon.
+
+**Onboarding-Mails, die eigentlich Upsell sind.** Eine Mail zum fehlgeschlagenen Import ist eine Servicenachricht. Eine Mail, die einen höheren Tarif bewirbt, ist Werbung. Für Werbung per E-Mail verlangt [§ 7 Abs. 2 Nr. 2 UWG](https://www.gesetze-im-internet.de/uwg_2004/__7.html) eine vorherige ausdrückliche Einwilligung, mit der engen Ausnahme des Absatzes 3 für eigene ähnliche Angebote an Bestandskunden. Halten Sie beides in den Entwürfen strikt getrennt.
+
+**Gesprächstranskripte bei einem externen Modell.** Kickoff-Gespräche enthalten Namen, interne Pläne und manchmal Kundendaten, die auf dem Bildschirm zu sehen waren. Wenn ein externes Modell sie liest, brauchen Sie einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/) und sollten vorher entfernen, was der Onboarding-Plan nicht braucht.
+
+**Falsche Meilensteine.** Wenn die Meilensteine nicht die sind, die einen Kauf vorhersagen, verfolgt das Modell sehr gründlich die falschen Konten. Prüfen Sie sie an Ihren eigenen gewonnenen und verlorenen Testkonten, bevor Sie der Liste trauen.
+
+**Zu viele automatische Erinnerungen.** Ein Testkonto, das jeden Tag eine KI-Mail bekommt, lernt, Sie zu ignorieren. Beginnen Sie mit Entwürfen, die ein Mensch verschickt, und schicken Sie weniger, dafür bessere Nachrichten.
+
+## Selbst bauen oder kaufen
+
+Wenn Nutzer im Produkt allein zum Ergebnis kommen, kaufen Sie ein Werkzeug für Touren und Checklisten und stecken Sie Ihre Zeit ins Produkt. Ein eigener KI-Baustein lohnt sich, wenn zum Onboarding Integrationen, Importe, mehrere Rollen oder ein Kickoff gehören, wenn Customer Success Konten von Hand durchsieht und wenn die Signale ohnehin schon in Analyse, CRM und Helpdesk liegen. Der Kern ist überschaubar: ein täglicher Abgleich, der diese Quellen zu einer Akte pro Konto zusammenführt, der Vergleich mit Ihren gewonnenen Konten und eine kurze Liste mit Entwürfen in dem Werkzeug, mit dem Customer Success ohnehin arbeitet. Ich würde schrittweise beginnen, mit den Testkonten des letzten Quartals und ohne automatischen Versand.
+
+<Checklist title="So fangen Sie an" items={[
+  "Die drei oder vier Meilensteine festhalten, die gewonnene Konten erreicht haben und verlorene nicht",
+  "Prüfen, ob jeder Meilenstein pro Konto erfasst wird und nicht nur pro Nutzer",
+  "Produktereignisse, CRM, Gesprächsnotizen und Tickets der Testkonten des letzten Quartals in einer Tabelle zusammenführen",
+  "Für jede verlorene Testphase von einem Modell erklären lassen, wo sie hängen blieb, und mit der Erinnerung von Customer Success vergleichen",
+  "Vier Wochen lang eine tägliche Liste festgefahrener Konten mit Mail-Entwürfen erstellen, verschickt erst nach Prüfung",
+  "Servicemails und Werbemails trennen und für jede Art die Rechtsgrundlage klären",
+  "Abschlussquote und Zeit bis zum ersten Meilenstein vorher und nachher messen"
+]} />
+
+## Häufige Fragen zu KI im SaaS-Onboarding
+
+### Wie kann KI das SaaS-Onboarding verbessern?
+
+Die KI liest für jedes neue Konto Produktnutzung, CRM-Daten, Kickoff-Notizen und Support-Tickets und meldet die Konten, die nicht weiterkommen, mit Begründung und einem Entwurf für den nächsten Schritt. Customer Success prüft die Liste und entscheidet, was verschickt wird. Sie ersetzt das manuelle Durchsehen der Konten, nicht die Menschen im Onboarding.
+
+### Was bedeutet Aktivierung im B2B-SaaS?
+
+Aktivierung ist der Moment, in dem ein neues Konto zum ersten Mal das Ergebnis erreicht, für das es sich angemeldet hat, festgemacht an wenigen Meilensteinen wie einer angebundenen Datenquelle, eingeladenen Kollegen oder einem ersten geteilten Bericht. Im B2B sollte man sie pro Konto messen, weil ein Unternehmen kauft und verlängert, nicht ein einzelner Nutzer.
+
+### Was kosten Onboarding-Werkzeuge?
+
+Am 5. Dezember 2026 kostete Userpilot ab 299 $ im Monat für bis zu 2.000 aktive Nutzer, Appcues ab 9.000 $ im Jahr, Chameleon ab 279 $ für 2.000 erfasste Nutzer und UserGuiding ab 249 $ im Monat. Pendo bietet einen kostenlosen Plan bis 500 aktive Nutzer, bezahlte Pläne nur auf Anfrage.
+
+### Darf KI Onboarding-Mails schreiben?
+
+Ja, und sie schreibt bessere, wenn sie weiß, was im Konto passiert ist: welcher Schritt fehlschlug, was im Kickoff besprochen wurde und welches Ticket offen ist. Beginnen Sie mit Entwürfen, die ein Mensch prüft. Werbemails, etwa für einen höheren Tarif, brauchen nach § 7 UWG in der Regel eine ausdrückliche Einwilligung und gehören von Servicenachrichten getrennt.
+
+### Brauche ich eine Einwilligung, um die Produktnutzung im Onboarding zu erfassen?
+
+Wenn dafür Informationen auf dem Endgerät gespeichert oder ausgelesen werden, ja, es sei denn, das ist für den gewünschten Dienst unbedingt erforderlich (§ 25 TDDDG). Ereignisse aus Ihrem eigenen Backend sind meist weniger heikel als ein Tracker eines Drittanbieters. Für die Verarbeitung selbst brauchen Sie außerdem eine Rechtsgrundlage nach der DSGVO.
+
+## Die Konten erkennen, die gerade still werden
+
+Jedes SaaS-Unternehmen hat Testkonten, die gekauft hätten, wenn jemand an Tag 4 bemerkt hätte, dass der Import fehlgeschlagen ist. Dieses Hinsehen kann KI jeden Tag über alle Werkzeuge hinweg übernehmen und Ihrem Team eine kurze Liste mit Grund und Entwurf geben.
+
+Wenn Sie ein B2B-SaaS-Unternehmen führen und Testkonten oder Neukunden im Onboarding hängen bleiben, [schreiben Sie mir, wo Ihre Onboarding-Daten liegen](/de/kontakt?intent=improve). Ich schlage Ihnen einen ersten, überschaubaren Schritt vor, der zu Ihrer Umgebung passt. Wie sich Einrichtungsfragen im Support schneller beantworten lassen, steht in [KI-Ticket-Triage im SaaS-Support](/de/posts/ki-saas-support-ticket-triage), und wie Anleitungen aktuell bleiben, in [KI für das Hilfe-Center](/de/posts/ki-saas-hilfe-center-artikel-aus-tickets).
