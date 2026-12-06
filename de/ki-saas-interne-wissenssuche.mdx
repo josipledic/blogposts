@@ -1,0 +1,145 @@
+---
+id: "ki-saas-interne-wissenssuche"
+translationOf: "ai-for-saas-internal-knowledge-search"
+title: "KI-Wissenssuche im SaaS-Unternehmen: Eine Antwort aus Confluence, Notion, Slack und GitHub"
+authorName: "Josip Ledić"
+date: "2026-12-06"
+tags: ["SaaS", "Wissensmanagement", "Interne Suche", "KI für kleine Unternehmen"]
+description: "Wie ein B2B-SaaS-Unternehmen interne Fragen mit KI aus Confluence, Notion, Slack, GitHub, Helpdesk und CRM beantwortet, mit Quellen und unter Beachtung der Zugriffsrechte, damit Support, Vertrieb und neue Kolleginnen und Kollegen nicht immer dieselben drei Entwickler fragen. Mit den Zahlen der Stack-Overflow-Umfrage zur Suchzeit, den Preisen von Notion, Slack, Atlassian Rovo, Glean und Guru und den Regeln aus DSGVO und BetrVG."
+excerpt: "Wie ein B2B-SaaS-Unternehmen interne Fragen mit KI aus Confluence, Notion, Slack, GitHub, Helpdesk und CRM beantwortet, mit Quellen und unter Beachtung der Zugriffsrechte, damit Support, Vertrieb und neue Kolleginnen und Kollegen nicht immer dieselben drei Entwickler fragen. Mit den Zahlen der Stack-Overflow-Umfrage zur Suchzeit, den Preisen von Notion, Slack, Atlassian Rovo, Glean und Guru und den Regeln aus DSGVO und BetrVG."
+---
+
+Eine KI-gestützte interne Wissenssuche ist ein Ort, an dem jede Person im Unternehmen fragen kann: „Unterstützt die Salesforce-Synchronisation benutzerdefinierte Objekte?“ oder „Was haben wir dem Kunden X zur Datenhaltung in der EU zugesagt?“ Die Antwort ist kurz und verweist auf die Confluence-Seite, den Slack-Thread, den Pull Request und das Ticket, aus denen sie stammt. Angezeigt wird nur, was die fragende Person sehen darf. Und wenn die Quellen sich widersprechen oder nichts hergeben, sagt die Suche das offen und nennt das Team, das es wissen müsste.
+
+In einem SaaS-Unternehmen mit 20 bis 300 Beschäftigten landen solche Fragen meist bei denselben drei Entwicklern oder bei der einen Produktmanagerin, die sich erinnert. Die KI ersetzt diese Menschen nicht. Sie sorgt dafür, dass sie dieselbe Frage nicht zum fünften Mal in einer Woche beantworten.
+
+## Was die Suche nach Antworten kostet
+
+Die belastbarsten öffentlichen Zahlen gibt es für Entwicklerinnen und Entwickler, also für die Gruppe, die am häufigsten mit internen Fragen unterbrochen wird. Im [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/professional-developers) wurden Berufstätige gefragt, wie viel Zeit sie täglich mit der Suche nach Antworten verbringen, einschließlich Kollegen fragen und auf die Antwort warten, und wie viel Zeit sie mit dem Beantworten von Fragen anderer verbringen.
+
+<Stats title="Was Entwickler über Suchen und Antworten im Arbeitsalltag berichten" caption="Stack Overflow Developer Survey 2024, professionelle Entwickler, rund 28.900 Antworten je Frage. Abgerufen am 6. Dezember 2026.">
+  <Stat value="2 von 3" label="suchen täglich mehr als 30 Minuten nach Antworten (37,9 % bis zu einer Stunde, 18,3 % ein bis zwei Stunden, 7,6 % über zwei Stunden)" source="Stack Overflow Developer Survey 2024" href="https://survey.stackoverflow.co/2024/professional-developers" />
+  <Stat value="47,1 %" label="beantworten täglich mehr als 30 Minuten lang Fragen von Kollegen" source="Stack Overflow Developer Survey 2024" href="https://survey.stackoverflow.co/2024/professional-developers" />
+  <Stat value="30 %" label="stoßen zehnmal oder öfter pro Woche auf Wissenssilos" source="Stack Overflow Developer Survey 2024" href="https://survey.stackoverflow.co/2024/professional-developers" />
+</Stats>
+
+Das sind zwei Seiten derselben Rechnung: Eine Person verliert eine halbe Stunde beim Suchen, eine andere eine halbe Stunde beim Erklären. In einem Produktunternehmen betrifft das nicht nur die Entwicklung. Der Support fragt, wie sich eine Funktion verhält, bevor er dem Kunden antwortet. Der Vertrieb fragt, ob eine Sicherheitsanforderung erfüllt ist. Customer Success fragt, was sich im letzten Release geändert hat. Und neue Kolleginnen und Kollegen fragen im ersten Monat alles auf einmal.
+
+Die Werkzeuge sind meist schon da. Laut [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table) nutzten 2025 in Deutschland 78 % der Unternehmen mit mindestens 10 Beschäftigten in der Softwareentwicklung und den IT-Dienstleistungen KI (EU: 66 %), 47 % zur Analyse von Texten und 51 % zum Erzeugen von Text. Was den meisten kleineren SaaS-Unternehmen fehlt, ist nicht das Modell. Es ist eine Suche, die alle Werkzeuge zugleich liest und dabei die Zugriffsrechte beachtet.
+
+## Wo internes Wissen in SaaS-Unternehmen verloren geht
+
+**Die Antwort liegt an fünf Orten.** Die Spezifikation steht in Confluence oder Notion, die Entscheidung, die sie geändert hat, in einem Slack-Thread, das tatsächliche Verhalten in einem Pull Request auf GitHub, die Fassung für Kunden im Hilfe-Center und die Sonderregel für einen Großkunden im CRM. Jedes Werkzeug hat eine Suche. Keines weiß von den anderen.
+
+**Dokumentation veraltet unbemerkt.** Eine Seite, die für Version 2 geschrieben wurde, steht in der Suche immer noch ganz oben, obwohl sich das Verhalten vor drei Releases geändert hat. Wer sucht, kann das nicht erkennen.
+
+**Dieselben Leute beantworten alles.** Zwei oder drei langjährige Entwickler werden zur Suchmaschine des Unternehmens. Ihre konzentrierte Arbeitszeit geht in Slack-Fragen auf, und wenn einer von ihnen geht, geht das Wissen mit.
+
+**Die Zugriffsrechte sind unübersichtlich.** Personalunterlagen, Protokolle der Geschäftsführung, Kundenverträge und Sicherheitsvorfälle liegen in denselben Werkzeugen wie die Produktdokumentation. Eine Suche, die Rechte ignoriert, ist ein Datenleck mit freundlicher Oberfläche.
+
+**Neue Mitarbeitende lernen durch Fragen.** Bis eine neue Support-Kraft oder ein neuer Account Executive selbstständig arbeitet, vergehen Wochen, weil das nötige Wissen über Werkzeuge verteilt ist, die sie noch nicht kennen.
+
+## Was die KI übernimmt
+
+**Sie bindet die vorhandenen Werkzeuge an.** Confluence oder Notion, Slack, Google Drive, GitHub oder GitLab, Jira oder Linear, Helpdesk und CRM. Sie indexiert sie regelmäßig und speichert zu jedem Dokument die Zugriffsrechte mit.
+
+**Sie antwortet mit Quellen.** Auf eine Frage folgt eine kurze Antwort in klarer Sprache, mit Links zu den zwei oder drei Dokumenten, aus denen sie stammt, dem Datum der letzten Änderung und der verantwortlichen Person. Widerspricht die neueste Quelle einer älteren, sagt sie das, statt beides zu vermischen.
+
+**Sie prüft Rechte im Moment der Frage.** Die Suche läuft mit den Rechten der fragenden Person. Der Support sieht keine Unterlagen der Geschäftsführung, Externe sehen keine Kundenverträge, auch wenn diese die Frage beantworten würden.
+
+**Sie sagt, wenn sie es nicht weiß.** Ohne Quelle keine Antwort. Stattdessen nennt sie das Team oder die Person, die es am ehesten weiß, abgeleitet aus den Autoren verwandter Seiten und des zugehörigen Codes.
+
+**Sie verbessert die Dokumentation.** Beantwortet ein Entwickler in Slack eine Frage, die die Dokumentation nicht abdeckt, entwirft die KI eine neue Seite oder eine Ergänzung, die die zuständige Person freigibt. Seiten, die oft zitiert werden, denen aber neuere Pull Requests oder Release Notes widersprechen, landen auf einer wöchentlichen Liste veralteter Inhalte.
+
+<Flow title="Von der Frage in Slack zur besseren Dokumentation" caption="Die KI sucht, antwortet und entwirft. Was Dokumentation wird, entscheiden die Verantwortlichen der Seiten.">
+<Step title="Indexieren" who="Confluence, Notion, Slack, GitHub, Helpdesk, CRM" tone="ai" time="stündlich">Dokumente, Threads und Pull Requests mit Zugriffsrechten, Verantwortlichen und Datum erfasst.</Step>
+<Step title="Fragen" who="Alle im Unternehmen" tone="human" time="Sekunden">Eine Frage in Slack, Teams oder einem Suchfeld.</Step>
+<Step title="Antworten" who="KI" tone="ai" time="Sekunden">Kurze Antwort mit verlinkten Quellen, Datum und Verantwortlichen, beschränkt auf das, was die Person sehen darf.</Step>
+<Step title="Weiterleiten" who="KI" tone="ai" time="Sekunden">Keine oder widersprüchliche Quellen: Die Frage geht an die zuständige Person statt an eine Vermutung.</Step>
+<Step title="Verbessern" who="Verantwortliche der Seiten" tone="human" time="wenige Minuten pro Woche">Entwürfe aus beantworteten Fragen und die Liste veralteter Seiten prüfen und freigeben.</Step>
+</Flow>
+
+## Was fertige Werkzeuge kosten
+
+Die meisten SaaS-Unternehmen bezahlen bereits ein Werkzeug, das inzwischen eine KI-Suche enthält. Entscheidend ist, ob es alle Quellen abdeckt und wie die Nutzung abgerechnet wird. Veröffentlichte Preise am 6. Dezember 2026:
+
+| Werkzeug | Was es durchsucht | Veröffentlichter Preis |
+|---|---|---|
+| [Notion](https://www.notion.com/pricing) | Notion sowie angebundene Apps wie Slack und GitHub (Enterprise Search, Beta) | Business 20 US-Dollar pro Nutzer und Monat mit Notion AI und je Nutzer 1.500 Standard- und 500 Select-Credits; Enterprise auf Anfrage |
+| [Slack](https://slack.com/pricing) | Slack-Unterhaltungen und geteilte Dateien; weitere Apps über Enterprise Search | Business+ 15 US-Dollar pro Nutzer und Monat bei jährlicher Zahlung mit KI-Suche; Enterprise+ mit Enterprise Search auf Anfrage |
+| [Atlassian Rovo](https://www.atlassian.com/software/rovo/pricing) | Jira, Confluence und angebundene Fremdwerkzeuge | In Standard-, Premium- und Enterprise-Cloud-Tarifen enthalten; Rovo Search kostenlos, Chat und Agenten verbrauchen Credits (10 je einfacher Anfrage), nutzungsbasierte Abrechnung seit 3. Dezember 2026, zusätzliche Credits je 0,01 US-Dollar |
+| [Glean](https://www.glean.com/pricing) | Unternehmenssuche und Assistent über mehr als 100 Apps | Kein öffentlicher Preis |
+| [Guru](https://www.getguru.com/pricing) | Wissensplattform mit geprüften Karten, Antworten in Slack und Teams | Kein öffentlicher Preis; Angebot je Unternehmen |
+
+Das Rechenbeispiel auf Atlassians eigener Seite lohnt einen zweiten Blick: Ein Premium-Kunde mit 100 Nutzern in Jira und Confluence erhält 14.000 Credits pro Monat in einem gemeinsamen Pool. Bei 10 Credits je einfacher Chat-Antwort sind das 1.400 Antworten im Monat, also 14 pro Person, bevor die nutzungsbasierte Abrechnung beginnt. Die Suche selbst bleibt kostenlos, und vielleicht reicht sie schon.
+
+Wenn Ihr Wissen größtenteils in einer Produktfamilie liegt, nutzen Sie zuerst die KI, die dort schon enthalten ist. Eine eigene Lösung lohnt sich, wenn die Antworten über Werkzeuge verschiedener Anbieter verteilt sind, wenn Pull Requests und CRM genauso wichtig sind wie das Wiki oder wenn Sie selbst bestimmen wollen, welches Modell welche Daten liest.
+
+<Calc title="Überschlag: ein SaaS-Unternehmen mit 80 Beschäftigten" caption="Alle Eingaben sind Annahmen zur Veranschaulichung. Setzen Sie Ihre eigene Teamgröße, Kosten und Fragehäufigkeit ein." rows={[
+  ["Personen, die regelmäßig intern suchen oder fragen (Annahme)", "60"],
+  ["Ersparnis pro Person und Tag bei Suchen und Warten (Annahme)", "15 Minuten"],
+  ["Arbeitstage im Jahr", "220"],
+  ["Eingesparte Stunden im Jahr", "3.300"],
+  ["Kosten pro Arbeitsstunde inklusive Nebenkosten (Annahme)", "65 Euro"],
+  ["Wert der eingesparten Zeit", "214.500 Euro im Jahr"]
+]} result={["Was sich ändert", "Selbst bei einem Drittel davon gewinnen die erfahrenen Entwickler den Großteil der Zeit zurück, die sie mit immer denselben Fragen verbringen"]} />
+
+Die Stunden sind der offensichtliche Gewinn. Der weniger offensichtliche: Neue Support-Kräfte und Vertriebsmitarbeitende arbeiten schneller selbstständig, und das Wissen hängt nicht mehr davon ab, wer gerade noch im Unternehmen ist.
+
+## Worauf Sie achten müssen
+
+<Callout title="Eine interne Suche, die Zugriffsrechte ignoriert, ist ein Datenleck." tone="warning">
+Klären Sie Zugriffsrechte, Rechtsgrundlage und, wo vorhanden, die Beteiligung des Betriebsrats, bevor das erste Dokument indexiert wird. Nachträglich ist das deutlich schwerer, wenn Mitarbeitende bereits gesehen haben, was sie nicht sehen sollten.
+</Callout>
+
+**Verlorene Zugriffsrechte.** Kopiert der Index Dokumente ohne ihre Berechtigungen, kann eine Gehaltsliste oder ein Bericht über einen Sicherheitsvorfall in einer Antwort für alle auftauchen. [Art. 32 DSGVO](https://dsgvo-gesetz.de/art-32-dsgvo/) verlangt geeignete technische und organisatorische Maßnahmen für personenbezogene Daten. Prüfen Sie Rechte im Moment der Frage gegen das Quellsystem und lassen Sie Personal-, Rechts- und Geschäftsführungsordner zum Start ganz außen vor.
+
+**Slack-Nachrichten betreffen Menschen.** Wer den Chatverlauf indexiert, verarbeitet Nachrichten der Beschäftigten. Eine technische Einrichtung, die dazu geeignet ist, Verhalten oder Leistung der Arbeitnehmer zu überwachen, ist nach [§ 87 Abs. 1 Nr. 6 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html) mitbestimmungspflichtig, unabhängig davon, ob Überwachung beabsichtigt ist. Vereinbaren Sie mit dem Betriebsrat, welche Kanäle indexiert werden und dass Antworten nicht zur Bewertung einzelner Personen genutzt werden.
+
+**Ein Anbieter oder Modellbetreiber liest Ihre Daten.** Wer Ihre Dokumente in Ihrem Auftrag verarbeitet, braucht einen Vertrag zur Auftragsverarbeitung nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/). Klären Sie, wo der Index liegt und ob der Modellanbieter Anfragen speichert.
+
+**Überzeugte Antworten aus veralteten Seiten.** Wird die neueste Quelle nicht bevorzugt, wiederholt das Modell die Seite zu Version 2 mit großer Überzeugung. Zeigen Sie zu jeder Quelle Datum und Verantwortliche an und behandeln Sie eine Seite, der ein neuerer Pull Request widerspricht, als veraltet.
+
+**Kundendaten im Index.** Tickets und CRM-Notizen enthalten personenbezogene Daten von Kunden. Indexieren Sie nur, was die Antworten brauchen (Frage, Lösung, Produktbereich), und lassen Sie Namen, E-Mail-Adressen und Anhänge weg.
+
+## Selbst bauen oder kaufen
+
+Liegt fast alles in Atlassian oder Notion, schalten Sie zuerst Rovo oder Notion AI ein und messen Sie, wie oft die Antwort gefunden wird. Selbst bauen lohnt sich, wenn die Antworten über Werkzeuge verschiedener Anbieter verteilt sind, wenn Code und Tickets so wichtig sind wie das Wiki oder wenn Sie die Liste veralteter Seiten und die Weiterleitung an Verantwortliche wollen, die die Produktfamilien nicht bieten. Der Kern besteht aus Anbindungen, die Zugriffsrechte mitführen, einer Suche mit den Rechten der fragenden Person, Antworten mit Quellen und einer wöchentlichen Liste mit Entwürfen und veralteten Seiten. Fangen Sie mit einem Team und einem Kanal an, schrittweise statt mit allem auf einmal.
+
+<Checklist title="So fangen Sie an" items={[
+  "50 echte interne Fragen aus Slack aus dem letzten Monat sammeln, mit den Antworten, die gegeben wurden",
+  "Für jede Antwort notieren, wo sie tatsächlich lag: Wiki, Slack-Thread, Pull Request, Ticket oder im Kopf einer Person",
+  "Die KI-Suche, die Ihre Werkzeuge bereits enthalten, an diesen 50 Fragen testen",
+  "Festlegen, welche Ordner und Kanäle ausgeschlossen werden, und mit dem Betriebsrat sprechen, falls es einen gibt",
+  "Quellen mit ihren Zugriffsrechten indexieren und Antworten mit einem eingeschränkten Konto prüfen",
+  "Vier Wochen in einem Kanal laufen lassen, etwa für Fragen des Supports an die Entwicklung",
+  "Zählen: Fragen mit Quellen beantwortet, Fragen an Verantwortliche weitergeleitet, Seiten aktualisiert"
+]} />
+
+## Häufige Fragen zur KI-Wissenssuche
+
+### Was ist eine KI-gestützte interne Wissenssuche?
+
+Eine Suche über die eigenen Werkzeuge eines Unternehmens, etwa Confluence, Notion, Slack, GitHub, Helpdesk und CRM, die Fragen in normaler Sprache mit Links zu den Quellen beantwortet und nur zeigt, was die fragende Person sehen darf. Sie wird auch Enterprise Search oder interner KI-Assistent genannt.
+
+### Haben Confluence oder Notion schon eine KI-Suche?
+
+Ja. Atlassian Rovo ist in den Cloud-Tarifen Standard, Premium und Enterprise enthalten und durchsucht Jira, Confluence und angebundene Werkzeuge; Rovo Search ist kostenlos, der Chat verbraucht Credits. Notion Business kostete am 6. Dezember 2026 20 US-Dollar pro Nutzer und Monat und enthält Notion AI sowie eine Enterprise Search in der Beta über angebundene Apps wie Slack und GitHub.
+
+### Was kostet eine Unternehmenssuche wie Glean?
+
+Glean und Guru veröffentlichen keine Preise und erstellen Angebote je Unternehmen. Die KI-Suche von Slack ist in Business+ für 15 US-Dollar pro Nutzer und Monat bei jährlicher Zahlung enthalten, und Atlassian berechnet Rovo-Chat über das enthaltene Kontingent hinaus mit 0,01 US-Dollar je Credit.
+
+### Wie verhindert man, dass eine interne KI-Suche vertrauliche Dokumente preisgibt?
+
+Indem der Index zu jedem Dokument die Zugriffsrechte speichert und sie im Moment der Frage mit den Rechten der fragenden Person prüft, Personal-, Rechts- und Geschäftsführungsordner zum Start ausgeschlossen werden und die Antworten vor dem Start mit einem eingeschränkten Konto getestet werden. Art. 32 DSGVO verlangt eine angemessene Sicherheit personenbezogener Daten.
+
+### Muss der Betriebsrat zustimmen, wenn Slack indexiert wird?
+
+In der Regel ja. Eine technische Einrichtung, die zur Überwachung von Verhalten oder Leistung der Beschäftigten geeignet ist, ist nach § 87 Abs. 1 Nr. 6 BetrVG mitbestimmungspflichtig, auch wenn Überwachung nicht der Zweck ist. Vereinbaren Sie, welche Kanäle indexiert werden und dass Antworten nicht zur Bewertung einzelner Personen dienen.
+
+## Damit Ihre Entwickler nicht länger die Suchmaschine sind
+
+In jedem SaaS-Unternehmen gibt es Fragen, die jede Woche gestellt und von denselben Menschen aus dem Gedächtnis beantwortet werden. KI kann die meisten davon aus Quellen beantworten, die Sie bereits haben, und den Rest an die richtige Person weitergeben.
+
+Wenn Sie ein B2B-SaaS-Unternehmen führen und Ihr Team viel Zeit mit der Frage verbringt, wo etwas steht, [schreiben Sie mir, in welchen Werkzeugen Ihr Wissen liegt](/de/kontakt?intent=improve). Ich schlage Ihnen einen ersten, überschaubaren Schritt vor, der zu Ihrer Umgebung passt. Wie aus beantworteten Tickets öffentliche Anleitungen werden, steht in [KI für das Hilfe-Center](/de/posts/ki-saas-hilfe-center-artikel-aus-tickets), und wie Änderungen je Release festgehalten werden, in [KI für SaaS-Release-Notes](/de/posts/ki-saas-release-notes-changelog).
