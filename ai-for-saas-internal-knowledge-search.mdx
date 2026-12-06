@@ -1,0 +1,144 @@
+---
+id: "ai-for-saas-internal-knowledge-search"
+title: "AI Internal Knowledge Search for SaaS Teams: One Answer Across Confluence, Notion, Slack and GitHub"
+authorName: "Josip Ledić"
+date: "2026-12-06"
+tags: ["SaaS", "Knowledge management", "Internal search", "AI for small business"]
+description: "How a B2B SaaS company can use AI to answer internal questions from Confluence, Notion, Slack, GitHub, the helpdesk and the CRM with sources and the right permissions, so support, sales and new hires stop asking the same three engineers. With what the Stack Overflow survey measured about time spent searching, what Notion, Slack, Atlassian Rovo, Glean and Guru charge, and the permission and works council rules to settle first."
+excerpt: "How a B2B SaaS company can use AI to answer internal questions from Confluence, Notion, Slack, GitHub, the helpdesk and the CRM with sources and the right permissions, so support, sales and new hires stop asking the same three engineers. With what the Stack Overflow survey measured about time spent searching, what Notion, Slack, Atlassian Rovo, Glean and Guru charge, and the permission and works council rules to settle first."
+---
+
+AI internal knowledge search means one place where anyone at the company can ask "does the Salesforce sync support custom objects?" or "what did we promise Acme about data residency?" and get a short answer with links to the Confluence page, the Slack thread, the pull request and the ticket it came from. It only shows what the person asking is allowed to see, and it says "I don't know, ask the integrations team" when the sources disagree or say nothing.
+
+In a SaaS company of 20 to 300 people, that question usually goes to the same three engineers or the one product manager who remembers. The AI layer does not replace them. It stops them from answering the same question for the fifth time this week.
+
+## How much time searching costs
+
+The best public numbers come from developers, the people most often interrupted with internal questions. In the [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/professional-developers), professional developers were asked how long they spend each day searching for answers at work, including asking a colleague and waiting for the reply, and how long they spend answering questions from others.
+
+<Stats title="What developers report about searching and answering at work" caption="Stack Overflow Developer Survey 2024, professional developers, about 28,900 answers per question. Read on 6 December 2026.">
+  <Stat value="2 in 3" label="spend more than 30 minutes a day searching for answers (37.9 % up to an hour, 18.3 % one to two hours, 7.6 % over two hours)" source="Stack Overflow Developer Survey 2024" href="https://survey.stackoverflow.co/2024/professional-developers" />
+  <Stat value="47.1 %" label="spend more than 30 minutes a day answering questions from colleagues" source="Stack Overflow Developer Survey 2024" href="https://survey.stackoverflow.co/2024/professional-developers" />
+  <Stat value="30 %" label="run into knowledge silos ten or more times a week" source="Stack Overflow Developer Survey 2024" href="https://survey.stackoverflow.co/2024/professional-developers" />
+</Stats>
+
+Two sides of the same cost: one person loses half an hour looking, another loses half an hour explaining. In a product company it spreads beyond engineering. Support asks how a feature behaves before it replies to a customer, sales asks whether a security requirement is met, customer success asks what changed in the last release, and every new hire asks all of it in their first month.
+
+The tools are already in place. According to [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table), 66 % of EU companies with 10 or more employees in programming and IT services used AI in 2025 (78 % in Germany), 44 % to analyse written text and 46 % to generate it. What most small SaaS companies lack is not a model. It is a search that reads all their tools at once and respects who may see what.
+
+## Where internal knowledge breaks in a SaaS company
+
+**The answer is in five places.** The spec is in Confluence or Notion, the decision that changed it is in a Slack thread, the actual behaviour is in a GitHub pull request, the customer-facing version is in the help center and the exception for one big customer is in the CRM. Each tool has a search box. None of them knows about the others.
+
+**Docs go stale and nobody can tell.** A page written for version 2 still ranks first, even though the behaviour changed three releases ago. The person searching cannot see that the page is wrong.
+
+**The same people answer everything.** Two or three long-tenured engineers become the search engine. Their focus time goes to Slack questions, and when one of them leaves, the knowledge leaves too.
+
+**Permissions are messy.** HR pages, board notes, customer contracts and security incidents sit in the same tools as the product docs. A naive search that ignores access rights is a data leak with a nice interface.
+
+**New hires learn by asking.** Onboarding a support agent or an account executive takes weeks because the knowledge they need is spread across tools they don't know yet.
+
+## What the AI layer does
+
+**Connects the tools you already use.** Confluence or Notion, Slack, Google Drive, GitHub or GitLab, Jira or Linear, the helpdesk and the CRM. It indexes them on a schedule and keeps each document's access rights next to it.
+
+**Answers with sources.** A question gets a short answer in plain language with links to the two or three documents it came from, the date each was last changed and who owns it. If the newest source contradicts an older one, it says so instead of averaging them.
+
+**Checks permissions at question time.** The search runs as the person asking. A support agent does not see the board folder, and a contractor does not see customer contracts, even if those pages would answer the question.
+
+**Says when it doesn't know.** No source, no answer. Instead it names the team or owner most likely to know, based on who wrote the related pages and code.
+
+**Feeds answers back.** When an engineer answers a question in Slack that the docs did not cover, the AI drafts a page or an update to the existing one for the owner to approve. Pages that are often cited but contradicted by newer pull requests or release notes go on a weekly stale list.
+
+<Flow title="From a question in Slack to a better doc" caption="AI searches, answers and drafts. Page owners decide what becomes documentation.">
+<Step title="Index" who="Confluence, Notion, Slack, GitHub, helpdesk, CRM" tone="ai" time="hourly">Documents, threads and pull requests indexed with their access rights, owners and dates.</Step>
+<Step title="Ask" who="Anyone at the company" tone="human" time="seconds">A question in Slack, Teams or a search box.</Step>
+<Step title="Answer" who="AI" tone="ai" time="seconds">Short answer with linked sources, dates and owners, limited to what the person may see.</Step>
+<Step title="Route" who="AI" tone="ai" time="seconds">No source or conflicting sources: the question goes to the most likely owner instead of a guess.</Step>
+<Step title="Improve" who="Page owner" tone="human" time="minutes a week">Drafted pages from answered questions and the stale list reviewed and published.</Step>
+</Flow>
+
+## What the off-the-shelf tools charge
+
+Most SaaS companies already pay for a tool that now includes some AI search. The question is whether it covers all your sources and how usage is billed. Published prices on 6 December 2026:
+
+| Tool | What it searches | Published price |
+|---|---|---|
+| [Notion](https://www.notion.com/pricing) | Notion, plus connected apps such as Slack and GitHub (Enterprise Search, beta) | Business $20 per seat a month with Notion AI and 1,500 standard plus 500 select AI credits per seat; Enterprise on request |
+| [Slack](https://slack.com/pricing) | Slack conversations and shared files; connected apps via enterprise search | Business+ $15 per user a month billed annually with AI search; Enterprise+ with enterprise search on request |
+| [Atlassian Rovo](https://www.atlassian.com/software/rovo/pricing) | Jira, Confluence and connected third-party tools | Included in Standard, Premium and Enterprise Cloud plans; Rovo Search is free, chat and agents use credits (10 per basic interaction), usage billing since 3 December 2026, extra credits $0.01 each |
+| [Glean](https://www.glean.com/pricing) | Enterprise search and assistant across 100+ apps | No public price |
+| [Guru](https://www.getguru.com/pricing) | Knowledge platform with verified cards, Slack and Teams answers | No public price; scoped per company |
+
+The Rovo example on Atlassian's own page is worth reading closely: a Premium customer with 100 users on Jira and Confluence gets 14,000 credits a month in a shared pool. At 10 credits per basic chat answer, that is 1,400 answers a month, or 14 per person, before pay-as-you-go starts. Search stays free, which may be all you need.
+
+If your knowledge lives mostly in one suite, use the AI that suite already includes. Building something of your own makes sense when the answers are spread across tools from different vendors, when the engineers' pull requests and the CRM matter as much as the wiki, or when you need control over which model reads which data.
+
+<Calc title="Napkin math: an 80-person SaaS company" caption="All inputs are assumptions for illustration. Replace them with your own headcount, salaries and how often people ask each other questions." rows={[
+  ["People who regularly search for or ask internal questions (assumption)", "60"],
+  ["Time saved per person per day, searching and waiting (assumption)", "15 minutes"],
+  ["Working days a year", "220"],
+  ["Hours saved a year", "3,300"],
+  ["Loaded cost per hour (assumption)", "$70"],
+  ["Value of the time saved", "$231,000 a year"]
+]} result={["What changes", "Even at a third of that, the experienced engineers get back most of the time they spend answering the same questions"]} />
+
+The hours are the obvious gain. The less obvious one is that new support agents and account executives get useful faster, and the knowledge stops depending on who happens to still be at the company.
+
+## Where it goes wrong
+
+<Callout title="An internal search that ignores permissions is a data leak." tone="warning">
+Settle access rights, the legal basis and, in Germany, the works council before the first document is indexed. It is much harder to fix after people have seen what they should not.
+</Callout>
+
+**Flattened access rights.** If the index copies documents without their permissions, a salary sheet or a security incident report can end up in an answer for everyone. [Article 32 GDPR](https://gdpr-info.eu/art-32-gdpr/) requires appropriate technical and organisational measures for personal data. Check permissions at question time against the source system, and exclude HR, legal and board folders entirely at the start.
+
+**Slack messages are about people.** Indexing chat history means processing employees' messages. In Germany, a technical system that is suitable for monitoring employees' behaviour or performance needs the works council's agreement under [§ 87(1) no. 6 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html), whether or not monitoring is the purpose. Agree with the works council which channels are indexed and that answers are not used to rate individuals.
+
+**A vendor or model provider reads your data.** Anyone who processes your documents on your behalf needs a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/). Check where the index is stored and whether the model provider retains prompts.
+
+**Confident answers from stale pages.** If the newest source is not preferred, the model will repeat the version 2 page with great conviction. Show the date and owner of every source in the answer, and treat a page contradicted by a newer pull request as stale.
+
+**Customer data in the index.** Tickets and CRM notes contain customer personal data. Index what the answers need (the question, the resolution, the product area) and leave out names, emails and attachments.
+
+## Build or buy
+
+If nearly everything lives in Atlassian or Notion, switch on Rovo or Notion AI first and measure how often it finds the answer. Build when the answers are spread across tools from different vendors, when code and tickets matter as much as the wiki, or when you want the stale-page list and the routing to owners that the suites don't do. The core is a set of connectors that keep access rights, a search that runs as the user, answers with sources, and a weekly list of drafts and stale pages for owners. Start with one team and one channel.
+
+<Checklist title="How to start" items={[
+  "Collect 50 real internal questions from Slack from the last month, with the answers people gave",
+  "Note where each answer actually lived: wiki, Slack thread, pull request, ticket or someone's head",
+  "Test the AI search your current tools already include against those 50 questions",
+  "Decide which folders and channels are excluded, and talk to the works council if you have one",
+  "Index the sources with their access rights and check answers as a restricted user",
+  "Run it in one channel, such as support's questions to engineering, for four weeks",
+  "Count questions answered with sources, questions routed to owners and pages updated"
+]} />
+
+## Questions about AI internal knowledge search
+
+### What is AI internal knowledge search?
+
+It is a search across a company's own tools, such as Confluence, Notion, Slack, GitHub, the helpdesk and the CRM, that answers questions in plain language with links to the sources and only shows what the person asking is allowed to see. It is also called enterprise search or an internal AI assistant.
+
+### Does Confluence or Notion already have AI search?
+
+Yes. Atlassian Rovo is included in Standard, Premium and Enterprise Cloud plans and searches Jira, Confluence and connected tools; Rovo Search is free and chat uses credits. Notion's Business plan, at $20 per seat a month on 6 December 2026, includes Notion AI and a beta Enterprise Search across connected apps such as Slack and GitHub.
+
+### How much does enterprise search like Glean cost?
+
+Glean and Guru publish no prices and quote per company. Slack's AI search is part of Business+ at $15 per user a month billed annually, and Atlassian bills Rovo chat beyond the included allowance at $0.01 per credit.
+
+### How do you stop internal AI search from leaking confidential documents?
+
+Keep each document's access rights in the index and check them at question time as the person asking, exclude HR, legal and board folders at the start, and test answers as a restricted user before rollout. In the EU, Article 32 GDPR requires appropriate security for personal data.
+
+### Do you need the works council to index Slack in Germany?
+
+Usually yes. A system that can be used to monitor employees' behaviour or performance needs the works council's agreement under § 87(1) no. 6 BetrVG, even if that is not its purpose. Agree which channels are indexed and that answers are not used to evaluate individuals.
+
+## Let your engineers stop being the search engine
+
+Every SaaS company has the questions that get asked every week and answered from memory by the same people. AI can answer most of them from sources you already have and send the rest to the right owner.
+
+If you run a B2B SaaS company and your team spends its days asking each other where things are, [tell me which tools your knowledge lives in](/contact?intent=improve). I'll suggest a first step that fits your setup. Turning answered tickets into public documentation is covered in [AI for SaaS help centers](/posts/ai-for-saas-help-center-articles-from-tickets), and keeping track of what changed in each release in [AI release notes for SaaS](/posts/ai-for-saas-release-notes-changelog).
