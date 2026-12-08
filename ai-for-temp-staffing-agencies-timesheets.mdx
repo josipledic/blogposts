@@ -1,0 +1,156 @@
+---
+id: "ai-for-temp-staffing-agencies-timesheets"
+title: "AI for Temp Staffing Agencies: Timesheets to Payroll and Invoices Without Retyping Every Hour"
+authorName: "Josip Ledić"
+date: "2026-12-08"
+tags: ["Staffing & temp agencies", "Timesheets", "Payroll and billing", "AI for small business"]
+description: "How a temp staffing agency with 50 to 500 workers on assignment can use AI to read paper and photo timesheets, check them against assignments and client rules, and hand payroll and billing a clean batch every week. With the Federal Employment Agency's figures on the German temp market, Eurostat turnover data, the record-keeping and equal pay rules, what zvoove and Bullhorn offer, and a first project you can start in a month."
+excerpt: "How a temp staffing agency with 50 to 500 workers on assignment can use AI to read paper and photo timesheets, check them against assignments and client rules, and hand payroll and billing a clean batch every week. With the Federal Employment Agency's figures on the German temp market, Eurostat turnover data, the record-keeping and equal pay rules, what zvoove and Bullhorn offer, and a first project you can start in a month."
+---
+
+AI timesheet automation for a temp agency means the weekly pile of timesheets (paper, phone photos, client exports, emails) is read for you, every line is checked against the assignment it belongs to, and payroll and billing get one clean batch. Your back office only looks at the sheets that do not add up: a missing client signature, 14 hours on a day the client site was closed, a worker booked on two assignments at once. Nobody retypes hours from a photo anymore.
+
+For an agency with 50 to 500 people out on assignment, this is where the margin leaks. Every hour that is keyed wrongly is either paid and not billed, or billed and disputed.
+
+## How big the temp business is
+
+The German Federal Employment Agency (Bundesagentur für Arbeit) publishes the most detailed numbers. Its [January 2026 report on temporary agency work](https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Zeitarbeit/generische-Publikation/Arbeitsmarkt-Deutschland-Zeitarbeit-Aktuelle-Entwicklung.html) counts the market as of June 2025:
+
+<Stats title="Temp agency work in Germany" caption="Bundesagentur für Arbeit, Entwicklungen in der Zeitarbeit, January 2026 (data as of 30 June 2025); Eurostat structural business statistics, NACE N78.2, Germany, 2024. Read on 8 December 2026.">
+  <Stat value="622,000" label="temp workers employed with social insurance, 1.8 % of all such employees" source="Bundesagentur für Arbeit" href="https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Zeitarbeit/generische-Publikation/Arbeitsmarkt-Deutschland-Zeitarbeit-Aktuelle-Entwicklung.html" />
+  <Stat value="39,000" label="establishments that hire out at least one temp worker; about 10,000 of them do it as their main business" source="Bundesagentur für Arbeit" href="https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Zeitarbeit/generische-Publikation/Arbeitsmarkt-Deutschland-Zeitarbeit-Aktuelle-Entwicklung.html" />
+  <Stat value="€34.7 billion" label="turnover of German temporary employment agencies in 2024, across 5,153 enterprises" source="Eurostat sbs_ovw_act" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table" />
+</Stats>
+
+Most of these businesses are exactly the size an outside expert can help. The same report says 41 % of the specialist agencies have 10 to 49 employees and only 3 % have more than 250. Those roughly 10,000 specialist agencies employ 485,000 temp workers, about 49 each on average (my calculation). By Eurostat's count, the average German temp agency turned over about €6.7 million in 2024 (€34.7 billion across 5,153 enterprises, my calculation).
+
+The market is also shrinking: the report counts 53,000 fewer temp workers than a year earlier. When volume falls, the back office cost per placed hour is what decides whether a branch still pays.
+
+## Where the hours go in the back office
+
+**Reading the sheets.** Workers fill in a paper timesheet on site, the client supervisor signs it, and somebody photographs it on a Friday afternoon. Some clients send an export from their own time system, others a PDF, others nothing until asked. Every one of them gets typed into the agency's system by hand.
+
+**Matching to the right assignment.** The same worker can move between two client sites in a week, or between cost centres at one client. Pay rates, client rates, shift premiums and overtime rules differ by assignment. Keying the right hours against the wrong assignment pays correctly and bills wrongly.
+
+**Chasing what is missing.** A sheet without a signature, a week with no sheet at all, a client that has not approved yet. Payroll cannot wait, and invoices that go out late get paid late.
+
+**Pay rules that change during the assignment.** In Germany a collective agreement can only deviate from equal pay for the first nine months of an assignment ([§ 8(4) AÜG](https://www.gesetze-im-internet.de/a_g/__8.html)). In the UK, agency workers get equal treatment on basic pay and conditions after 12 weeks in the same role with the same hirer ([regulation 7, Agency Workers Regulations 2010](https://www.legislation.gov.uk/uksi/2010/93/regulation/7)). Somebody has to notice the week a worker crosses that line.
+
+## What the law expects from your records
+
+| | Germany | UK |
+|---|---|---|
+| Recording working time | In sectors such as construction, hospitality, transport and logistics, building cleaning, trade fairs, meat processing and security, the client company that uses a temp worker must record start, end and duration of each working day within seven days and keep the record for two years ([§ 17(1) MiLoG](https://www.gesetze-im-internet.de/milog/__17.html), sectors listed in [§ 2a SchwarzArbG](https://www.gesetze-im-internet.de/schwarzarbg_2004/__2a.html)) | No equivalent rule for the agency, but working time records are needed for holiday pay and the minimum wage |
+| Missing client signature | No specific rule; the employer owes the agreed pay for work done ([§ 611a(2) BGB](https://www.gesetze-im-internet.de/bgb/__611a.html)), so the client's signature is a billing question for your contract with the client | The agency may not withhold pay because the worker cannot produce a timesheet authenticated by the hirer, though it may check the hours by other means ([regulation 12(b), Conduct of Employment Agencies and Employment Businesses Regulations 2003](https://www.legislation.gov.uk/uksi/2003/3319/regulation/12)) |
+| Pay changes with tenure | Equal pay after nine months at the latest, with narrow exceptions ([§ 8(4) AÜG](https://www.gesetze-im-internet.de/a_g/__8.html)) | Equal treatment after a 12 week qualifying period ([regulation 7, AWR 2010](https://www.legislation.gov.uk/uksi/2010/93/regulation/7)) |
+
+Read on 8 December 2026. This is a summary for planning, not legal advice.
+
+The UK rule matters most for workflow design. You cannot simply hold pay until a client signs. You need a fast way to verify the hours another way, and a client-side approval that does not depend on a piece of paper.
+
+## What the AI layer does
+
+**Reads every format.** Paper sheets photographed on a phone, scanned PDFs, client exports and emails go into one inbox. The AI reads names, dates, start and end times, breaks and signatures, including handwriting, and turns each sheet into structured lines.
+
+**Checks the lines against the assignment.** Is this worker on an active assignment at this client this week? Do the hours fit the shift pattern, the break rules and the site's opening days? Is the same worker booked twice? Has the assignment just passed nine months or 12 weeks, so the rate has to change?
+
+**Chases what is missing.** By Thursday it lists the sheets that have not arrived and drafts a reminder to each worker or client contact, so Friday is for checking, not for phoning.
+
+**Hands over a clean batch.** Checked hours go to payroll and billing in the format your system imports, with the original image attached to each line. Anything uncertain stays on a short review list with the reason next to it.
+
+<Flow title="From a pile of timesheets to one clean batch" caption="AI reads, checks and chases. Your payroll and billing team decides what is paid and invoiced.">
+<Step title="Collect" who="Inbox, app, client exports" tone="ai" time="all week">Photos, PDFs and exports land in one place, tagged by worker and client.</Step>
+<Step title="Read" who="AI" tone="ai" time="minutes">Names, dates, times, breaks and signatures turned into lines, handwriting included.</Step>
+<Step title="Check" who="AI" tone="ai" time="minutes">Lines matched to assignments and rates; double bookings, odd hours and tenure thresholds flagged.</Step>
+<Step title="Chase" who="AI" tone="ai" time="Thursday">Missing sheets and approvals listed, reminders drafted to workers and clients.</Step>
+<Step title="Release" who="Payroll and billing" tone="human" time="1 to 2 hours">The team clears the review list and releases the batch to payroll and invoicing.</Step>
+</Flow>
+
+## What the software you already have can do
+
+Check your staffing software first. Published information on 8 December 2026:
+
+| Product | What it offers for timesheets | Published price |
+|---|---|---|
+| [zvoove Timesheet Automation](https://zvoove.de/zeitarbeit/timesheet-automation) | Reads handwritten and scanned timesheets (JPEG, PNG, PDF) from an email inbox, matches them to orders and employees in zvoove, flags uncertain fields for review | Part of the zvoove One bundle; no public price |
+| [Bullhorn](https://www.bullhorn.com/pricing/) | Timesheet management, time interpretation, invoicing and pay in the Bullhorn One front-to-back package | Starter $99 and Core $165 per user per month (front office); Bullhorn One quote only |
+| Your payroll system | Imports of hours | Usually included |
+
+If you run zvoove One and your timesheets are mostly its standard format, switch its feature on and measure it before you hire anyone. zvoove itself says it saves "up to 70 %" of the processing effort, based on its own customer data with no method published.
+
+Custom work makes sense in the gaps: an agency system without such a feature, clients who send their own exports in five different layouts, rate rules that live in spreadsheets, or checks the standard feature does not do, such as tenure thresholds, double bookings across branches and site calendars. The AI layer can also sit in front of the system you have and feed it, so nothing has to be migrated.
+
+<Calc title="Napkin math: an agency with 150 workers on assignment" caption="All inputs are assumptions for illustration. Replace them with your own headcount, sheets per week, minutes per sheet and billing errors." rows={[
+  ["Workers on assignment (assumption)", "150"],
+  ["Timesheets per year at one per worker per week", "7,800"],
+  ["Back office minutes per sheet to read, key, match and chase (assumption)", "8 minutes"],
+  ["Back office hours per year", "1,040 hours"],
+  ["Share of that time removed (assumption)", "60 %, about 620 hours"],
+  ["Value at €40 loaded cost per hour (assumption)", "about €25,000 a year"],
+  ["Annual turnover (assumption, near the German average)", "€7,000,000"],
+  ["Billing leakage recovered (assumption)", "0.5 % of turnover, €35,000 a year"]
+]} result={["What changes", "Roughly €60,000 a year in time and recovered billing, before faster invoicing and fewer disputes"]} />
+
+The billing line is the one to measure first. Pull last quarter's credit notes, disputes and payroll corrections caused by wrong hours. If it is close to zero, the case rests on time saved alone.
+
+## Where it goes wrong
+
+<Callout title="AI reads and checks. A person releases pay and invoices." tone="warning">
+A misread 7 that becomes a 1 underpays a worker who will notice on payday. Every line the model is not sure about goes to a human, with the image next to it.
+</Callout>
+
+**Trusting handwriting blindly.** Set a confidence threshold, and send every sheet below it to review. Track how often the review changes something; that number tells you when to raise or lower the threshold.
+
+**Holding pay for a signature.** In the UK that is not allowed, and in Germany the employer owes the agreed pay for work done. Use the AI's checks (assignment, shift pattern, site calendar, the worker's own app entry) to verify hours another way, and keep the client approval for billing.
+
+**Personal data.** Timesheets hold names, hours, absences and sometimes sickness notes. Processing them to pay workers and bill clients is necessary for the employment contract under [Article 6(1)(b) GDPR](https://gdpr-info.eu/art-6-gdpr/); health data needs extra care under [Article 9](https://gdpr-info.eu/art-9-gdpr/), so keep sick notes out of the timesheet pipeline. Any provider that processes the data for you needs a contract under [Article 28](https://gdpr-info.eu/art-28-gdpr/).
+
+**Changing hours silently.** Every correction to a worker's hours affects pay. Keep a log of what was read, what was changed, by whom and why, so a worker's query or an audit can be answered in minutes.
+
+## A first project that pays for itself
+
+This is the engagement I would suggest to the managing director, or the head of payroll and billing, of a temp agency with 50 to 500 workers out on assignment:
+
+<Timeline title="Four-week timesheet pilot" caption="Scoped and quoted up front after a free first conversation. Your agency system stays where it is.">
+<Phase when="Week 1" title="Baseline">A sample of 200 recent timesheets, your assignment and rate data, and last quarter's corrections and credit notes. I measure how long processing takes today, where errors come from and how many sheets arrive late.</Phase>
+<Phase when="Week 2" title="Reading and checks">Timesheet reading and the checks against assignments, rates, site calendars and tenure thresholds, built on your data and tested against sheets your team has already processed.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">The pipeline runs next to your normal process for one branch or your three biggest clients. Nothing goes to payroll without your release. We count minutes per sheet, review rate and errors caught.</Phase>
+</Timeline>
+
+At the end you have a working pipeline for part of your volume, measured numbers on time and errors, and a clear decision: roll it out, extend it to client approvals and invoicing, or stop. If your agency software's own feature would do the job, I will tell you that too.
+
+<Checklist title="Before you start" items={[
+  "Count timesheets per week and how they arrive: paper photo, PDF, client export, app",
+  "Pull last quarter's payroll corrections and credit notes caused by wrong hours",
+  "List the clients whose sheets cause the most work",
+  "Write down rate rules that live outside your agency system: shift premiums, overtime, tenure steps",
+  "Name the person who releases pay and invoices each week"
+]} />
+
+## Questions about AI for temp agency timesheets
+
+### What is AI timesheet automation for staffing agencies?
+
+It is software that reads timesheets in any format, checks each line against the worker's assignment, rates and rules, chases missing sheets and hands payroll and billing one checked batch. A person reviews the uncertain lines and releases pay and invoices.
+
+### Can AI read handwritten timesheets?
+
+Yes, current models read handwritten times and names well, but not perfectly. Send every sheet below a confidence threshold to a person with the image next to the extracted lines, and measure how often they change something.
+
+### Can an agency refuse to pay a temp worker without a signed timesheet?
+
+In the UK, no. Regulation 12 of the Conduct of Employment Agencies and Employment Businesses Regulations 2003 forbids withholding pay because the worker has no timesheet authenticated by the hirer, though the agency may verify the hours by other means.
+
+### How many temp workers are there in Germany?
+
+622,000 temp workers were employed with social insurance in June 2025, 1.8 % of all such employees, according to the Bundesagentur für Arbeit. Another 47,000 worked as minijobbers. 39,000 establishments hired out at least one temp worker.
+
+### Do I need custom work if my staffing software already reads timesheets?
+
+Not always. If your software has a built-in feature and your sheets are standard, use it first. Custom work pays off for client exports in many layouts, rate rules kept in spreadsheets, and checks the built-in feature does not do.
+
+## Bill every hour you pay
+
+A temp agency sells hours. Every hour that is paid and not billed, or billed and disputed, comes straight out of the margin. AI will not fix a bad client, but it takes the retyping off your back office and puts the odd sheets in front of a person before payday.
+
+If you run a temp agency and Friday is spent typing hours from phone photos, [tell me which agency software you use and how your timesheets arrive](/contact?intent=improve). I'll tell you what a first month could look like. Agencies that also place permanent candidates can keep better records of screening calls, which I cover in [candidate notes for recruitment agencies](/posts/ai-for-recruitment-agencies-candidate-notes), and getting the invoices paid is its own job, covered in [accounts receivable for B2B suppliers](/posts/ai-for-b2b-suppliers-late-payments-collections).
