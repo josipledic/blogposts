@@ -1,0 +1,155 @@
+---
+id: "ki-zeitarbeit-stundenzettel-abrechnung"
+translationOf: "ai-for-temp-staffing-agencies-timesheets"
+title: "KI in der Zeitarbeit: Stundenzettel automatisch erfassen, prüfen und abrechnen"
+authorName: "Josip Ledić"
+date: "2026-12-08"
+tags: ["Zeitarbeit & Personaldienstleistung", "Stundenzettel", "Lohn und Faktura", "KI für kleine Unternehmen"]
+description: "Wie ein Personaldienstleister mit 50 bis 500 Mitarbeitenden im Einsatz Stundenzettel mit KI auslesen, gegen Einsätze und Kundenregeln prüfen und Lohn und Faktura jede Woche einen sauberen Stapel übergeben kann. Mit den Zahlen der Bundesagentur für Arbeit zur Zeitarbeit, Eurostat-Umsätzen, den Aufzeichnungspflichten nach § 17 MiLoG, Equal Pay nach § 8 AÜG, den Angeboten von zvoove und Bullhorn und einem ersten Projekt, das in einem Monat steht."
+excerpt: "Wie ein Personaldienstleister mit 50 bis 500 Mitarbeitenden im Einsatz Stundenzettel mit KI auslesen, gegen Einsätze und Kundenregeln prüfen und Lohn und Faktura jede Woche einen sauberen Stapel übergeben kann. Mit den Zahlen der Bundesagentur für Arbeit zur Zeitarbeit, Eurostat-Umsätzen, den Aufzeichnungspflichten nach § 17 MiLoG, Equal Pay nach § 8 AÜG, den Angeboten von zvoove und Bullhorn und einem ersten Projekt, das in einem Monat steht."
+---
+
+KI für Stundenzettel in der Zeitarbeit heißt: Der wöchentliche Stapel aus Papierzetteln, Handyfotos, Kundenexporten und E-Mails wird für Sie ausgelesen, jede Zeile wird gegen den passenden Einsatz geprüft, und Lohn und Faktura bekommen einen sauberen Stapel. Ihre Verwaltung sieht sich nur noch die Zettel an, die nicht aufgehen: eine fehlende Unterschrift des Kunden, 14 Stunden an einem Tag, an dem der Betrieb geschlossen war, oder ein Mitarbeiter, der in derselben Woche in zwei Einsätzen steht. Niemand tippt mehr Stunden von einem Foto ab.
+
+Für einen Personaldienstleister mit 50 bis 500 Leiharbeitnehmenden im Einsatz geht genau hier Marge verloren. Jede falsch erfasste Stunde wird entweder bezahlt und nicht berechnet oder berechnet und vom Kunden beanstandet.
+
+## Wie groß die Zeitarbeit ist
+
+Die Bundesagentur für Arbeit veröffentlicht die genauesten Zahlen. Ihr [Bericht „Entwicklungen in der Zeitarbeit“ vom Januar 2026](https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Zeitarbeit/generische-Publikation/Arbeitsmarkt-Deutschland-Zeitarbeit-Aktuelle-Entwicklung.html) beschreibt den Stand vom Juni 2025:
+
+<Stats title="Zeitarbeit in Deutschland" caption="Bundesagentur für Arbeit, Entwicklungen in der Zeitarbeit, Januar 2026 (Stichtag 30. Juni 2025); Eurostat, Strukturelle Unternehmensstatistik, WZ 78.2, Deutschland, 2024. Abgerufen am 8. Dezember 2026.">
+  <Stat value="622.000" label="sozialversicherungspflichtig beschäftigte Leiharbeitnehmende, 1,8 % aller Beschäftigten" source="Bundesagentur für Arbeit" href="https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Zeitarbeit/generische-Publikation/Arbeitsmarkt-Deutschland-Zeitarbeit-Aktuelle-Entwicklung.html" />
+  <Stat value="39.000" label="Verleihbetriebe, davon rund 10.000 mit Schwerpunkt Arbeitnehmerüberlassung" source="Bundesagentur für Arbeit" href="https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Zeitarbeit/generische-Publikation/Arbeitsmarkt-Deutschland-Zeitarbeit-Aktuelle-Entwicklung.html" />
+  <Stat value="34,7 Mrd. €" label="Umsatz der Zeitarbeitsunternehmen 2024, verteilt auf 5.153 Unternehmen" source="Eurostat sbs_ovw_act" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table" />
+</Stats>
+
+Die meisten dieser Betriebe haben genau die Größe, in der eine Unterstützung von außen sinnvoll ist. Laut demselben Bericht haben 41 % der Schwerpunktbetriebe 10 bis 49 Beschäftigte, nur 3 % mehr als 250. In diesen rund 10.000 Schwerpunktbetrieben arbeiten 485.000 Leiharbeitnehmende, im Schnitt also etwa 49 je Betrieb (eigene Berechnung). Nach Eurostat setzte ein deutsches Zeitarbeitsunternehmen 2024 im Durchschnitt rund 6,7 Mio. € um (34,7 Mrd. € geteilt durch 5.153 Unternehmen, eigene Berechnung).
+
+Gleichzeitig schrumpft der Markt: Im Juni 2025 waren es 53.000 Leiharbeitnehmende weniger als ein Jahr zuvor. Wenn das Volumen sinkt, entscheiden die Verwaltungskosten je verliehener Stunde darüber, ob sich eine Niederlassung noch trägt.
+
+## Wo die Zeit in der Verwaltung bleibt
+
+**Zettel abtippen.** Die Mitarbeitenden füllen beim Kunden einen Stundenzettel aus, der Vorarbeiter unterschreibt, und am Freitagnachmittag kommt ein Foto per WhatsApp oder E-Mail. Manche Kunden schicken einen Export aus ihrer eigenen Zeiterfassung, andere ein PDF, wieder andere erst auf Nachfrage. Alles wird von Hand in die Branchensoftware übertragen.
+
+**Den richtigen Einsatz treffen.** Derselbe Mitarbeiter wechselt innerhalb einer Woche zwischen zwei Kunden oder zwischen Kostenstellen beim selben Kunden. Lohnsatz, Verrechnungssatz, Zuschläge und Überstundenregeln hängen am Einsatz. Wer die Stunden dem falschen Einsatz zuordnet, zahlt den Lohn richtig und stellt die Rechnung falsch.
+
+**Fehlendes nachfassen.** Ein Zettel ohne Unterschrift, eine Woche ganz ohne Zettel, ein Kunde, der noch nicht freigegeben hat. Die Lohnabrechnung kann nicht warten, und Rechnungen, die spät rausgehen, werden spät bezahlt.
+
+**Regeln, die sich während des Einsatzes ändern.** Ein Tarifvertrag darf beim Arbeitsentgelt nur in den ersten neun Monaten einer Überlassung vom Gleichstellungsgrundsatz abweichen ([§ 8 Abs. 4 AÜG](https://www.gesetze-im-internet.de/a_g/__8.html)), länger nur unter engen Bedingungen. Dazu kommt die Überlassungshöchstdauer. Jemand muss die Woche bemerken, in der ein Einsatz diese Grenze erreicht.
+
+## Was das Gesetz an Aufzeichnungen verlangt
+
+In den Branchen nach [§ 2a SchwarzArbG](https://www.gesetze-im-internet.de/schwarzarbg_2004/__2a.html), darunter Bau, Gastgewerbe, Spedition und Logistik, Gebäudereinigung, Messebau, Fleischwirtschaft sowie Wach- und Sicherheitsgewerbe, muss der Entleiher Beginn, Ende und Dauer der täglichen Arbeitszeit der überlassenen Mitarbeitenden spätestens bis zum Ablauf des siebten Kalendertages aufzeichnen und mindestens zwei Jahre aufbewahren ([§ 17 Abs. 1 MiLoG](https://www.gesetze-im-internet.de/milog/__17.html)). Für Minijobber gilt die Aufzeichnungspflicht des Arbeitgebers unabhängig von der Branche.
+
+Für Sie als Verleiher heißt das: Ihre Kunden brauchen saubere, zeitnahe Zeitnachweise ebenso wie Ihre eigene Lohnabrechnung. Ein Stundenzettel, der eine Woche in einer Jackentasche liegt, ist für beide ein Problem.
+
+Die Unterschrift des Kunden ist dabei vor allem eine Frage der Abrechnung mit dem Kunden. Gegenüber Ihren Mitarbeitenden schulden Sie die vereinbarte Vergütung für geleistete Arbeit ([§ 611a Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__611a.html)). Den Lohn bis zur Unterschrift zurückzuhalten, löst das Problem also nicht. Besser ist ein schneller zweiter Weg, die Stunden zu bestätigen.
+
+Stand 8. Dezember 2026. Das ist eine Übersicht für die Planung, keine Rechtsberatung.
+
+## Was die KI übernimmt
+
+**Liest jedes Format.** Fotos von Papierzetteln, gescannte PDFs, Kundenexporte und E-Mails landen in einem Postfach. Die KI liest Namen, Datum, Beginn, Ende, Pausen und Unterschriften, auch handschriftlich, und macht aus jedem Zettel strukturierte Zeilen.
+
+**Prüft die Zeilen gegen den Einsatz.** Hat dieser Mitarbeiter in dieser Woche einen aktiven Einsatz bei diesem Kunden? Passen die Stunden zum Schichtmodell, zu den Pausenregeln und zu den Betriebstagen des Kunden? Ist jemand doppelt verplant? Ist der Einsatz gerade in den zehnten Monat gegangen, sodass sich der Lohnsatz ändert?
+
+**Fasst Fehlendes nach.** Am Donnerstag listet sie die Zettel, die noch fehlen, und bereitet Erinnerungen an Mitarbeitende oder Ansprechpartner beim Kunden vor. Der Freitag gehört dann der Prüfung, nicht dem Telefon.
+
+**Übergibt einen sauberen Stapel.** Geprüfte Stunden gehen im Importformat Ihrer Branchensoftware an Lohn und Faktura, mit dem Originalbild an jeder Zeile. Alles Unsichere bleibt auf einer kurzen Prüfliste, mit dem Grund daneben.
+
+<Flow title="Vom Stapel Stundenzettel zum sauberen Abrechnungsstapel" caption="KI liest, prüft und fasst nach. Lohn und Faktura entscheiden, was bezahlt und berechnet wird.">
+<Step title="Sammeln" who="Postfach, App, Kundenexporte" tone="ai" time="die ganze Woche">Fotos, PDFs und Exporte an einem Ort, nach Mitarbeiter und Kunde zugeordnet.</Step>
+<Step title="Auslesen" who="KI" tone="ai" time="Minuten">Namen, Daten, Zeiten, Pausen und Unterschriften als Zeilen, auch handschriftlich.</Step>
+<Step title="Prüfen" who="KI" tone="ai" time="Minuten">Zeilen gegen Einsätze und Sätze geprüft; Doppelbuchungen, auffällige Zeiten und Equal-Pay-Stichtage markiert.</Step>
+<Step title="Nachfassen" who="KI" tone="ai" time="Donnerstag">Fehlende Zettel und Freigaben gelistet, Erinnerungen an Mitarbeitende und Kunden vorbereitet.</Step>
+<Step title="Freigeben" who="Lohn und Faktura" tone="human" time="1 bis 2 Stunden">Das Team arbeitet die Prüfliste ab und gibt den Stapel für Lohn und Rechnung frei.</Step>
+</Flow>
+
+## Was Ihre Branchensoftware schon kann
+
+Schauen Sie zuerst in die Software, die Sie bereits haben. Veröffentlichte Angaben vom 8. Dezember 2026:
+
+| Produkt | Was es für Stundenzettel bietet | Veröffentlichter Preis |
+|---|---|---|
+| [zvoove Timesheet Automation](https://zvoove.de/zeitarbeit/timesheet-automation) | Liest handschriftliche und gescannte Stundenzettel (JPEG, PNG, PDF) aus einem E-Mail-Postfach, ordnet sie Aufträgen und Mitarbeitenden in zvoove zu, markiert unsichere Felder zur Prüfung | Teil des zvoove-One-Pakets; kein öffentlicher Preis |
+| [Bullhorn](https://www.bullhorn.com/pricing/) | Timesheet-Verwaltung, Zeitauswertung, Faktura und Lohn im Paket Bullhorn One | Starter 99 $ und Core 165 $ je Nutzer und Monat (Frontoffice); Bullhorn One nur auf Anfrage |
+| Ihre Lohnsoftware | Import von Stunden | meist enthalten |
+
+Wenn Sie mit zvoove One arbeiten und Ihre Zettel überwiegend dem Standard entsprechen, schalten Sie diese Funktion zuerst ein und messen Sie, bevor Sie jemanden beauftragen. zvoove selbst spricht von „bis zu 70 %“ weniger Aufwand, auf Basis eigener Kundendaten und ohne veröffentlichte Methode.
+
+Eine Lösung nach Maß lohnt sich in den Lücken: eine Branchensoftware ohne solche Funktion, Kunden mit eigenen Exporten in fünf verschiedenen Layouts, Satzregeln, die in Excel-Listen stehen, oder Prüfungen, die die Standardfunktion nicht macht, etwa Equal-Pay-Stichtage, Doppelbuchungen über Niederlassungen hinweg und Betriebskalender der Kunden. Die KI kann auch vor Ihre bestehende Software geschaltet werden und sie füttern, sodass nichts migriert werden muss.
+
+<Calc title="Überschlag: ein Personaldienstleister mit 150 Mitarbeitenden im Einsatz" caption="Alle Eingaben sind Annahmen zur Veranschaulichung. Setzen Sie Ihre eigenen Zahlen für Mitarbeitende, Zettel pro Woche, Minuten pro Zettel und Abrechnungsfehler ein." rows={[
+  ["Mitarbeitende im Einsatz (Annahme)", "150"],
+  ["Stundenzettel pro Jahr bei einem pro Mitarbeiter und Woche", "7.800"],
+  ["Minuten pro Zettel für Lesen, Erfassen, Zuordnen und Nachfassen (Annahme)", "8 Minuten"],
+  ["Verwaltungsstunden pro Jahr", "1.040 Stunden"],
+  ["Davon eingespart (Annahme)", "60 %, rund 620 Stunden"],
+  ["Wert bei 40 € Vollkosten pro Stunde (Annahme)", "rund 25.000 € im Jahr"],
+  ["Jahresumsatz (Annahme, nahe am deutschen Durchschnitt)", "7.000.000 €"],
+  ["Zurückgewonnene Abrechnungsverluste (Annahme)", "0,5 % vom Umsatz, 35.000 € im Jahr"]
+]} result={["Was sich ändert", "Rund 60.000 € im Jahr an Zeit und zurückgewonnenem Umsatz, noch ohne schnellere Rechnungsstellung und weniger Reklamationen"]} />
+
+Die Zeile mit den Abrechnungsverlusten sollten Sie zuerst messen. Ziehen Sie die Gutschriften, Reklamationen und Lohnkorrekturen des letzten Quartals heraus, die auf falsche Stunden zurückgehen. Liegt das nahe null, trägt sich das Projekt allein über die eingesparte Zeit.
+
+## Worauf Sie achten sollten
+
+<Callout title="Die KI liest und prüft. Ein Mensch gibt Lohn und Rechnung frei." tone="warning">
+Eine falsch gelesene 7, aus der eine 1 wird, kürzt den Lohn eines Mitarbeiters, der das am Zahltag merkt. Jede Zeile, bei der sich das Modell nicht sicher ist, geht mit dem Bild daneben an einen Menschen.
+</Callout>
+
+**Handschrift nicht blind vertrauen.** Legen Sie eine Sicherheitsschwelle fest und schicken Sie jeden Zettel darunter in die Prüfung. Zählen Sie, wie oft die Prüfung etwas ändert. Diese Zahl sagt Ihnen, wann Sie die Schwelle anheben oder senken können.
+
+**Lohn nicht an die Unterschrift koppeln.** Nutzen Sie die Prüfungen der KI (Einsatz, Schichtmodell, Betriebskalender, Eintrag in der Mitarbeiter-App), um Stunden auf anderem Weg zu bestätigen, und behalten Sie die Kundenfreigabe für die Rechnung.
+
+**Datenschutz.** Stundenzettel enthalten Namen, Arbeitszeiten, Fehlzeiten und manchmal Krankmeldungen. Für Lohnabrechnung und Faktura ist die Verarbeitung zur Durchführung des Arbeitsverhältnisses erforderlich ([Art. 6 Abs. 1 lit. b DSGVO](https://dsgvo-gesetz.de/art-6-dsgvo/)). Gesundheitsdaten unterliegen [Art. 9 DSGVO](https://dsgvo-gesetz.de/art-9-dsgvo/), deshalb gehören Krankmeldungen nicht in den Stundenzettel-Ablauf. Ein Dienstleister, der die Daten für Sie verarbeitet, braucht einen Vertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/). Beziehen Sie bei einer Einführung den Betriebsrat ein, falls es einen gibt.
+
+**Nichts stillschweigend ändern.** Jede Korrektur an den Stunden eines Mitarbeiters wirkt sich auf den Lohn aus. Protokollieren Sie, was gelesen, was geändert wurde, von wem und warum, damit eine Rückfrage oder eine Prüfung in Minuten beantwortet ist.
+
+## Ein erstes Projekt, das sich selbst trägt
+
+Dieses Projekt würde ich der Geschäftsführung oder der Leitung Lohn und Faktura eines Personaldienstleisters mit 50 bis 500 Mitarbeitenden im Einsatz vorschlagen:
+
+<Timeline title="Vierwöchiges Stundenzettel-Pilotprojekt" caption="Nach einem kostenlosen ersten Gespräch vorab umrissen und angeboten. Ihre Branchensoftware bleibt, wie sie ist.">
+<Phase when="Woche 1" title="Ausgangslage">Eine Stichprobe von 200 aktuellen Stundenzetteln, Ihre Einsatz- und Satzdaten sowie die Korrekturen und Gutschriften des letzten Quartals. Ich messe, wie lange die Verarbeitung heute dauert, woher Fehler kommen und wie viele Zettel zu spät eingehen.</Phase>
+<Phase when="Woche 2" title="Auslesen und Prüfen">Auslesen der Zettel und Prüfung gegen Einsätze, Sätze, Betriebskalender und Equal-Pay-Stichtage, aufgebaut auf Ihren Daten und getestet an Zetteln, die Ihr Team schon bearbeitet hat.</Phase>
+<Phase when="Wochen 3 und 4" title="Parallelbetrieb">Der Ablauf läuft für eine Niederlassung oder Ihre drei größten Kunden neben dem gewohnten Prozess. Nichts geht ohne Ihre Freigabe in die Lohnabrechnung. Wir zählen Minuten pro Zettel, Prüfquote und gefundene Fehler.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Ablauf für einen Teil Ihres Volumens, gemessene Zahlen zu Zeit und Fehlern und eine klare Entscheidung: ausrollen, auf Kundenfreigaben und Faktura erweitern oder aufhören. Wenn die Funktion Ihrer Branchensoftware die Aufgabe besser erledigt, sage ich Ihnen das auch.
+
+<Checklist title="Bevor Sie starten" items={[
+  "Zählen Sie die Stundenzettel pro Woche und wie sie eingehen: Foto, PDF, Kundenexport, App",
+  "Ziehen Sie die Lohnkorrekturen und Gutschriften des letzten Quartals heraus, die auf falsche Stunden zurückgehen",
+  "Notieren Sie die Kunden, deren Zettel am meisten Arbeit machen",
+  "Schreiben Sie Satzregeln auf, die außerhalb der Branchensoftware stehen: Zuschläge, Überstunden, Branchenzuschlagsstufen",
+  "Legen Sie fest, wer jede Woche Lohn und Rechnungen freigibt"
+]} />
+
+## Häufige Fragen zu KI und Stundenzetteln in der Zeitarbeit
+
+### Was ist KI-gestützte Stundenzettelerfassung in der Zeitarbeit?
+
+Software, die Stundenzettel in jedem Format ausliest, jede Zeile gegen Einsatz, Sätze und Regeln prüft, fehlende Zettel nachfasst und Lohn und Faktura einen geprüften Stapel übergibt. Ein Mensch prüft die unsicheren Zeilen und gibt Lohn und Rechnungen frei.
+
+### Kann KI handschriftliche Stundenzettel lesen?
+
+Ja, aktuelle Modelle lesen handschriftliche Zeiten und Namen gut, aber nicht fehlerfrei. Schicken Sie jeden Zettel unterhalb einer Sicherheitsschwelle mit dem Bild neben den ausgelesenen Zeilen an einen Menschen und messen Sie, wie oft er etwas ändert.
+
+### Wer muss in der Zeitarbeit die Arbeitszeit aufzeichnen?
+
+In den Branchen nach § 2a SchwarzArbG, etwa Bau, Logistik, Gebäudereinigung oder Gastgewerbe, muss nach § 17 Abs. 1 MiLoG der Entleiher Beginn, Ende und Dauer der täglichen Arbeitszeit binnen sieben Tagen aufzeichnen und zwei Jahre aufbewahren.
+
+### Wie viele Leiharbeitnehmende gibt es in Deutschland?
+
+Im Juni 2025 waren 622.000 Leiharbeitnehmende sozialversicherungspflichtig beschäftigt, 1,8 % aller Beschäftigten, dazu 47.000 Minijobber. 39.000 Betriebe verliehen mindestens eine Person, so die Bundesagentur für Arbeit.
+
+### Brauche ich eine eigene Lösung, wenn meine Branchensoftware Stundenzettel liest?
+
+Nicht unbedingt. Hat Ihre Software eine eingebaute Funktion und sind Ihre Zettel standardisiert, nutzen Sie diese zuerst. Eine Lösung nach Maß lohnt sich bei Kundenexporten in vielen Formaten, Satzregeln in Excel-Listen und Prüfungen, die die Standardfunktion nicht abdeckt.
+
+## Jede bezahlte Stunde auch berechnen
+
+Ein Personaldienstleister verkauft Stunden. Jede Stunde, die bezahlt und nicht berechnet oder berechnet und reklamiert wird, geht direkt von der Marge ab. KI macht aus einem schwierigen Kunden keinen einfachen, aber sie nimmt Ihrer Verwaltung das Abtippen ab und legt die auffälligen Zettel vor dem Zahltag einem Menschen vor.
+
+Wenn Sie einen Personaldienstleister führen und der Freitag mit dem Abtippen von Handyfotos vergeht, [schreiben Sie mir, welche Branchensoftware Sie nutzen und wie Ihre Stundenzettel eingehen](/de/kontakt?intent=improve). Ich skizziere Ihnen in Ruhe, wie ein erster Monat aussehen könnte. Wenn Sie auch in die Festanstellung vermitteln, finden Sie in [Kandidatenprofile in der Personalvermittlung](/de/posts/ki-personalvermittlung-kandidatenprofile) mehr zu sauberen Gesprächsnotizen, und wie die Rechnungen danach auch bezahlt werden, steht in [KI im Forderungsmanagement](/de/posts/ki-forderungsmanagement-mahnwesen-zahlungsabgleich).
