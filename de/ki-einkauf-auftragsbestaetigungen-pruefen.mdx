@@ -1,0 +1,148 @@
+---
+id: "ki-einkauf-auftragsbestaetigungen-pruefen"
+translationOf: "ai-for-manufacturers-supplier-order-confirmations"
+title: "Auftragsbestätigungen prüfen mit KI: Wie Hersteller Preis- und Terminabweichungen erkennen, bevor sie Marge kosten"
+authorName: "Josip Ledić"
+date: "2026-12-10"
+tags: ["Industrie & Großhandel", "Einkauf", "Auftragsbestätigung", "KI für kleine Unternehmen"]
+description: "Wie ein Hersteller oder Großhändler mit 20 bis 250 Beschäftigten Lieferanten-Auftragsbestätigungen mit KI liest, Position für Position mit der Bestellung abgleicht und dem Einkauf nur die geänderten Preise, Mengen und Termine vorlegt. Mit Eurostat-Zahlen zum Einkaufsvolumen im Mittelstand, der aktuellen ifo-Umfrage zum Materialmangel, § 150 Abs. 2 BGB und einem ersten Projekt, das in einem Monat steht."
+excerpt: "Wie ein Hersteller oder Großhändler mit 20 bis 250 Beschäftigten Lieferanten-Auftragsbestätigungen mit KI liest, Position für Position mit der Bestellung abgleicht und dem Einkauf nur die geänderten Preise, Mengen und Termine vorlegt. Mit Eurostat-Zahlen zum Einkaufsvolumen im Mittelstand, der aktuellen ifo-Umfrage zum Materialmangel, § 150 Abs. 2 BGB und einem ersten Projekt, das in einem Monat steht."
+---
+
+Eine KI-gestützte AB-Prüfung liest jede Auftragsbestätigung, die Ihre Lieferanten zurückschicken, ob als PDF, E-Mail oder Excel-Datei, und gleicht sie Position für Position mit Ihrer Bestellung ab: Artikel, Menge, Einzelpreis, Zuschläge, Zahlungsbedingungen, Liefertermin. Stimmt alles, wird die Bestätigung im ERP verbucht. Weicht etwas ab, landet sie auf einer kurzen Liste für den Einkauf, mit markierter Abweichung und einem vorbereiteten Antwortschreiben an den Lieferanten.
+
+Für einen Hersteller mit 20 bis 250 Beschäftigten ist das keine Nebensache. Der größte Teil des Umsatzes geht an Lieferanten. Ein unbemerkt gestiegener Preis oder ein um zwei Wochen verschobener Termin wirkt sich deshalb unmittelbar auf Marge und Fertigungsplanung aus. Und in den meisten Einkaufsabteilungen hängt es bis heute davon ab, dass jemand jedes PDF liest.
+
+## Wie viel ein mittelständischer Hersteller einkauft
+
+Die Unternehmensstatistik von Eurostat zeigt, wie einkaufslastig die Industrie ist. Deutsche Industrieunternehmen mit 50 bis 249 Beschäftigten kauften 2023 Waren und Dienstleistungen für 216 Milliarden Euro ein, bei 328 Milliarden Euro Umsatz ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de), abgerufen am 10. Dezember 2026).
+
+<Stats title="Einkauf im industriellen Mittelstand, 2023" caption="Eurostat, Unternehmensstatistik nach Größenklassen und NACE Rev. 2 (sbs_sc_ovw), Verarbeitendes Gewerbe (NACE C), Deutschland. Der Einkauf von Waren und Dienstleistungen umfasst Material, Energie und Dienstleistungen, nicht nur Bestellungen. Durchschnitte aus Summen und Unternehmenszahl berechnet. Abgerufen am 10. Dezember 2026.">
+  <Stat value="66 %" label="des Umsatzes fließen bei Industrieunternehmen mit 50 bis 249 Beschäftigten in den Einkauf" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="14,2 Mio. €" label="Einkaufsvolumen pro Jahr im Durchschnitt, bei 21,5 Mio. € Umsatz" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="9,8 %" label="Bruttobetriebsrate derselben Unternehmen: was nach Einkauf und Personalkosten vom Umsatz übrig bleibt" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+</Stats>
+
+Legt man die Zahlen nebeneinander, wird die Hebelwirkung deutlich. Wird 1 % des Einkaufsvolumens über dem vereinbarten Preis bezahlt, weil eine geänderte Auftragsbestätigung unbemerkt durchgerutscht ist, sind das beim Durchschnittsunternehmen rund 141.000 Euro im Jahr, knapp 7 % seines Bruttobetriebsüberschusses. Bei Betrieben mit 20 bis 49 Beschäftigten liegt der Einkauf bei rund 2,4 Millionen Euro auf 4 Millionen Euro Umsatz, der Anteil ist also ähnlich hoch.
+
+Ruhig ist die Versorgungslage auch nicht. In der [ifo-Umfrage vom 2. Dezember 2026](https://www.ifo.de/en/press-release/2026-12-02/material-shortages-german-electronics-industry-continue-worsen) (englische Fassung) meldeten im November 14,2 % der Industrieunternehmen fehlende Vorprodukte, im Maschinenbau 18,5 % und bei den Herstellern elektronischer und optischer Erzeugnisse 49,5 %. Wenn Teile knapp sind, bestätigen Lieferanten spätere Termine, Teilmengen und neue Zuschläge, und die Auftragsbestätigung ist oft die erste Stelle, an der man es sieht.
+
+## Wo im Einkauf die Zeit bleibt
+
+**Jede AB lesen.** Ein Lieferant schickt ein vierseitiges PDF in seinem eigenen Layout und mit seinen eigenen Artikelnummern, zu einer Bestellung mit 23 Positionen. Ihre Einkäuferin öffnet die Bestellung im ERP daneben und hakt Zeile für Zeile ab. Eine Bestätigung dauert ein paar Minuten, bei einigen tausend Bestellpositionen im Jahr ist das ein erheblicher Teil der Arbeitszeit. In einer Umfrage unter den Teilnehmern eines [Webinars des Einkaufssoftware-Anbieters Tacto](https://www.tacto.ai/de/resources-posts/webinaraufnahme-operative-entlastung-durch-ki-automatisierte-ab-pruefung-bei-glen-dimplex) zum Projekt mit dem Kältetechnikhersteller Riedel Kooling gab ein großer Teil an, mehr als fünf Stunden pro Woche mit der Prüfung von Auftragsbestätigungen zu verbringen. Nur etwa 20 % arbeiteten mit einer Teilautomatisierung. Das ist eine Umfrage eines Anbieters und keine Studie, deckt sich aber mit dem, was Einkaufsabteilungen berichten.
+
+**Die eine wichtige Abweichung übersehen.** Nach der zwanzigsten Bestätigung, die passt, fällt der Blick auf die einundzwanzigste kürzer aus. Genau dort ist der Einzelpreis um 4 % höher, die Menge auf die Verpackungseinheit aufgerundet oder der Termin von KW 6 auf KW 9 gerutscht.
+
+**Fehlenden Bestätigungen hinterherlaufen.** Manche Lieferanten bestätigen innerhalb einer Stunde, manche nie. Jemand muss die offenen Bestellungen ohne AB im Blick behalten und nachfassen.
+
+**Termine, die nie in der Planung ankommen.** Ein bestätigter Termin, der vom Wunschtermin abweicht, hilft nur, wenn er im ERP steht und Fertigungsplanung und Vertrieb ihn sehen. Bleibt er im PDF, merkt man es erst, wenn das Material an der Maschine fehlt.
+
+## Was die KI übernimmt
+
+**Sie liest die Bestätigung.** Sie holt die AB aus dem Einkaufspostfach, gleich in welchem Format, und liest Bestellnummer, Positionen, Lieferantenartikelnummer, Menge, Einheit, Preis, Zuschläge, Zahlungs- und Lieferbedingungen sowie Termine aus. Die Artikelnummern des Lieferanten ordnet sie Ihren eigenen zu, anhand der Einkaufsinfosätze im ERP und früherer Bestellungen.
+
+**Sie gleicht mit der Bestellung ab.** Jede Position wird mit der Bestellung und Ihren Regeln verglichen: Liegt der Preis innerhalb der vereinbarten Toleranz, stimmt die Menge oder ist es eine Rundung auf die Verpackungseinheit, liegt der Termin in dem Fenster, mit dem die Planung leben kann, passen die Konditionen zum Rahmenvertrag. Jede Bestätigung bekommt einen Status: stimmt, kleine Abweichung innerhalb der Toleranz, Abweichung mit Entscheidungsbedarf.
+
+**Sie bereitet die Antwort vor.** Für eine Änderung, die Sie nicht akzeptieren, entwirft sie ein kurzes Schreiben an den Lieferanten mit Bestellung, Position und vereinbartem Preis oder Termin. Für eine akzeptierte Änderung bereitet sie die Aktualisierung im ERP vor, damit bestätigter Termin und Preis im System stehen und nicht nur im PDF.
+
+**Sie fasst bei fehlenden ABs nach.** Jeden Morgen listet sie Bestellungen, für die nach der von Ihnen festgelegten Zahl von Tagen keine Bestätigung vorliegt, und bereitet pro Lieferant eine Erinnerung vor: eine E-Mail mit allen offenen Bestellungen statt fünf einzelner.
+
+<Flow title="Vom Lieferanten-PDF zur kurzen Entscheidungsliste" caption="Die KI liest, gleicht ab und bereitet vor. Der Einkauf entscheidet, welche Änderungen akzeptiert werden und was an den Lieferanten zurückgeht.">
+<Step title="Sammeln" who="Einkaufspostfach" tone="ai" time="laufend">Auftragsbestätigungen per E-Mail, PDF, Excel oder Portal-Export werden erfasst und einer Bestellnummer zugeordnet.</Step>
+<Step title="Lesen" who="KI" tone="ai" time="Sekunden">Positionen, Artikel, Mengen, Preise, Zuschläge, Konditionen und Termine ausgelesen und Ihren Artikelnummern zugeordnet.</Step>
+<Step title="Abgleichen" who="KI und Ihre Regeln" tone="ai" time="Sekunden">Jede Position gegen Bestellung und Toleranzen geprüft; Bestätigungen sortiert nach stimmt, kleine Abweichung, Entscheidung nötig.</Step>
+<Step title="Vorbereiten" who="KI" tone="ai" time="Sekunden">ERP-Aktualisierung für akzeptierte Änderungen vorbereitet, Antwortschreiben für abgelehnte entworfen.</Step>
+<Step title="Entscheiden" who="Einkauf" tone="human" time="Minuten am Tag">Prüft nur die geänderten Bestätigungen, akzeptiert, lehnt ab oder ruft den Lieferanten an.</Step>
+</Flow>
+
+## Warum eine abweichende AB rechtlich zählt
+
+Eine Auftragsbestätigung, die von der Bestellung abweicht, ist kein Tippfehler, den man später korrigiert. Nach [§ 150 Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__150.html) gilt eine Annahme unter Erweiterungen, Einschränkungen oder sonstigen Änderungen als Ablehnung, verbunden mit einem neuen Antrag. Widerspricht niemand und wird die Ware angenommen, kann der Vertrag durchaus zu den Bedingungen des Lieferanten zustande gekommen sein, mit dessen Preis, Termin oder Konditionen. Wie das im Einzelfall aussieht, hängt von Ihren Verträgen und Einkaufsbedingungen ab. Das sollten Sie mit Ihrer Rechtsberatung klären.
+
+Praktisch heißt das: Je früher eine Abweichung auffällt, desto einfacher ist der Widerspruch. Wenn jede AB am Tag des Eingangs gelesen wird, hat der Einkauf diese Möglichkeit bei jeder Bestellung und nicht nur bei denen, für die gerade Zeit war.
+
+## Was fertige Lösungen bieten
+
+Die AB-Prüfung ist ein bekanntes Problem, und Anbieter von Einkaufssoftware bieten sie an:
+
+| Option | Was sie leistet | Preis |
+|---|---|---|
+| [Onventis Order Confirmation Automation](https://www.onventis.com/wp-content/uploads/2025/11/Order_Confirmation_Automation-3.pdf) | Erfasst Auftragsbestätigungen aus einem Einkaufspostfach, liest PDFs aus, markiert Mengen- und Terminabweichungen, übernimmt sie in Onventis Buyer | Nicht veröffentlicht, Anfrage beim Vertrieb |
+| [Tacto](https://www.tacto.ai/de/resources-posts/webinaraufnahme-operative-entlastung-durch-ki-automatisierte-ab-pruefung-bei-glen-dimplex) | Einkaufsplattform mit automatisierter AB-Prüfung | Nicht veröffentlicht |
+| Ihr ERP | Felder für Bestätigung und Mahnlisten, manuell gepflegt | Meist enthalten |
+
+Wenn Sie bereits eine Einkaufsplattform mit einem solchen Modul nutzen, schalten Sie es zuerst ein. Eine eigene Lösung lohnt sich, wenn Ihr Einkauf allein im ERP läuft (SAP Business One, Microsoft Dynamics, proALPHA, abas und vergleichbare Systeme) und Sie keine zweite Plattform einführen möchten, wenn Ihre Regeln speziell sind (Rahmenpreise, Metallzuschläge, Verpackungseinheiten, Toleranzen je Warengruppe) oder wenn das Ergebnis direkt in Ihren bestehenden ERP-Feldern landen soll.
+
+<Calc title="Überschlagsrechnung: ein Hersteller mit 20 Mio. € Umsatz" caption="Alle Werte sind Annahmen zur Veranschaulichung. Setzen Sie Ihre eigenen ABs pro Woche, Stundensätze und Einkaufsvolumen ein." rows={[
+  ["Auftragsbestätigungen pro Woche (Annahme)", "60"],
+  ["Minuten pro AB heute, inklusive Pflege im ERP (Annahme)", "7"],
+  ["Stunden pro Jahr für die Prüfung", "rund 360"],
+  ["Davon eingespart (Annahme)", "70 %"],
+  ["Wert bei 45 € Vollkosten pro Stunde (Annahme)", "rund 11.300 € im Jahr"],
+  ["Einkaufsvolumen pro Jahr (Annahme, im Rahmen der Eurostat-Werte)", "13.000.000 €"],
+  ["Erkannte Preis- und Zuschlagsänderungen, die sonst durchgerutscht wären (Annahme)", "0,2 % des Einkaufs, 26.000 € im Jahr"]
+]} result={["Was sich ändert", "Rund 37.000 € im Jahr, dazu bestätigte Termine im ERP am Tag des Eingangs"]} />
+
+Die zweite Zahl wiegt meist schwerer als die erste. Eingesparte Stunden sind angenehm. Eine Preiserhöhung, der niemand zugestimmt hat und die niemand bemerkt hat, ist Marge, die nicht zurückkommt.
+
+## Worauf Sie achten sollten
+
+<Callout title="Die KI liest und gleicht ab. Jede Änderung akzeptiert oder lehnt ein Mensch im Einkauf ab." tone="warning">
+Eine automatische Annahme geänderter Preise oder Termine ist genau der Fehler, den das Projekt verhindern soll.
+</Callout>
+
+**Stammdaten.** Sind Lieferantenartikelnummern, Einheiten oder Rahmenpreise im ERP falsch, markiert der Abgleich das Falsche. In der ersten Projektwoche geht es deshalb vor allem darum, wie sauber diese Daten sind.
+
+**Unklare Toleranzen.** „Kleine Abweichungen sind in Ordnung“ ist keine Regel. Legen Sie je Warengruppe fest, ab welcher Preis- und Terminabweichung der Einkauf hinschauen muss und was durchlaufen darf.
+
+**Zu früh ins ERP schreiben.** Beginnen Sie mit einer Liste und Entwürfen. Bestätigte Termine schreibt das System erst ins ERP, wenn Sie seiner Auswertung bei Ihren Lieferanten vertrauen.
+
+**Personenbezogene Daten.** Auftragsbestätigungen enthalten überwiegend Unternehmensdaten, dazu Namen und E-Mail-Adressen von Ansprechpartnern. Ein Dienstleister, der sie für Sie verarbeitet, braucht einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/).
+
+## Ein erstes Projekt mit klarem Rahmen
+
+Dieses Projekt würde ich der Einkaufsleitung, der kaufmännischen Leitung oder der Geschäftsführung eines Herstellers oder Großhändlers mit 20 bis 250 Beschäftigten vorschlagen:
+
+<Timeline title="Vierwöchiges Pilotprojekt zur AB-Prüfung" caption="Nach einem kostenlosen ersten Gespräch vorab festgelegt und angeboten. Ihr ERP bleibt, wie es ist.">
+<Phase when="Woche 1" title="Ausgangslage">Lesezugriff auf das Einkaufspostfach und ein Export der Bestellungen und Auftragsbestätigungen des letzten Quartals. Ich messe, wie viele ABs von der Bestellung abweichen, in welcher Hinsicht und wie lange die Prüfung heute dauert.</Phase>
+<Phase when="Woche 2" title="Auslesen und Regeln">Auftragsbestätigungen Ihrer 20 wichtigsten Lieferanten werden ausgelesen und mit den Bestellungen abgeglichen, mit Ihren Toleranzen je Warengruppe und einer täglichen Liste mit Abweichungen und fehlenden ABs.</Phase>
+<Phase when="Wochen 3 und 4" title="Parallelbetrieb">Tägliche Liste und vorbereitete Antworten laufen neben Ihrem gewohnten Ablauf. Nichts wird ohne den Einkauf akzeptiert oder versendet. Wir zählen erkannte Abweichungen, eingesparte Stunden und Termine, die im ERP angekommen sind.</Phase>
+</Timeline>
+
+Am Ende haben Sie eine funktionierende Prüfung auf den Dokumenten Ihrer echten Lieferanten, Zahlen dazu, was sie gefunden und eingespart hat, und eine klare Entscheidung: auf alle Lieferanten und das Zurückschreiben ins ERP ausweiten oder beenden. Wenn das Modul Ihrer Einkaufsplattform die Aufgabe besser löst, sage ich Ihnen das auch.
+
+<Checklist title="Vor dem Start" items={[
+  "Zählen, wie viele Auftragsbestätigungen im letzten Monat eingingen und wie viele von der Bestellung abwichen",
+  "Fünf aktuelle Fälle heraussuchen, in denen ein geänderter Preis oder Termin übersehen wurde",
+  "Klären, in welchem Postfach die ABs eingehen und wer es liest",
+  "Preis- und Termintoleranzen je Warengruppe festhalten",
+  "Die Person benennen, die während des Pilotprojekts Abweichungen freigibt"
+]} />
+
+## Fragen zur KI-gestützten AB-Prüfung
+
+### Was ist eine KI-gestützte AB-Prüfung?
+
+Software, die Auftragsbestätigungen von Lieferanten in jedem Format liest, jede Position mit der Bestellung abgleicht und dem Einkauf nur die geänderten Preise, Mengen, Konditionen und Termine vorlegt, mit vorbereiteter Antwort oder ERP-Aktualisierung. Akzeptiert wird nichts ohne einen Menschen.
+
+### Warum sollte man Auftragsbestätigungen überhaupt prüfen?
+
+Weil Lieferanten in der Auftragsbestätigung Preis, Menge oder Termin ändern, und eine Änderung, der niemand widerspricht, zum vereinbarten Vertrag werden kann. Nach § 150 Abs. 2 BGB gilt eine abweichende Annahme als neuer Antrag. Am Tag des Eingangs ist der Widerspruch am einfachsten.
+
+### Wie viel kaufen mittelständische Industrieunternehmen ein?
+
+Deutsche Industrieunternehmen mit 50 bis 249 Beschäftigten gaben 2023 laut Eurostat rund 66 % ihres Umsatzes für den Einkauf von Waren und Dienstleistungen aus, im Durchschnitt etwa 14,2 Millionen Euro pro Unternehmen.
+
+### Brauche ich eine Einkaufsplattform oder eine eigene Lösung?
+
+Wenn Sie bereits eine Einkaufsplattform mit AB-Modul nutzen, verwenden Sie es. Eine eigene Lösung passt, wenn der Einkauf allein im ERP läuft, wenn Ihre Preis- und Terminregeln speziell sind oder wenn die Ergebnisse direkt in Ihren bestehenden ERP-Feldern landen sollen.
+
+### Wie lange dauert ein erstes Projekt?
+
+Rund vier Wochen für ein Pilotprojekt mit Ihren 20 wichtigsten Lieferanten: eine Woche für die Ausgangslage, eine Woche für Auslesen und Regeln, zwei Wochen Parallelbetrieb neben dem gewohnten Ablauf.
+
+## Die verhandelte Marge behalten
+
+Ihr Einkauf hat diese Preise und Termine verhandelt. Die KI verhandelt nicht für ihn, aber sie sorgt dafür, dass jede Auftragsbestätigung mit dem Vereinbarten abgeglichen wird und Abweichungen am Tag des Eingangs beim Einkauf ankommen.
+
+Wenn Sie den Einkauf eines Herstellers oder Großhändlers verantworten und Ihr Team jede Woche Stunden damit verbringt, PDFs neben das ERP zu halten, [schreiben Sie mir, welches ERP Sie nutzen und wie die Auftragsbestätigungen eingehen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte. Das gleiche Auslesen von Lieferanten- und Kundendokumenten hilft auch bei der [Auftragserfassung im Großhandel](/de/posts/ki-grosshandel-auftragserfassung), der [Angebotskalkulation in der Fertigung](/de/posts/ki-fertigung-angebotskalkulation) und dem [Zahlungsabgleich im Forderungsmanagement](/de/posts/ki-forderungsmanagement-mahnwesen-zahlungsabgleich).
