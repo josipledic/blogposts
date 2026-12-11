@@ -1,0 +1,151 @@
+---
+id: "ai-for-freight-forwarders-quote-requests"
+title: "AI for Freight Quote Requests: How Forwarders Answer Spot Rate Emails in Minutes, Not Hours"
+authorName: "Josip Ledić"
+date: "2026-12-11"
+tags: ["Logistics", "Freight forwarders", "Quote requests", "AI for small business"]
+description: "How a freight forwarder with 10 to 250 staff can use AI to read every quote request in the inbox, pull lanes, weights and dates into a clean request, price it from your own rate sheets and put a ready quote in front of a sales agent. With Eurostat figures on how big small forwarders are, what C.H. Robinson reports from automating email quotes, why a sent quote can bind you, and a first project you can start in a month."
+excerpt: "How a freight forwarder with 10 to 250 staff can use AI to read every quote request in the inbox, pull lanes, weights and dates into a clean request, price it from your own rate sheets and put a ready quote in front of a sales agent. With Eurostat figures on how big small forwarders are, what C.H. Robinson reports from automating email quotes, why a sent quote can bind you, and a first project you can start in a month."
+---
+
+AI quote handling for a freight forwarder means that every rate request that lands in the sales inbox, as a free-text email, an Excel list of lanes or a forwarded PDF, is read automatically and turned into a clean request: origin, destination, mode, pallets or containers, weight, dimensions, dangerous goods, pickup date, incoterm. The system then prices it from your own carrier rates and surcharge tables, writes the quote in your format and puts it in front of a sales agent, who checks it and sends it. The agent stops typing and starts deciding.
+
+For a forwarder with 10 to 250 people, quoting is where new business is won or lost. Spot requests come in all day, the shipper often asks two or three forwarders at once, and the one who answers first with a sensible price has the best chance. Today, in most small forwarding offices, the speed of that answer depends on how full one person's inbox is.
+
+## How big a small forwarder is
+
+Freight forwarding is a business of many mid-sized firms. Eurostat counts 13,456 enterprises in Germany under "other transportation support activities" (NACE H52.29, which is mostly forwarding and logistics brokerage), with 426,881 people employed and €107 billion of turnover in 2023 ([Eurostat, sbs_ovw_act](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en), read on 11 December 2026). The German forwarding association DSLV puts the wider forwarding and logistics sector at €129.4 billion in 2024 and notes that about half of all establishments have up to 20 staff and only 15 % more than 100 ([DSLV, Umsatz und Beschäftigte](https://www.dslv.org/de/die-branche/umsatz-und-beschaeftigte)).
+
+<Stats title="Small and mid-sized forwarders, 2023" caption="Eurostat, Enterprise statistics by size class and NACE Rev. 2 activity (sbs_sc_ovw), support activities for transportation (NACE H52.2), of which H52.29 makes up 77 % of firms and 79 % of turnover in Germany. Averages calculated from totals and enterprise counts. Read on 11 December 2026.">
+  <Stat value="€26m" label="average turnover of a German transport support firm with 50 to 249 staff (1,124 firms), €27m in the EU" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="€6.3m" label="average turnover of the 1,913 German firms with 20 to 49 staff" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="9.75 %" label="gross operating rate in German H52.29: what is left of turnover after purchases and staff costs" source="Eurostat sbs_ovw_act" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en" />
+</Stats>
+
+Most of a forwarder's turnover passes straight through to carriers, so the margin per shipment is thin and the number of shipments matters. A forwarder that answers more requests, faster, wins more of them without hiring another sales agent.
+
+## What the big players already do
+
+The largest freight brokers have automated exactly this step. In May 2024, [C.H. Robinson reported](https://www.chrobinson.com/en-us/about-us/newsroom/press-releases/2024/technology-breaks-a-decade-old-barrier-to-automation/) that it receives over 11,000 emails a day asking for truckload pricing, and that its AI reads such an email and supplies the quote in an average of 2 minutes 13 seconds. It was answering 2,000 quote requests a day this way, for 2,268 truckload customers. Its point was simple: many shippers prefer to email a request rather than log into a portal, and before generative AI those emails waited for a person.
+
+That is a company's own figure, from a firm with its own pricing engine and thousands of staff. The interesting part for a 40-person forwarder is that the reading step no longer needs a team of developers. What used to need a custom NLP project is now a few weeks of setup on top of your own rates.
+
+Slow answers are common. When the freight software vendor Freightos sent quote requests to 16 large global forwarders in 2015, the average wait for a less-than-container-load quote from China was 90 hours, three forwarders never answered, and only 45 % sent a quote ([American Shipper via FreightWaves, 11 June 2015](https://www.freightwaves.com/news/forwarders-slow-to-respond-to-online-rate-requests)). That test is old, small and run by a vendor, but anyone who has sent a request to five forwarders recognises the pattern.
+
+## Where the time goes in quoting
+
+**Reading the request.** "Need a price for 6 pallets Stuttgart to Lyon next Tuesday, one is 2.1 m high" arrives next to a 40-line Excel tender and a forwarded thread with the dimensions in the third reply. Somebody has to work out what is actually being asked.
+
+**Asking for what's missing.** Weight missing, dimensions missing, no pickup date, no incoterm. Every follow-up question adds a round trip, and the shipper may already have a price from someone else by then.
+
+**Finding the price.** The agent opens the carrier rate sheets, the zone table, the fuel surcharge for this month, the toll surcharge, the tail-lift fee and last month's spot price on the same lane, then calculates the margin. For air and sea it is airline or carrier rates, local charges at both ends and validity dates.
+
+**Writing it up.** The quote goes out as an email or a PDF in your template, with validity, conditions and exclusions. Then it sits in the sent folder, and nobody follows up.
+
+## What the AI layer does
+
+**Reads every request.** It picks up requests from the sales inbox or the web form, whatever the format, and pulls out lanes, mode, goods, quantities, weights, dimensions, dangerous goods notes, dates and incoterms. Excel lists with many lanes are split into one line per lane.
+
+**Asks for what's missing.** When a field your pricing needs is missing, it drafts a short question to the shipper immediately, instead of waiting until an agent opens the email.
+
+**Prices from your rates.** It looks up the lane in your own carrier rate sheets and surcharge tables, applies your margin rules per customer or lane, and shows the recent prices you quoted and won or lost on similar shipments. Where your rates don't cover a lane, it says so and flags the request for an agent to ask carriers.
+
+**Drafts the quote and the follow-up.** The quote is written in your template with validity and conditions. Two days later, if there is no answer, it drafts a follow-up.
+
+<Flow title="From inbox to a quote ready to send" caption="AI reads, prices and drafts. A sales agent checks every price before it goes out.">
+<Step title="Collect" who="Sales inbox and web form" tone="ai" time="as it arrives">Requests by email, Excel, PDF or form are picked up and split into one line per lane.</Step>
+<Step title="Read" who="AI" tone="ai" time="seconds">Origin, destination, mode, goods, weight, dimensions, dates and incoterm extracted; missing fields queried.</Step>
+<Step title="Price" who="AI and your rate sheets" tone="ai" time="seconds">Lane priced from your carrier rates, surcharges and margin rules, with similar past quotes shown.</Step>
+<Step title="Draft" who="AI" tone="ai" time="seconds">Quote written in your template with validity and conditions; follow-up scheduled.</Step>
+<Step title="Send" who="Sales agent" tone="human" time="a minute per quote">Checks the price, changes what needs changing and sends it.</Step>
+</Flow>
+
+## Why a quote must not go out unchecked
+
+A quote is usually a binding offer. Under German law, whoever offers to conclude a contract is bound by the offer unless they have excluded that ([§ 145 BGB](https://www.gesetze-im-internet.de/bgb/__145.html)), which is why many forwarders quote "subject to space and equipment" or "freibleibend". If an automated quote goes out with last quarter's fuel surcharge or a missing dangerous goods fee and the shipper accepts, you may be stuck with that price. Other countries have their own rules on offers, and your general terms matter, so check with your lawyer how your quotes are worded.
+
+The practical rule follows from it: the AI drafts, a person sends. Fully automatic quotes make sense only on standard lanes where your rates are complete and current, and only once you have watched the system price those lanes correctly for weeks.
+
+## What the off-the-shelf tools do
+
+| Option | What it does | When it fits |
+|---|---|---|
+| Your TMS or forwarding software | Rate tables and a quote module, filled in by hand | You already maintain rates there; ask whether it can import requests from email |
+| Rate management and quoting platforms (for example Freightify, Freightos WebCargo, cargo.one for air) | Carrier rates in one place, instant quotes, some with email reading | Sea and air forwarders whose rates come from carrier contracts and marketplaces |
+| A custom layer on your inbox and rate sheets | Reads requests, prices from your Excel or TMS rates, drafts in your template | Road and groupage forwarders with their own rate sheets and many free-text requests |
+
+If your TMS or a quoting platform you already pay for can read requests from email, switch that on first. Custom work makes sense when your rates live in Excel sheets and your TMS, your requests are free text in German, English and Polish, and you want quotes in your own format without moving your sales team to another platform.
+
+<Calc title="Napkin math: a road and groupage forwarder with €25 million turnover" caption="All inputs are assumptions for illustration. Replace them with your own request volume, hourly cost and win rate." rows={[
+  ["Quote requests per working day (assumption)", "30"],
+  ["Minutes per request today, reading, pricing and writing (assumption)", "20"],
+  ["Hours per year on quoting, at 220 working days", "about 2,200"],
+  ["Share of that time saved (assumption)", "60 %"],
+  ["Value at €45 loaded cost per hour (assumption)", "about €59,000 a year"],
+  ["Extra shipments won per week because quotes go out within the hour (assumption)", "2"],
+  ["Gross profit per won shipment (assumption)", "€250, about €26,000 a year"]
+]} result={["What changes", "Roughly €85,000 a year, and quotes that go out while the shipper is still waiting"]} />
+
+The second half is the one to watch. Hours saved free a sales agent for calls; quotes that arrive first are the ones that turn into shipments.
+
+## Where it goes wrong
+
+<Callout title="AI reads and prices. A sales agent sends every quote." tone="warning">
+A wrong price that goes out automatically can become a contract. Start with drafts and keep it that way until the numbers say otherwise.
+</Callout>
+
+**Rates that are out of date.** If your rate sheets are three months old or the fuel surcharge lives in someone's head, the AI prices wrong just faster. The first week of any project is about where your current rates actually are.
+
+**Special cargo.** Dangerous goods, oversize, temperature control and customs need an expert. The system should recognise them and hand them to the right person, not price them.
+
+**Customer-specific deals.** Framework prices and agreed margins per customer have to be in the data, or the system quotes list prices to your best customers.
+
+**Personal data.** Requests carry names, phone numbers and email addresses of shippers' staff. Any provider that processes them for you needs a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/).
+
+## A first project that pays for itself
+
+This is the engagement I would suggest to the managing director, head of sales or branch manager of a 10 to 250 person forwarder:
+
+<Timeline title="Four-week quote request pilot" caption="Scoped and quoted up front after a free first conversation. Your TMS and inbox stay where they are.">
+<Phase when="Week 1" title="Baseline">Read access to the sales inbox and an export of last quarter's quotes. I measure how many requests come in, how long the first answer takes, how many need a follow-up question and how many are won.</Phase>
+<Phase when="Week 2" title="Reading and pricing">Requests read and structured, priced from your rate sheets for your 20 most quoted lanes, with drafts in your template and questions for missing data.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">Drafts run next to your normal process for one team or branch. Nothing is sent without an agent. We count response times, hours and quotes won.</Phase>
+</Timeline>
+
+At the end you have a working quote assistant on your real requests and rates, numbers on response time and win rate, and a clear decision: extend it to more lanes and modes, or stop. If your TMS or a quoting platform would do the job better, I will tell you that too.
+
+<Checklist title="Before you start" items={[
+  "Count the quote requests your team received last month and how many you won",
+  "Measure how long the first answer took on ten recent requests",
+  "Find where your current carrier rates and surcharges live",
+  "List the lanes you quote most often",
+  "Name the sales agent who reviews drafts during the pilot"
+]} />
+
+## Questions about AI for freight quote requests
+
+### What is AI quote handling for freight forwarders?
+
+It is software that reads incoming freight quote requests in any format, extracts lanes, goods, weights, dimensions and dates, prices them from your own carrier rates and surcharges, and drafts the quote in your template for a sales agent to check and send.
+
+### How fast can a forwarder answer a quote request with AI?
+
+C.H. Robinson reported in 2024 that its AI supplies truckload quotes from email in an average of 2 minutes 13 seconds. For a small forwarder with an agent reviewing every draft, a realistic target is a checked quote within the hour on standard lanes.
+
+### Can AI send freight quotes automatically?
+
+It can, but it should not start that way. A quote is usually a binding offer (under German law, § 145 BGB), so a wrong surcharge can become a contract. Begin with drafts that an agent sends, and automate only standard lanes once the pricing has proved itself.
+
+### How big is the forwarding market for small firms?
+
+In 2023, Germany had 13,456 firms in NACE H52.29 with €107 billion of turnover, according to Eurostat. Transport support firms with 50 to 249 staff averaged about €26 million turnover each, those with 20 to 49 staff about €6.3 million.
+
+### How long does a first project take?
+
+About four weeks for a pilot on your 20 most quoted lanes: one week to measure the baseline, one week to set up reading and pricing, and two weeks running next to your normal process.
+
+## Be the first answer in the inbox
+
+Your shippers ask more than one forwarder. AI won't negotiate your rates, but it makes sure every request is read, priced and in front of an agent within minutes, so your quote is the first one they open.
+
+If you run sales at a forwarder and your team spends the day turning emails into prices, [tell me how requests come in and where your rates live](/contact?intent=improve). I'll tell you what a first month could look like. The same document reading helps forwarders with [customs declarations](/posts/ai-for-freight-forwarders-customs-declarations), wholesalers with [order entry](/posts/ai-for-wholesale-order-entry) and manufacturers with [quotations](/posts/ai-for-manufacturing-quotations).
