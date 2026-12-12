@@ -1,0 +1,148 @@
+---
+id: "ki-servicebericht-rechnung-handwerk"
+translationOf: "ai-for-field-service-companies-service-reports-invoicing"
+title: "Vom Servicebericht zur Rechnung am selben Tag: KI für SHK-, Elektro- und Servicebetriebe"
+authorName: "Josip Ledić"
+date: "2026-12-12"
+tags: ["Technischer Service", "SHK und Elektro", "Rechnungsstellung", "KI für kleine Unternehmen"]
+description: "Wie ein SHK-, Elektro- oder Haustechnikbetrieb mit 10 bis 250 Beschäftigten Serviceberichte und Monteurzettel mit KI auslesen lässt, Stunden, Material und Anfahrt geprüft in Rechnungspositionen übernimmt und die Rechnung am selben Tag verschickt. Mit Eurostat-Zahlen zu Größe und Marge der Branche, der E-Rechnungspflicht ab 2027 nach § 14 und § 27 UStG und einem ersten Projekt, das in einem Monat steht."
+excerpt: "Wie ein SHK-, Elektro- oder Haustechnikbetrieb mit 10 bis 250 Beschäftigten Serviceberichte und Monteurzettel mit KI auslesen lässt, Stunden, Material und Anfahrt geprüft in Rechnungspositionen übernimmt und die Rechnung am selben Tag verschickt. Mit Eurostat-Zahlen zu Größe und Marge der Branche, der E-Rechnungspflicht ab 2027 nach § 14 und § 27 UStG und einem ersten Projekt, das in einem Monat steht."
+---
+
+Mit KI abrechnen heißt für einen Servicebetrieb: Jeder Servicebericht, den ein Monteur abgibt, ob als Formular in der App, als Foto vom Monteurzettel, als Sprachnachricht oder als paar Zeilen Text, wird automatisch gelesen und in einen Rechnungsentwurf übersetzt. Arbeitsstunden, Anfahrt, Material mit Artikelnummer, Anfahrtspauschale, was der Wartungsvertrag schon abdeckt und was zusätzlich berechnet wird. Das Büro prüft den Entwurf und gibt ihn frei, und die Rechnung geht am selben Tag raus statt am Monatsende. Abtippen muss niemand mehr.
+
+Für einen SHK-, Elektro- oder Haustechnikbetrieb mit 10 bis 250 Beschäftigten ist die Zeit zwischen „Auftrag erledigt“ und „Rechnung verschickt“ eine stille Verlustquelle. Material, das vor Ort verbaut wurde, landet nicht auf der Rechnung, eine Stunde fehlt, weil der Zettel unleserlich war, und jeder Tag, den die Rechnung liegt, ist ein Tag später Geld auf dem Konto. Ab dem 1. Januar 2027 müssen zudem die meisten Betriebe ihren gewerblichen Kunden eine E-Rechnung schicken. Damit stellt sich eine einfache Frage: Sind die Daten aus dem Außendienst sauber genug, um daraus abzurechnen?
+
+## Wie groß diese Betriebe sind
+
+Die Bauinstallation ist ein großer Markt mittelständischer Betriebe. Eurostat zählt in Deutschland für 2024 134.390 Unternehmen in der Elektroinstallation, Gas-, Wasser-, Heizungs- und Lüftungsinstallation und sonstigen Bauinstallation (NACE F43.2) mit 131,9 Milliarden Euro Umsatz und 926.395 Beschäftigten. Auf die 20.883 Betriebe mit 10 bis 249 Beschäftigten entfallen 70,2 Milliarden Euro Umsatz und 490.439 Arbeitsplätze ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de), abgerufen am 12. Dezember 2026).
+
+<Stats title="Deutsche Installationsbetriebe mit 10 bis 249 Beschäftigten, 2024" caption="Eurostat, Unternehmensstatistik nach Größenklassen und NACE Rev. 2 (sbs_sc_ovw), Elektroinstallation, Gas-, Wasser-, Heizungs- sowie Lüftungs- und Klimainstallation, sonstige Bauinstallation (NACE F43.2). Durchschnitte aus Umsatz und Zahl der Unternehmen berechnet. Die Bruttobetriebsrate ist der Bruttobetriebsüberschuss im Verhältnis zum Umsatz. Abgerufen am 12. Dezember 2026.">
+  <Stat value="4,2 Mio. €" label="durchschnittlicher Umsatz der 6.458 Betriebe mit 20 bis 49 Beschäftigten; 14,7 Mio. € bei den 1.491 Betrieben mit 50 bis 249" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="9,7 bis 13,5 %" label="Bruttobetriebsrate der Betriebe mit 10 bis 249 Beschäftigten: was vom Umsatz nach Vorleistungen und Personalkosten bleibt" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="30 bis 35 €" label="Personalaufwand je geleisteter Arbeitsstunde in diesen Betrieben, ohne Gemeinkosten" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+</Stats>
+
+Allein die Elektroinstallation (F43.21) zählte 2024 42.628 Unternehmen mit 51,3 Milliarden Euro Umsatz, die Gas-, Wasser-, Heizungs- und Klimainstallation (F43.22) 49.213 Unternehmen mit 59,0 Milliarden Euro ([Eurostat, sbs_ovw_act](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=de)).
+
+Die Marge ist die Zahl, die man im Kopf behalten sollte. Wenn von jedem Euro Umsatz vor Abschreibungen und Zinsen nur etwa 10 bis 13 Cent übrig bleiben, ist eine vergessene Stunde oder eine nicht berechnete Umwälzpumpe kein Rundungsfehler. Sie fehlt direkt im Ergebnis.
+
+## Wo Serviceberichte hängen bleiben
+
+**Der Bericht kommt unvollständig zurück.** Der Monteur schreibt „Wartung Therme, Pumpe getauscht, 2,5 h“ und vergisst die Anfahrt, den zweiten Termin, den Dichtungssatz und die Unterschrift des Kunden. Das Büro muss nachtelefonieren, und der Monteur steht schon beim nächsten Kunden.
+
+**Abtippen.** Jemand im Büro liest den Zettel, sucht die Artikelnummern, prüft die Preisliste, schaut nach, ob der Kunde einen Wartungsvertrag hat, der die Anfahrt abdeckt, und tippt alles in die Handwerkersoftware. Bei mehreren hundert Serviceeinsätzen im Monat ist das eine volle Stelle.
+
+**Vertrag oder Zusatzleistung.** Wartungsverträge, Pauschalen, Rahmenpreise für die Wohnungsbaugesellschaft und Gewährleistungsarbeiten ändern, was der Kunde bezahlt. Ein Fehler kostet entweder Marge oder das Vertrauen des Kunden.
+
+**Der Stapel am Monatsende.** Berichte sammeln sich, bis jemand Zeit hat. Rechnungen gehen gebündelt raus, Wochen nach dem Einsatz, wenn sich der Kunde kaum noch an den Termin erinnert und eher nachfragt.
+
+## Die Frist: E-Rechnung ab 2027
+
+Für Leistungen an ein anderes Unternehmen im Inland ist die Rechnung als elektronische Rechnung in einem strukturierten Format auszustellen, das eine elektronische Verarbeitung ermöglicht ([§ 14 Abs. 1 und 2 UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html)), etwa XRechnung oder ZUGFeRD. Die Übergangsregeln erlauben Papier- und PDF-Rechnungen für Leistungen bis Ende 2026. Für Leistungen im Jahr 2027 sind sie nur noch zulässig, wenn der Gesamtumsatz des Rechnungsstellers im Vorjahr nicht mehr als 800.000 Euro betragen hat, oder wenn die Rechnung per EDI übermittelt wird ([§ 27 Abs. 38 UStG](https://www.gesetze-im-internet.de/ustg_1980/__27.html)). Schon Betriebe mit 10 bis 19 Beschäftigten setzen im Schnitt 1,6 Millionen Euro um. Fast jeder Betrieb, um den es hier geht, liegt also über der Grenze. Rechnungen an Privatkunden sind von der E-Rechnungspflicht nicht erfasst.
+
+Das Format selbst ist eine Frage der Software: Die meisten Handwerker- und Abrechnungsprogramme können XRechnung oder ZUGFeRD bereits erzeugen oder werden es können. Schwieriger ist der Schritt davor. Eine strukturierte Rechnung braucht strukturierte Daten, und ein Foto vom Monteurzettel mit Kaffeefleck ist das nicht. Die Einzelheiten für Ihren Betrieb klären Sie am besten mit Ihrer Steuerberatung.
+
+## Was die KI-Schicht übernimmt
+
+**Jeden Bericht lesen.** Sie holt Serviceberichte aus der Monteur-App, Fotos von Papierzetteln, E-Mails und Sprachnachrichten ab und erkennt Kunde, Objekt, Anlage, Datum, Stunden, Anfahrt, Material und Mengen sowie die ausgeführten Arbeiten.
+
+**Nachfragen, was fehlt.** Keine Anfahrtszeit, keine Unterschrift, ein Teil ohne Artikelnummer, Stunden, die nicht zur Zeit vor Ort passen: Der Monteur bekommt noch am selben Tag eine kurze Rückfrage aufs Handy, solange er sich an den Einsatz erinnert.
+
+**Mit Ihren Daten abgleichen.** Material wird Ihrem Artikelstamm und Ihrer Preisliste zugeordnet, Arbeitszeit Ihren Stundensätzen, und jede Position wird gegen den Vertrag des Kunden geprüft: im Wartungsvertrag enthalten, zum Rahmenpreis oder zusätzlich zu berechnen.
+
+**Den Rechnungsentwurf anlegen.** Der Entwurf liegt in Ihrer Handwerkersoftware, mit Bericht und Fotos im Anhang, damit die Person, die ihn freigibt, sieht, woher jede Position kommt. Die Software stellt ihn dann als PDF für Privatkunden oder als E-Rechnung für Geschäftskunden aus.
+
+<Flow title="Vom Servicebericht zur Rechnung" caption="Die KI liest, gleicht ab und schreibt den Entwurf. Das Büro gibt jede Rechnung frei.">
+<Step title="Erfassen" who="Monteur und App" tone="human" time="am Ende des Einsatzes">Servicebericht als App-Formular, Foto vom Monteurzettel, Sprachnachricht oder Text.</Step>
+<Step title="Lesen" who="KI" tone="ai" time="Minuten">Kunde, Objekt, Stunden, Anfahrt, Material und Arbeiten erkannt; Lücken gehen als Rückfrage an den Monteur.</Step>
+<Step title="Abgleichen" who="KI und Ihre Stammdaten" tone="ai" time="Sekunden">Material dem Artikelstamm und den Preisen zugeordnet, Positionen gegen den Kundenvertrag geprüft.</Step>
+<Step title="Entwurf" who="KI" tone="ai" time="Sekunden">Rechnungsentwurf in Ihrer Software, mit Bericht und Fotos im Anhang und Auffälligkeiten markiert.</Step>
+<Step title="Freigeben" who="Büro" tone="human" time="eine Minute je Rechnung">Prüft die markierten Positionen und gibt die Rechnung am selben Tag als PDF oder E-Rechnung frei.</Step>
+</Flow>
+
+## Was fertige Lösungen leisten
+
+| Möglichkeit | Was sie leistet | Wann sie passt |
+|---|---|---|
+| Ihre Handwerker- oder Servicesoftware | Monteurberichte per App, Rechnung aus dem erledigten Auftrag, zunehmend mit KI-Funktionen für Berichte | Ihre Monteure füllen schon strukturierte Formulare aus, Artikel und Verträge sind dort gepflegt |
+| Plattformen für den technischen Außendienst mit KI-Funktionen | Ein Auftrag mit Notizen, Fotos und Material, daraus die Rechnung | Größere Betriebe, die ihre gesamte Disposition und Abrechnung auf eine Plattform umstellen wollen |
+| Eine eigene Schicht über Ihren vorhandenen Programmen | Liest, was aus dem Außendienst zurückkommt, gleicht mit Artikeln und Verträgen ab, legt Entwürfe in Ihrer Software an | Gemischte Berichte (Papier, Fotos, App, Sprache), Verträge und Preislisten in mehreren Systemen |
+
+Wenn Ihre Software das mit Ihren Daten schon kann, nutzen Sie es und sorgen Sie dafür, dass die Monteure die Formulare ausfüllen. Eine eigene Lösung lohnt sich, wenn Berichte in fünf verschiedenen Formen zurückkommen, der Artikelstamm unaufgeräumt ist und die Vertragsregeln im Kopf einer einzigen Bürokraft stecken.
+
+<Calc title="Überschlag: SHK-Betrieb mit 50 Beschäftigten und 8 Mio. € Umsatz" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer dem Personalaufwand je Stunde, der Eurostat-Wert 2024 für deutsche Installationsbetriebe mit 50 bis 249 Beschäftigten. Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Serviceberichte im Monat (Annahme)", "800"],
+  ["Büro-Minuten je Bericht heute: lesen, prüfen, tippen (Annahme)", "12"],
+  ["Bürostunden im Jahr für die Serviceabrechnung", "rund 1.900"],
+  ["Davon eingespart (Annahme)", "60 %"],
+  ["Wert bei 35 € Personalaufwand je Stunde (Eurostat), ohne Gemeinkosten", "rund 40.000 € im Jahr"],
+  ["Material und Stunden, die heute nicht auf der Rechnung landen (Annahme)", "1 % von 3 Mio. € Serviceumsatz"],
+  ["Davon zurückgeholt durch Prüfung jedes Berichts (Annahme: die Hälfte)", "rund 15.000 € im Jahr"],
+  ["Tage vom Einsatz bis zur Rechnung, heute und danach (Annahme)", "14, dann 2"],
+  ["Weniger gebundenes Geld in nicht abgerechneter Arbeit (12 Tage von 3 Mio. € Serviceumsatz)", "rund 100.000 €, einmalig"]
+]} result={["Was sich ändert", "Rund 55.000 € im Jahr an Zeit und zurückgeholter Abrechnung, dazu etwa 100.000 € früher auf dem Konto"]} />
+
+Die zurückgeholte Abrechnung sollten Sie zuerst messen. Sie wird von den meisten Inhabern unterschätzt, und wenn sie in Ihrem Betrieb real ist, trägt sie das Projekt allein.
+
+## Wo es schiefgehen kann
+
+<Callout title="Die KI liest und schreibt Entwürfe. Das Büro gibt jede Rechnung frei." tone="warning">
+Eine falsche Rechnung an einen guten Kunden kostet mehr als die gesparte Stunde. Beginnen Sie mit Entwürfen und lassen Sie die Freigabe bei einem Menschen.
+</Callout>
+
+**Ein unaufgeräumter Artikelstamm.** Wenn dieselbe Pumpe dreimal mit unterschiedlichen Preisen im Artikelstamm steht, wählt die KI eine davon, und zwar mit großer Überzeugung. Die erste Projektwoche gilt deshalb den 200 Artikeln, die Sie am häufigsten verbauen.
+
+**Vertragsregeln, die nirgends stehen.** „Bei Frau Weber ist die erste Stunde in der Pauschale“ muss in den Daten stehen, sonst wird sie berechnet.
+
+**Unleserliche Zettel.** Fotos handschriftlicher Monteurzettel lassen sich erstaunlich gut lesen, aber nicht immer. Was das Modell nicht sicher erkennt, geht als Rückfrage an den Monteur und nicht auf die Rechnung.
+
+**Personenbezogene Daten.** Berichte enthalten Namen und Adressen, manchmal Fotos aus der Wohnung. Jeder Dienstleister, der sie für Sie verarbeitet, braucht einen Vertrag zur Auftragsverarbeitung nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/).
+
+## Ein erstes Projekt, das sich selbst trägt
+
+So würde ich der Geschäftsführung, der kaufmännischen Leitung oder der Büroleitung eines Installations- oder Haustechnikbetriebs mit 10 bis 250 Beschäftigten den Einstieg vorschlagen:
+
+<Timeline title="Vier Wochen Pilot zur Serviceabrechnung" caption="Nach einem kostenlosen Erstgespräch mit festem Umfang und Preis angeboten. Monteur-App und Handwerkersoftware bleiben, wo sie sind.">
+<Phase when="Woche 1" title="Ausgangslage">Ein Export der Serviceberichte und Rechnungen des letzten Quartals. Ich messe, wie lange Berichte bis zur Rechnung brauchen, wie oft nachtelefoniert wird, und vergleiche das Material auf den Berichten mit dem auf den Rechnungen, um zu sehen, was verloren geht.</Phase>
+<Phase when="Woche 2" title="Lesen und abgleichen">Berichte einer Kolonne werden gelesen und mit Ihren wichtigsten Artikeln, Stundensätzen und Wartungsverträgen abgeglichen, mit Entwürfen in Ihrer Software und Rückfragen an die Monteure.</Phase>
+<Phase when="Woche 3 und 4" title="Im Parallelbetrieb">Die Entwürfe laufen neben Ihrem gewohnten Ablauf. Nichts geht ohne Freigabe durch das Büro raus. Wir zählen Stunden, Tage bis zur Rechnung und Positionen, die sonst gefehlt hätten.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Abrechnungsassistenten auf Ihren echten Berichten, belastbare Zahlen zu eingesparter Zeit und zurückgeholten Positionen und eine klare Entscheidung, bevor die E-Rechnungspflicht greift: auf alle Kolonnen ausweiten oder aufhören. Wenn Ihre Software die Aufgabe erledigen kann, sobald die Monteure sie richtig nutzen, sage ich Ihnen auch das.
+
+<Checklist title="Bevor Sie anfangen" items={[
+  "Zählen Sie die Serviceberichte des letzten Monats",
+  "Messen Sie bei zehn Einsätzen die Tage zwischen Einsatz und Rechnung",
+  "Vergleichen Sie bei fünf Monteurzetteln das verbaute Material mit der Rechnung",
+  "Fragen Sie Ihren Softwareanbieter, wie und ab wann er XRechnung oder ZUGFeRD ausgibt",
+  "Benennen Sie die Person im Büro, die während des Piloten die Entwürfe prüft"
+]} />
+
+## Fragen zur Serviceabrechnung mit KI
+
+### Was bedeutet Serviceabrechnung mit KI?
+
+Software liest die Serviceberichte der Monteure in jeder Form, erkennt Stunden, Anfahrt und Material, gleicht sie mit Artikelstamm, Preisen und Wartungsverträgen ab und legt den Rechnungsentwurf in Ihrer Handwerkersoftware an. Das Büro prüft und gibt frei.
+
+### Muss ein Handwerksbetrieb ab 2027 E-Rechnungen schreiben?
+
+Für Leistungen an andere Unternehmen im Inland ja, wenn der Gesamtumsatz im Vorjahr über 800.000 Euro lag (§ 14 und § 27 Abs. 38 UStG). Ab 2028 gilt die Pflicht auch für kleinere Betriebe. Rechnungen an Privatkunden sind nicht betroffen.
+
+### Ist ein PDF eine E-Rechnung?
+
+Nein. Eine E-Rechnung ist nach § 14 Abs. 1 UStG eine Rechnung in einem strukturierten elektronischen Format, das eine elektronische Verarbeitung ermöglicht, etwa XRechnung oder ZUGFeRD. Ein reines PDF ist eine „sonstige Rechnung“.
+
+### Kann die KI Rechnungen selbst verschicken?
+
+Sie könnte es, sollte aber nicht so anfangen. Lassen Sie die KI Entwürfe schreiben und Auffälligkeiten markieren, und lassen Sie das Büro freigeben. Wenn die Entwürfe für Routinewartungen über Wochen stimmen, reicht dort eine leichtere Prüfung.
+
+### Wie lange dauert ein erstes Projekt?
+
+Rund vier Wochen für einen Piloten mit einer Kolonne: eine Woche für die Ausgangslage, eine für Lesen und Abgleich, zwei im Parallelbetrieb.
+
+## Abrechnen, solange der Kunde sich erinnert
+
+Die Arbeit machen Ihre Monteure ohnehin. Die KI ändert nichts an Ihren Preisen oder Verträgen, aber sie sorgt dafür, dass jeder Bericht gelesen, jedes Teil berechnet und jede Rechnung verschickt wird, solange der Einsatz noch frisch ist.
+
+Wenn Sie einen Service- oder Installationsbetrieb führen und Ihr Büro die Tage mit dem Abtippen von Monteurzetteln verbringt, [schreiben Sie mir, wie Berichte aus dem Außendienst zurückkommen und mit welcher Software Sie abrechnen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte. Dieselbe Technik hilft SHK-Betrieben bei [Wartungsverträgen](/de/posts/ki-shk-wartungsvertraege), Elektrobetrieben bei der [DGUV-V3-Prüfung](/de/posts/ki-elektrobetrieb-dguv-v3-pruefung) und Lieferanten im [Forderungsmanagement](/de/posts/ki-forderungsmanagement-mahnwesen-zahlungsabgleich), dem Schritt nach der Rechnung.
