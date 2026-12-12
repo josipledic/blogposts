@@ -1,0 +1,149 @@
+---
+id: "ai-for-field-service-companies-service-reports-invoicing"
+title: "AI for Field Service Companies: From Service Report to Invoice the Same Day"
+authorName: "Josip Ledić"
+date: "2026-12-12"
+tags: ["Field services", "Building services contractors", "Invoicing", "AI for small business"]
+description: "How a plumbing, heating, electrical or building services firm with 10 to 250 staff can use AI to read every technician's service report, turn hours, parts and travel into checked invoice lines and get the invoice out the same day. With Eurostat figures on the sector's size and margins, the e-invoicing deadlines in Germany (2027) and the UK (2029), and a first project you can start in a month."
+excerpt: "How a plumbing, heating, electrical or building services firm with 10 to 250 staff can use AI to read every technician's service report, turn hours, parts and travel into checked invoice lines and get the invoice out the same day. With Eurostat figures on the sector's size and margins, the e-invoicing deadlines in Germany (2027) and the UK (2029), and a first project you can start in a month."
+---
+
+AI invoicing for a field service company means that every service report a technician hands in, as an app form, a photo of a paper job sheet, a voice note or a few lines of free text, is read automatically and turned into draft invoice lines: labour hours, travel, parts with article numbers, call-out fee, what the maintenance contract already covers and what is extra. The office checks the draft against the job and releases it, and the invoice goes out the same day instead of the end of the month. Nobody retypes a job sheet again.
+
+For a plumbing, heating, electrical or building services firm with 10 to 250 people, that gap between "job done" and "invoice sent" is where money quietly leaks. Parts used on site never make it onto the invoice, an extra hour is forgotten because the note was illegible, and every day the invoice waits is a day later you get paid. From 1 January 2027 most German firms also have to send their business customers a structured e-invoice, and the UK follows in 2029. Both rules push the same question: is the data from the field clean enough to bill from?
+
+## How big these firms are
+
+Building installation is a large business of mid-sized firms. In Germany, Eurostat counts 134,390 enterprises in electrical, plumbing, heating and other construction installation (NACE F43.2) with €131.9 billion of turnover and 926,395 people employed in 2024. The 20,883 firms with 10 to 249 staff account for €70.2 billion of that turnover and 490,439 of the jobs ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en), read on 12 December 2026). Across the EU, 68,137 installation firms of that size turned over €249.7 billion.
+
+<Stats title="German installation firms with 10 to 249 staff, 2024" caption="Eurostat, Enterprise statistics by size class and NACE Rev. 2 activity (sbs_sc_ovw), electrical, plumbing and other construction installation activities (NACE F43.2). Averages calculated from turnover and enterprise counts. Gross operating rate is gross operating surplus as a share of turnover. Read on 12 December 2026.">
+  <Stat value="€4.2m" label="average turnover of the 6,458 firms with 20 to 49 staff; €14.7m for the 1,491 firms with 50 to 249" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="9.7 to 13.5 %" label="gross operating rate of firms with 10 to 249 staff: what is left of turnover after purchases and staff costs" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="€30 to €35" label="staff cost per hour worked in these firms, before overheads" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+</Stats>
+
+Electrical installation alone (F43.21) had 42,628 German firms and €51.3 billion turnover in 2024, plumbing, heating and air conditioning (F43.22) 49,213 firms and €59.0 billion ([Eurostat, sbs_ovw_act](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en)).
+
+The margin figure is the one to keep in mind. When roughly 10 to 13 cents of every euro of turnover are left before depreciation and interest, a forgotten hour or a pump that never made it onto the invoice is not a rounding error. It comes straight out of profit.
+
+## Where service reports get stuck
+
+**The report comes back incomplete.** A technician writes "boiler service, replaced pump, 2.5 h" and forgets the travel time, the second visit, the seal kit and the customer's signature. The office has to call, and the technician is already at the next job.
+
+**Retyping.** Somebody in the office reads the job sheet, searches the article numbers, checks the price list, looks up whether the customer has a maintenance contract that covers the call-out, and types it all into the invoicing software. For a firm doing hundreds of service calls a month, that is a full-time job.
+
+**Contract or extra.** Maintenance contracts, flat rates, framework prices for a housing association and guarantee work all change what the customer pays. Getting that wrong costs either margin or the customer's trust.
+
+**The pile at month end.** Reports collect until someone has time. Invoices go out in batches, weeks after the work, when the customer has forgotten the visit and is more likely to query it.
+
+## The deadline: e-invoices from 2027 in Germany, 2029 in the UK
+
+In Germany, an invoice for work done for another business in Germany has to be issued as an electronic invoice in a structured format that allows electronic processing ([§ 14 (1) and (2) UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html)), such as XRechnung or ZUGFeRD. The transition rules allow paper and PDF for work done until the end of 2026. For work done in 2027, they are only allowed if the issuing firm's total turnover in the previous year was no more than €800,000, or if the invoice goes through EDI ([§ 27 (38) UStG](https://www.gesetze-im-internet.de/ustg_1980/__27.html)). With average turnover of €1.6 million even for firms with 10 to 19 staff, almost every firm in this article is over that line. Invoices to private households are not covered by the e-invoice duty.
+
+In the UK, the government has decided that from 1 April 2029 VAT invoices between VAT-registered businesses will have to be e-invoices, and that PDFs, Word files, images and emailed HTML invoices will not count ([HMRC, e-invoicing implementation roadmap, October 2026](https://www.gov.uk/government/publications/e-invoicing-implementation-roadmap/roadmap-for-e-invoicing-implementation)). The detailed requirements are due between October 2027 and April 2028.
+
+The format itself is a software problem: most invoicing and trades software can already produce XRechnung or ZUGFeRD, or will. The harder part is upstream. A structured invoice needs structured data, and a photo of a job sheet with a coffee stain on it isn't that. Check the details for your own business with your tax adviser.
+
+## What the AI layer does
+
+**Reads every report.** It picks up service reports from the field app, photos of paper job sheets, emails and voice notes, and pulls out the customer, site, asset, date, hours, travel, parts and quantities, and what was done.
+
+**Asks for what's missing.** No travel time, no signature, a part without an article number, hours that don't match the time on site: the technician gets a short question on their phone the same day, while they still remember the job.
+
+**Prices from your data.** Parts are matched to your article master and price list, labour to your hourly rates, and each line is checked against the customer's contract: covered by the maintenance agreement, billed at the framework price, or billed extra.
+
+**Drafts the invoice.** The draft lands in your invoicing software with the report and photos attached, so whoever releases it can see why each line is there. Your software then issues it as a PDF for private customers or an e-invoice for businesses.
+
+<Flow title="From service report to invoice" caption="AI reads, matches and drafts. The office releases every invoice.">
+<Step title="Collect" who="Technician and field app" tone="human" time="at the end of the job">Service report as app form, photo of the job sheet, voice note or text.</Step>
+<Step title="Read" who="AI" tone="ai" time="minutes">Customer, site, hours, travel, parts and work done extracted; gaps sent back to the technician.</Step>
+<Step title="Match" who="AI and your master data" tone="ai" time="seconds">Parts matched to your article list and prices, lines checked against the customer's contract.</Step>
+<Step title="Draft" who="AI" tone="ai" time="seconds">Draft invoice in your software, with the report and photos attached and anything unusual flagged.</Step>
+<Step title="Release" who="Office" tone="human" time="a minute per invoice">Checks the flagged lines, releases the invoice as PDF or e-invoice the same day.</Step>
+</Flow>
+
+## What the off-the-shelf tools do
+
+| Option | What it does | When it fits |
+|---|---|---|
+| Your trades or field service software | Job sheets in an app, invoices from completed jobs, more and more with AI features for reports | Technicians already fill in structured forms and your articles and contracts are maintained there |
+| Field service platforms with AI invoice summaries (for example BuildOps or ServiceTrade in the US) | One job record with notes, photos and parts, turned into an invoice | Larger commercial contractors ready to move their whole operation onto one platform |
+| A custom layer on your existing tools | Reads whatever comes back from the field, matches to your articles and contracts, drafts in your software | Mixed reporting (paper, photos, app, voice), contracts and price lists spread over several systems |
+
+If your field software can already do this with your data, use it and make sure your technicians fill in the forms. Custom work makes sense when reports come back in five different shapes, the article master is messy and the contract rules live in one office manager's head.
+
+<Calc title="Napkin math: a heating and plumbing firm with 50 staff and €8 million turnover" caption="All inputs are assumptions for illustration, apart from the staff cost, which is Eurostat's 2024 figure for German installation firms with 50 to 249 staff. Replace them with your own numbers." rows={[
+  ["Service reports per month (assumption)", "800"],
+  ["Office minutes per report today, reading, checking and typing (assumption)", "12"],
+  ["Office hours per year on service invoicing", "about 1,900"],
+  ["Share of that time saved (assumption)", "60 %"],
+  ["Value at €35 staff cost per hour (Eurostat), before overheads", "about €40,000 a year"],
+  ["Parts and hours that never reach the invoice today (assumption)", "1 % of €3 million service turnover"],
+  ["Recovered by checking every report (assumption: half of it)", "about €15,000 a year"],
+  ["Days from job to invoice, today and after (assumption)", "14 down to 2"],
+  ["Cash no longer tied up in unbilled work (12 days of €3 million service turnover)", "about €100,000, once"]
+]} result={["What changes", "Roughly €55,000 a year in time and recovered billing, plus about €100,000 of cash in the bank sooner"]} />
+
+The recovered billing is the line to measure first. It is the one most owners underestimate, and it pays for the project on its own if it is real in your business.
+
+## Where it goes wrong
+
+<Callout title="AI reads and drafts. The office releases every invoice." tone="warning">
+A wrong invoice to a good customer costs more than the hour saved. Start with drafts and keep a person on the release button.
+</Callout>
+
+**A messy article master.** If the same pump exists three times in your parts list with different prices, the AI picks one confidently. The first week of any project is about cleaning the 200 articles you use most.
+
+**Contract rules nobody wrote down.** "Mrs Weber's flat rate includes the first hour" has to be in the data, or the system bills it.
+
+**Illegible reports.** Photos of handwritten job sheets work surprisingly well, but not always. Anything the model isn't sure about goes back to the technician, not onto the invoice.
+
+**Personal data.** Reports name customers and their addresses, sometimes with photos inside their homes. Any provider that processes them for you needs a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/).
+
+## A first project that pays for itself
+
+This is the engagement I would suggest to the managing director, the commercial manager or the office manager of a 10 to 250 person installation or building services firm:
+
+<Timeline title="Four-week service invoicing pilot" caption="Scoped and quoted up front after a free first conversation. Your field app and invoicing software stay where they are.">
+<Phase when="Week 1" title="Baseline">An export of last quarter's service reports and invoices. I measure how long reports take to become invoices, how many need a call back, and compare parts on reports with parts on invoices to see what is lost.</Phase>
+<Phase when="Week 2" title="Reading and matching">Reports from one team read and matched to your top articles, hourly rates and maintenance contracts, with drafts in your invoicing software and questions sent back to technicians.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">Drafts run next to your normal process. Nothing is released without the office. We count hours, days to invoice and lines that would have been missed.</Phase>
+</Timeline>
+
+At the end you have a working service invoicing assistant on your real reports, numbers on time saved and billing recovered, and a clear decision before the e-invoicing rules bite: extend it to all teams, or stop. If your field software can do the job once your technicians use it properly, I'll tell you that too.
+
+<Checklist title="Before you start" items={[
+  "Count the service reports your firm handled last month",
+  "Measure the days between job and invoice on ten recent jobs",
+  "Compare parts on five job sheets with what appeared on the invoices",
+  "Ask your software provider how and when it issues XRechnung or ZUGFeRD",
+  "Name the person in the office who reviews drafts during the pilot"
+]} />
+
+## Questions about AI for service report invoicing
+
+### What is AI service report invoicing?
+
+It is software that reads technicians' service reports in any format, extracts hours, travel and parts, matches them to your article list, prices and maintenance contracts, and drafts the invoice in your invoicing software for the office to check and release.
+
+### Do I need e-invoices for service work in Germany?
+
+For work done for other businesses in Germany, yes. From 1 January 2027, firms whose total turnover in the previous year was over €800,000 must issue structured e-invoices such as XRechnung or ZUGFeRD (§ 14 and § 27 (38) UStG); from 2028 the remaining firms follow. Invoices to private households are not covered.
+
+### When does e-invoicing become mandatory in the UK?
+
+From 1 April 2029 for VAT invoices between VAT-registered businesses, according to HMRC's e-invoicing implementation roadmap. PDFs and scanned invoices will not count as e-invoices.
+
+### Can AI send invoices automatically?
+
+It can, but it shouldn't start that way. Let it draft and flag, and let the office release. Once the drafts for routine maintenance visits are right for weeks in a row, those can go out with a lighter check.
+
+### How long does a first project take?
+
+About four weeks for a pilot with one team: one week to measure the baseline, one to set up reading and matching, and two running next to your normal process.
+
+## Bill the job while the customer still remembers it
+
+Your technicians already do the work. AI won't fix your prices or your contracts, but it makes sure every report is read, every part is billed and every invoice goes out while the visit is still fresh.
+
+If you run a service or installation business and your office spends its days typing up job sheets, [tell me how reports come back from the field and which software you invoice from](/contact?intent=improve). I'll tell you what a first month could look like. The same reading helps HVAC firms with [maintenance agreements](/posts/ai-for-hvac-maintenance-reminders), electricians with [inspection reports and remedial quotes](/posts/ai-for-electricians-inspection-reports) and suppliers with [late payments and collections](/posts/ai-for-b2b-suppliers-late-payments-collections), the step after the invoice.
