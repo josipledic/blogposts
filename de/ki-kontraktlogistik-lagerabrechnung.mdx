@@ -1,0 +1,148 @@
+---
+id: "ki-kontraktlogistik-lagerabrechnung"
+translationOf: "ai-for-3pl-warehouses-client-billing"
+title: "Lagerabrechnung ohne Monatsend-Excel: KI für Kontraktlogistiker und Fulfillment-Dienstleister"
+authorName: "Josip Ledić"
+date: "2026-12-13"
+tags: ["Logistik", "Kontraktlogistik und Lagerei", "Rechnungsstellung", "KI für kleine Unternehmen"]
+description: "Wie ein Lager-, Fulfillment- oder Kontraktlogistikdienstleister mit 10 bis 250 Beschäftigten WMS-Auswertungen, E-Mails und Schichtnotizen mit KI zu geprüften Kundenrechnungen verarbeitet: Lagergeld, Handling, Kommissionierung und die Zusatzleistungen, die bisher nie auf der Rechnung landen. Mit Eurostat-Zahlen zu Größe und Marge der Branche, der E-Rechnungspflicht ab 2027 und einem ersten Projekt, das in einem Monat steht."
+excerpt: "Wie ein Lager-, Fulfillment- oder Kontraktlogistikdienstleister mit 10 bis 250 Beschäftigten WMS-Auswertungen, E-Mails und Schichtnotizen mit KI zu geprüften Kundenrechnungen verarbeitet: Lagergeld, Handling, Kommissionierung und die Zusatzleistungen, die bisher nie auf der Rechnung landen. Mit Eurostat-Zahlen zu Größe und Marge der Branche, der E-Rechnungspflicht ab 2027 und einem ersten Projekt, das in einem Monat steht."
+---
+
+Lagerabrechnung mit KI heißt: Jede abrechenbare Leistung in Ihrem Lager, belegte Palettenstellplätze, Wareneingänge, kommissionierte Aufträge, umetikettierte Kartons, ein Container, der am Samstag von Hand entladen wurde, wird aus dem Lagerverwaltungssystem, aus E-Mails und Schichtnotizen zusammengetragen, nach dem Preisblatt des jeweiligen Kunden bewertet und in einen Rechnungsentwurf übernommen, mit einer Begründung für jede Position. Die Buchhaltung prüft den Entwurf und gibt ihn am zweiten Werktag des Monats frei statt am zwölften. Und die Zusatzleistungen, die Ihr Team auf Zuruf eines Kunden erledigt hat, werden tatsächlich berechnet.
+
+Bei einem Lager- oder Fulfillment-Dienstleister mit 10 bis 250 Beschäftigten hängt die Monatsabrechnung oft an einer Person, einem WMS-Export und einer Excel-Datei pro Kunde. Das geht gut, bis es vierzig Kunden mit vierzig verschiedenen Verträgen sind. Dann dauert die Abrechnung Tage, das Geld kommt später, und die kleinen Aufträge auf Zuruf („Können Sie die 200 Kartons bis Freitag umpacken?“) fallen still von der Rechnung.
+
+## Wie groß diese Betriebe sind
+
+Lagerei ist ein Geschäft mittelgroßer Betriebe mit schmalen Margen. Eurostat zählt in Deutschland 1.757 Unternehmen der Lagerei (WZ 52.10) mit 14,6 Milliarden Euro Umsatz und 86.448 tätigen Personen im Jahr 2024. Die 646 Unternehmen mit 10 bis 249 Beschäftigten setzen zusammen 6,0 Milliarden Euro um ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de), abgerufen am 13. Dezember 2026). Viele Kontraktlogistiker sind allerdings als Spedition oder Verpackungsdienstleister erfasst, die tatsächliche Zahl ist also höher.
+
+<Stats title="Lagereiunternehmen in Deutschland, 2024" caption="Eurostat, Unternehmensstatistik nach Größenklassen und NACE Rev. 2 (sbs_sc_ovw), Lagerei (WZ 52.10). Durchschnitte aus Umsatz und Zahl der Unternehmen berechnet, Bruttobetriebsrate als Bruttobetriebsüberschuss geteilt durch Umsatz. Abgerufen am 13. Dezember 2026.">
+  <Stat value="6,6 Mio. €" label="durchschnittlicher Umsatz der 234 Unternehmen mit 20 bis 49 Beschäftigten, 20,2 Mio. € bei den 202 mit 50 bis 249" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="12,2 %" label="Bruttobetriebsrate der Branche: was vom Umsatz nach Vorleistungen und Personalkosten bleibt" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="30,58 €" label="Personalaufwand je geleisteter Arbeitsstunde der Beschäftigten, ohne Gemeinkosten" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+</Stats>
+
+Die Marge ist die Zahl, auf die es ankommt. Wenn von jedem Euro Umsatz rund 12 Cent vor Abschreibungen und Zinsen bleiben, ist ein halbes Prozent nicht abgerechneter Leistung kein Rundungsfehler. Bei 12 Millionen Euro Umsatz sind das 60.000 Euro, etwa 4 % des Betriebsüberschusses, und die Arbeit dafür ist längst gemacht.
+
+Bei KI liegt die Branche zurück. 2025 setzten 12,2 % der deutschen Unternehmen aus Verkehr und Lagerei mit mindestens 10 Beschäftigten mindestens eine KI-Technologie ein, über alle Branchen waren es 26,0 % ([Eurostat, isoc_eb_ain2](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=de)). Für Betriebe, die früher anfangen, ist das ein Vorsprung.
+
+## Wo die Lagerabrechnung hakt
+
+**Jeder Kunde hat seinen eigenen Vertrag.** Lagergeld je Palettenstellplatz und Woche oder Tag, je Fach oder Quadratmeter, eine Mindestpauschale im Monat, Ein- und Auslagerung je Palette oder Karton, Kommissionierung je Auftragsposition, Verpackungsmaterial zum Einkaufspreis plus Aufschlag, Zuschläge für Sperrgut. Vierzig Kunden heißen vierzig Preisblätter, und die Ausnahmen kennt meist nur, wer sie verhandelt hat.
+
+**Das WMS sieht nicht alles.** Wareneingänge, Einlagerungen und Kommissionierungen stehen im System. Ein von Hand entladener Container, eine Inventur auf Kundenwunsch, nachgedruckte Etiketten, eine nach Transportschaden neu aufgebaute Palette, Samstagsarbeit: Das steht in E-Mails, im Notizbuch der Schichtleitung oder in einer WhatsApp-Nachricht.
+
+**Lagergeld ist schwerer zu zählen, als es aussieht.** Wer je Stellplatz und Woche abrechnet, muss festlegen, ob der Bestand am Montagmorgen zählt, die Wochenspitze oder der Durchschnitt. Und der Vertrag sagt womöglich etwas anderes als die gelebte Praxis.
+
+**Monatsende ist ein Projekt.** Exporte, Pivot-Tabellen, Kopieren in die Fakturierung, dann fragt ein Kunde nach Position 47, und niemand kann schnell sagen, woher sie kommt. Jeder Tag davon ist ein Tag später auf dem Konto.
+
+## Die Frist: E-Rechnung ab 2027
+
+Fast jede Rechnung eines Kontraktlogistikers geht an ein anderes Unternehmen, die E-Rechnungspflicht betrifft also praktisch alle. Für Leistungen an ein anderes Unternehmen im Inland ist die Rechnung als elektronische Rechnung in einem strukturierten Format auszustellen, das eine elektronische Verarbeitung ermöglicht ([§ 14 Abs. 1 und 2 UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html)), etwa XRechnung oder ZUGFeRD. Für Leistungen im Jahr 2027 sind Papier- und PDF-Rechnungen nur noch zulässig, wenn der Gesamtumsatz des Rechnungsstellers im Vorjahr nicht mehr als 800.000 Euro betragen hat, oder wenn die Rechnung per EDI übermittelt wird ([§ 27 Abs. 38 UStG](https://www.gesetze-im-internet.de/ustg_1980/__27.html)). Schon Lagereiunternehmen mit 10 bis 19 Beschäftigten setzen im Schnitt 1,5 Millionen Euro um. Fast jeder Betrieb, um den es hier geht, liegt also über der Grenze.
+
+Das Format liefert Ihre Fakturierung oder Ihr ERP. Was keine Software kann: aus einer Excel-Datei voller Handkorrekturen saubere, strukturierte Rechnungspositionen machen. Das muss vor der Rechnung passieren. Die Einzelheiten für Ihr Unternehmen klären Sie bitte mit Ihrer Steuerberatung.
+
+## Was die KI dabei übernimmt
+
+**Sammelt jede abrechenbare Leistung.** Sie liest die WMS-Exporte, die Sie ohnehin haben (Wareneingänge, Einlagerungen, Kommissionierungen, Warenausgänge, Tagesbestände), und das, was außerhalb des Systems liegt: Kundenmails mit Zusatzaufträgen, Schichtnotizen, Fotos beschädigter Anlieferungen, Überstundenlisten.
+
+**Liest Ihre Verträge einmal gründlich.** Preisblatt und Vertragsanlagen jedes Kunden werden in klare Abrechnungsregeln übersetzt: welche Einheit, welcher Preis, welche Mindestpauschale, welche Zuschläge, und was der Vertrag zur Zählung des Lagerbestands sagt. Unklare Klauseln kommen als Frage zu Ihnen, statt geraten zu werden.
+
+**Bewertet und begründet.** Jede Leistung wird nach den Regeln des Kunden bepreist, und jede Rechnungsposition verweist auf die WMS-Buchungen, die E-Mail oder die Notiz, aus der sie stammt. Fragt ein Kunde nach, ist die Antwort einen Klick entfernt.
+
+**Markiert, was nicht passt.** Ein Zusatzauftrag in einer Mail ohne Eintrag im System, ein Bestandssprung ohne passende Wareneingänge, ein Kunde unter seiner Mindestpauschale, ein Preis, der vom Vormonat abweicht: Das sieht die Person, die freigibt, bevor die Rechnung rausgeht.
+
+<Flow title="Von der Lagerbewegung zur Rechnung" caption="Die KI sammelt, bewertet und entwirft. Die Buchhaltung gibt jede Rechnung frei.">
+<Step title="Sammeln" who="KI und Ihr WMS" tone="ai" time="täglich">WMS-Exporte, Kundenmails, Schichtnotizen und Überstundenlisten je Kunde zusammengetragen.</Step>
+<Step title="Bewerten" who="KI und Preisblätter" tone="ai" time="Minuten">Jede Leistung nach dem Vertrag des Kunden bepreist: Einheit, Preis, Mindestpauschale, Zuschläge.</Step>
+<Step title="Prüfen" who="KI" tone="ai" time="Minuten">Zusatzaufträge ohne Buchung, auffällige Bestandssprünge und geänderte Preise zur Prüfung markiert.</Step>
+<Step title="Entwerfen" who="KI" tone="ai" time="Sekunden">Rechnungsentwurf in Ihrer Fakturierung, jede Position mit ihren Quelldaten verknüpft.</Step>
+<Step title="Freigeben" who="Buchhaltung" tone="human" time="Minuten je Kunde">Prüft die markierten Positionen und gibt die Rechnung als PDF oder E-Rechnung am zweiten Werktag frei.</Step>
+</Flow>
+
+## Was fertige Lösungen können
+
+| Lösung | Was sie macht | Wann sie passt |
+|---|---|---|
+| Das Abrechnungsmodul Ihres WMS | Tariftabellen je Kunde, Abrechnung aus den Buchungen im WMS | Ihre Verträge passen in die Tarifarten des Moduls und fast alle Leistungen werden im WMS gebucht |
+| Spezielle Abrechnungssoftware für Logistikdienstleister | Erfasst Lagerleistungen, wendet Preisblätter an, übergibt Rechnungen an die Buchhaltung | Überwiegend E-Commerce-Fulfillment mit Standardpreisen, und Sie sind bereit, die Erfassung im Lager umzustellen |
+| Eine eigene Schicht über Ihren bestehenden Systemen | Liest WMS-Exporte, Mails und Notizen, übersetzt Ihre echten Verträge in Regeln, entwirft in Ihrer Fakturierung | Kontraktlogistik mit individuell verhandelten Verträgen, Zusatzleistungen per Mail und einem älteren oder selbst entwickelten WMS |
+
+Wenn das Abrechnungsmodul Ihres WMS Ihre Verträge abbildet, nutzen Sie es und sorgen Sie dafür, dass das Lager Zusatzleistungen im System bucht. Eine eigene Lösung lohnt sich, wenn die Verträge einzeln verhandelt sind, die Zusatzaufträge per Mail kommen und das Abrechnungswissen in der Excel-Datei einer einzigen Person steckt.
+
+<Calc title="Überschlag: ein Kontraktlogistiker mit 80 Beschäftigten, 40 Kunden und 12 Mio. € Umsatz" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer dem Personalaufwand je Stunde, den Eurostat für die deutsche Lagerei 2024 ausweist. Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Kunden, die jeden Monat abgerechnet werden (Annahme)", "40"],
+  ["Stunden je Kunde und Monat für Exporte, Prüfung, Korrekturen und Rückfragen (Annahme)", "3"],
+  ["Stunden im Jahr für die Kundenabrechnung", "rund 1.440"],
+  ["Davon eingespart (Annahme)", "70 %"],
+  ["Wert bei 30,58 € Personalaufwand je Stunde (Eurostat), ohne Gemeinkosten", "rund 31.000 € im Jahr"],
+  ["Zusatzleistungen und Lagergeld, die heute nie auf der Rechnung landen (Annahme)", "1 % des Umsatzes, 120.000 €"],
+  ["Davon zurückgeholt durch Prüfung jeder Buchung und Mail (Annahme: die Hälfte)", "rund 60.000 € im Jahr"],
+  ["Rechnungsversand im Monat, heute und danach (Annahme)", "Tag 12, künftig Tag 3"],
+  ["Geld, das nicht mehr auf die Rechnung wartet (9 Tage von 12 Mio. € Umsatz)", "rund 300.000 €, einmalig"]
+]} result={["Was sich ändert", "Rund 90.000 € im Jahr an Zeit und zurückgeholter Abrechnung, dazu rund 300.000 € früher auf dem Konto"]} />
+
+Die zurückgeholte Abrechnung ist die Zeile, die Sie zuerst messen sollten. Die meisten Inhaber schätzen sie auf fast null. Legen Sie einen Monat Kundenmails mit Zusatzaufträgen neben die Rechnungen, dann wissen Sie es.
+
+## Wo es schiefgehen kann
+
+<Callout title="Die KI bewertet und entwirft. Die Buchhaltung gibt jede Rechnung frei." tone="warning">
+Eine falsche Rechnung an einen Kunden, dessen Ware bei Ihnen liegt, kostet mehr als die gesparten Stunden. Starten Sie mit Entwürfen neben dem bisherigen Ablauf, und lassen Sie die Freigabe bei einem Menschen.
+</Callout>
+
+**Verträge, die der Praxis widersprechen.** Steht im Vertrag die Wochenspitze und Sie rechnen seit drei Jahren den Montagsbestand ab, findet das System es. Entscheiden Sie, was gilt, bevor es der Kunde tut.
+
+**Zusatzaufträge per Telefon.** Was niemand aufschreibt, kann keine Software abrechnen. Zum Projekt gehört deshalb ein einfacher Weg, wie die Schichtleitung Zusatzleistungen festhält, ein kurzes Formular oder eine Nachricht an ein gemeinsames Postfach.
+
+**Unordentliche WMS-Exporte.** Geänderte Kundennummern, manuelle Bestandskorrekturen, Artikel, die zwischen Kunden umgebucht wurden. Die erste Woche gehört dem Verständnis Ihrer Daten, nicht der KI.
+
+**Vertrauliche Daten.** Verträge, Preise und Mengen Ihrer Kunden sind Geschäftsgeheimnisse, und Mails enthalten personenbezogene Daten. Jeder Dienstleister, der sie für Sie verarbeitet, braucht einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/), und die Verträge Ihrer Kunden können regeln, wohin deren Daten dürfen.
+
+## Ein erstes Projekt, das sich selbst trägt
+
+Das ist der Einstieg, den ich der Geschäftsführung, der kaufmännischen Leitung oder der Leitung Finanzen eines Lager-, Fulfillment- oder Kontraktlogistikdienstleisters mit 10 bis 250 Beschäftigten vorschlagen würde:
+
+<Timeline title="Vierwöchiger Pilot für die Lagerabrechnung" caption="Nach einem kostenlosen Erstgespräch festgelegt und vorab angeboten. Ihr WMS und Ihre Fakturierung bleiben, wie sie sind.">
+<Phase when="Woche 1" title="Ausgangslage">WMS-Exporte, Rechnungen und Kundenmails des letzten Quartals für fünf Kunden. Ich messe, wie lange die Abrechnung dauert, und lege per Mail beauftragte Zusatzleistungen neben die Rechnungen, um zu sehen, was verloren geht.</Phase>
+<Phase when="Woche 2" title="Regeln und Bewertung">Die Verträge der fünf Kunden in Abrechnungsregeln übersetzt, jede unklare Klausel zur Entscheidung aufgelistet. Leistungen bewertet und Rechnungsentwürfe mit Quelle für jede Position erstellt.</Phase>
+<Phase when="Wochen 3 und 4" title="Parallelbetrieb">Die Entwürfe laufen neben Ihrem normalen Monatsabschluss. Nichts geht ohne die Buchhaltung raus. Wir zählen Stunden, Tage bis zur Rechnung und Positionen, die gefehlt hätten.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Abrechnungsassistenten für fünf echte Kunden, Zahlen zu gesparter Zeit und zurückgeholter Abrechnung, eine Liste der Vertragsklauseln, die Sie bereinigen sollten, und eine klare Entscheidung, bevor die E-Rechnungspflicht greift: auf alle Kunden ausweiten oder aufhören. Wenn das Abrechnungsmodul Ihres WMS die Aufgabe übernehmen kann, sobald das Lager Zusatzleistungen sauber bucht, sage ich Ihnen auch das.
+
+<Checklist title="Bevor Sie anfangen" items={[
+  "Zählen Sie die Kunden, die Sie jeden Monat abrechnen, und die Stunden, die das dauert",
+  "Notieren Sie, an welchem Tag Ihre letzten drei Rechnungsläufe rausgingen",
+  "Legen Sie einen Monat Kundenmails mit Zusatzaufträgen neben die Rechnungen",
+  "Prüfen Sie, wie jeder Vertrag die Zählung des Lagerbestands regelt und wie Sie tatsächlich zählen",
+  "Fragen Sie Ihren Softwareanbieter, wie und ab wann er XRechnung oder ZUGFeRD ausgibt"
+]} />
+
+## Fragen zur Lagerabrechnung mit KI
+
+### Was ist Lagerabrechnung mit KI?
+
+Software, die jede abrechenbare Lagerleistung aus WMS-Exporten, E-Mails und Schichtnotizen sammelt, sie nach dem Vertrag des jeweiligen Kunden bewertet und in Ihrer Fakturierung Rechnungsentwürfe mit Quelle für jede Position anlegt, die Ihre Buchhaltung prüft und freigibt.
+
+### Wie viel Umsatz verlieren Logistikdienstleister durch nicht abgerechnete Leistungen?
+
+Eine unabhängige Statistik dazu gibt es nicht. Anbieter von Abrechnungssoftware nennen einige Prozent des Umsatzes, das sind aber eigene Schätzungen. Messen Sie es in Ihrem Betrieb: Legen Sie einen Monat Zusatzaufträge per Mail und Bestandsdaten neben das, was Sie berechnet haben.
+
+### Müssen Kontraktlogistiker ab 2027 E-Rechnungen ausstellen?
+
+Für Leistungen an andere Unternehmen im Inland ja, wenn der Gesamtumsatz im Vorjahr über 800.000 Euro lag (§ 14 und § 27 Abs. 38 UStG). Ab 2028 gilt die Pflicht auch für kleinere Unternehmen.
+
+### Kann die KI Rechnungen automatisch an Kunden schicken?
+
+Sie könnte es, sollte aber nicht so anfangen. Lassen Sie die KI Entwürfe schreiben und Auffälligkeiten markieren, und lassen Sie die Buchhaltung freigeben. Wenn die Entwürfe für Kunden mit einfachen Verträgen über Monate stimmen, reicht dort eine leichtere Prüfung.
+
+### Wie lange dauert ein erstes Projekt?
+
+Rund vier Wochen für einen Piloten mit fünf Kunden: eine Woche für die Ausgangslage, eine, um Verträge in Regeln zu übersetzen und Leistungen zu bewerten, zwei im Parallelbetrieb neben dem normalen Monatsabschluss.
+
+## Abrechnen, was ohnehin geleistet wurde
+
+Ihr Lager lagert die Paletten, kommissioniert die Aufträge und packt die Kartons um. Die KI verhandelt Ihre Preise nicht neu, aber sie sorgt dafür, dass jede Leistung gezählt, jede Zusatzleistung berechnet und jede Rechnung verschickt wird, solange der Monat noch frisch ist.
+
+Wenn Sie einen Lager- oder Fulfillment-Betrieb führen und die Monatsabrechnung Tage an Arbeitszeit frisst, [schreiben Sie mir, welches WMS Sie nutzen und wie viele Kunden Sie abrechnen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte. Derselbe Ansatz hilft Speditionen bei [Frachtanfragen](/de/posts/ki-spedition-frachtanfragen-angebote), Servicebetrieben [vom Servicebericht zur Rechnung](/de/posts/ki-servicebericht-rechnung-handwerk) und Lieferanten im [Forderungsmanagement](/de/posts/ki-forderungsmanagement-mahnwesen-zahlungsabgleich), dem Schritt nach der Rechnung.
