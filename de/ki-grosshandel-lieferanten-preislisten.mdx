@@ -1,0 +1,153 @@
+---
+id: "ki-grosshandel-lieferanten-preislisten"
+translationOf: "ai-for-wholesalers-supplier-price-list-updates"
+title: "Lieferanten-Preislisten mit KI pflegen: Preiserhöhungen im Großhandel in der Woche ins ERP, in der sie kommen"
+authorName: "Josip Ledić"
+date: "2026-12-14"
+tags: ["Handel", "Großhandel", "Einkauf und Preispflege", "KI für kleine Unternehmen"]
+description: "Wie ein Großhändler mit 10 bis 250 Beschäftigten Preislisten, Zuschlagsschreiben und Preisänderungs-Mails seiner Lieferanten mit KI in jedem Format liest, den eigenen Artikeln zuordnet, Einkaufspreise aktualisiert und die Verkaufspreise prüft, bevor die Marge leidet. Mit Zahlen von Eurostat und Destatis zu Margen und Preisanstiegen im Großhandel 2026 und einem ersten Projekt, das in einem Monat steht."
+excerpt: "Wie ein Großhändler mit 10 bis 250 Beschäftigten Preislisten, Zuschlagsschreiben und Preisänderungs-Mails seiner Lieferanten mit KI in jedem Format liest, den eigenen Artikeln zuordnet, Einkaufspreise aktualisiert und die Verkaufspreise prüft, bevor die Marge leidet. Mit Zahlen von Eurostat und Destatis zu Margen und Preisanstiegen im Großhandel 2026 und einem ersten Projekt, das in einem Monat steht."
+---
+
+Preispflege mit KI heißt: Jede neue Preisliste, jedes Zuschlagsschreiben und jede Mail „ab 1. Februar gelten neue Preise“ wird am Tag des Eingangs gelesen, Ihren eigenen Artikelnummern zugeordnet, mit den Preisen im ERP verglichen und zu einer geprüften Importdatei mit Gültigkeitsdatum aufbereitet. Ihr Einkauf sieht, was sich geändert hat und um wie viel, die Verkaufspreise werden dort neu berechnet, wo es nötig ist, und niemand überträgt eine Woche lang Spalten aus einem PDF nach Excel.
+
+Bei einem Großhändler mit 10 bis 250 Beschäftigten ist die Preispflege stille Arbeit, für die niemand Zeit einplant. Große Lieferanten schicken saubere Datanorm- oder BMEcat-Dateien. Viele kleinere schicken ein PDF, eine Excel-Liste mit jedes Jahr neuem Aufbau oder einen Brief mit einem Metall- oder Energiezuschlag. Bis diese Preise im ERP stehen, kaufen Sie zum neuen Preis ein und verkaufen zum alten.
+
+## Warum das 2026 besonders zählt
+
+Die Großhandelspreise sind in diesem Jahr kräftig gestiegen. Im Oktober 2026 lagen die Verkaufspreise im Großhandel um 8,8 % über dem Vorjahresmonat, der stärkste Anstieg seit Februar 2023. Mineralölerzeugnisse waren 47,6 % teurer, Getreide, Saatgut und Futtermittel 21,2 %, chemische Erzeugnisse 18,6 %, Nicht-Eisen-Metalle 13,8 % und Datenverarbeitungsgeräte 13,4 % ([Destatis, Pressemitteilung Nr. 396 vom 13. November 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_396_61281.html)). Im Mai betrug der Anstieg 5,9 %, bei Nicht-Eisen-Metallen sogar 36,1 % zum Vorjahr ([Destatis, Pressemitteilung Nr. 202 vom 15. Juni 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_202_61281.html)).
+
+Jede dieser Erhöhungen kam beim Großhändler zuerst als Preisliste oder Zuschlagsschreiben eines Lieferanten an. Je schneller sie in Ihren Verkaufspreisen ankommt, desto weniger davon zahlen Sie aus der eigenen Marge.
+
+## Wie schmal die Marge ist
+
+Großhändler bewegen viel Umsatz und behalten wenig davon. Eurostat zählt in Deutschland 128.937 Unternehmen im Großhandel (WZ 46) mit 1.288 Milliarden Euro Umsatz im Jahr 2024. Ihre Käufe von Waren und Dienstleistungen lagen bei 1.113 Milliarden Euro, das sind 86 % des Umsatzes, der Bruttobetriebsüberschuss bei 65,9 Milliarden Euro, eine Bruttobetriebsrate von 5,1 % ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de), abgerufen am 14. Dezember 2026).
+
+<Stats title="Großhändler in Deutschland, 2024" caption="Eurostat, Unternehmensstatistik nach Größenklassen und NACE Rev. 2 (sbs_sc_ovw), Großhandel ohne Kfz (WZ 46). Durchschnitte aus Umsatz und Zahl der Unternehmen berechnet, Anteile aus Käufen, Bruttobetriebsüberschuss und Umsatz. Abgerufen am 14. Dezember 2026.">
+  <Stat value="16,1 Mio. €" label="durchschnittlicher Umsatz der 8.590 Unternehmen mit 20 bis 49 Beschäftigten; 64,9 Mio. € bei den 4.466 mit 50 bis 249" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="86 %" label="des Umsatzes gehen in den Einkauf von Waren und Dienstleistungen" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="5,1 %" label="Bruttobetriebsrate: was vom Umsatz nach Einkauf und Personalkosten bleibt" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+</Stats>
+
+Legen Sie die beiden Zahlen nebeneinander. Wenn 86 % des Umsatzes zugekauft werden und 5,1 % übrig bleiben, kostet eine nicht weitergegebene Einkaufspreiserhöhung von 1 % rund 0,86 % des Umsatzes, etwa ein Sechstel des gesamten Betriebsüberschusses. Eine Preisliste, die sechs Wochen im Postfach liegt, ist kein Verwaltungsrückstand. Sie ist Marge.
+
+Die 23.982 deutschen Großhändler mit 10 bis 249 Beschäftigten setzen zusammen 507 Milliarden Euro um. Viele haben mit KI schon angefangen: 2025 nutzten 32,4 % der Großhandelsunternehmen in Deutschland mit 10 und mehr Beschäftigten mindestens eine KI-Technologie, gegenüber 26,0 % über alle Branchen ([Eurostat, isoc_eb_ain2](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=de)). Die Preispflege ist eine der Stellen, an denen sich das am schnellsten rechnet.
+
+## Wo die Preispflege hakt
+
+**Jeder Lieferant hat sein eigenes Format.** Manche liefern strukturierte Katalogdateien wie BMEcat oder, im Elektro- und SHK-Großhandel, Datanorm, die die meisten Warenwirtschaftssysteme einlesen. Viele schicken eine Excel-Liste mit umbenannten Spalten, eine PDF-Preisliste oder einen einseitigen Brief: „Ab 1. März plus 6 % auf alle Kupferartikel.“
+
+**Deren Artikelnummern sind nicht Ihre.** Lieferantennummer, eigene Nummer und Herstellernummer müssen zusammenfinden. Neue Artikel, ausgelaufene und geänderte Verpackungseinheiten brechen die Zuordnung, und ein Preis je 100 Meter, der als Preis je Meter eingelesen wird, wird teuer.
+
+**Zuschläge stehen nicht in der Liste.** Metall-, Energie-, Fracht- und Verpackungszuschläge kommen als Brief oder Fußnote. Oft landen sie nie im ERP und fallen erst auf, wenn die Lieferantenrechnung nicht zur Bestellung passt.
+
+**Der Verkauf hinkt hinterher.** Ein neuer Einkaufspreis ist nur die halbe Arbeit. Verkaufspreise, Preisgruppen, Festpreisvereinbarungen und offene Angebote brauchen eine Entscheidung, und wer weiß, welche Kunden bis Juni Preisschutz haben, ist meist die am stärksten ausgelastete Person im Haus.
+
+## Was die KI-Schicht übernimmt
+
+**Liest jedes Preisdokument.** Excel in jedem Aufbau, PDFs, strukturierte Dateien und Zuschlagsschreiben aus dem Einkaufspostfach. Sie entnimmt Artikel, Einheit, Verpackungseinheit, Preis, Währung, Rabatt und Gültigkeitsdatum und sagt, was sie nicht lesen konnte.
+
+**Ordnet Ihren Artikeln zu.** Lieferantennummern werden über vorhandene Querverweise, Herstellernummer, EAN oder Bezeichnung Ihrem Artikelstamm zugeordnet. Neue, ausgelaufene und geänderte Artikel stehen auf einer eigenen Liste, statt in eine Zuordnung gezwungen zu werden.
+
+**Zeigt, was sich ändert.** Alter und neuer Preis je Artikel, die durchschnittliche Erhöhung je Lieferant und Warengruppe und die Ausreißer: ein verdoppelter Preis, eine geänderte Einheit, eine halbierte Verpackungseinheit. Die gehen an den Einkauf, bevor irgendetwas importiert wird.
+
+**Rechnet die Verkaufsseite durch.** Für jeden geänderten Artikel berechnet sie die neue Marge zum heutigen Verkaufspreis, schlägt den neuen Listen- oder Preisgruppenpreis nach Ihren Regeln vor und listet Kunden mit Festpreisvereinbarung und offene Angebote mit diesem Artikel.
+
+**Bereitet den Import vor.** Freigegebene Änderungen werden zu einer Importdatei in dem Format, das Ihr ERP schon kennt, mit Gültigkeitsdatum. Das ERP bleibt der Ort, an dem die Preise stehen.
+
+<Flow title="Von der Lieferanten-Preisliste zum neuen Verkaufspreis" caption="Die KI liest, ordnet zu und rechnet. Einkauf und Vertrieb entscheiden.">
+<Step title="Lesen" who="KI" tone="ai" time="Minuten">Preislisten, PDFs und Zuschlagsschreiben aus dem Einkaufspostfach, jedes Feld mit Gültigkeitsdatum.</Step>
+<Step title="Zuordnen" who="KI und Ihr Artikelstamm" tone="ai" time="Minuten">Lieferantennummern Ihren Artikeln zugeordnet; neue, ausgelaufene und geänderte Artikel gesondert.</Step>
+<Step title="Vergleichen" who="KI" tone="ai" time="Minuten">Alte und neue Preise nebeneinander, Ausreißer und geänderte Einheiten markiert.</Step>
+<Step title="Entscheiden" who="Einkauf und Vertrieb" tone="human" time="unter einer Stunde je Lieferant">Einkaufspreise freigeben, vorgeschlagene Verkaufspreise übernehmen oder ändern, über Festpreiskunden entscheiden.</Step>
+<Step title="Importieren" who="KI und Ihr ERP" tone="ai" time="Sekunden">Freigegebene Änderungen mit Gültigkeitsdatum eingelesen; offene Angebote und Vereinbarungen für den Vertrieb gelistet.</Step>
+</Flow>
+
+## Was fertige Lösungen leisten
+
+| Möglichkeit | Was sie leistet | Wann sie passt |
+|---|---|---|
+| Der Preislisten-Import Ihres ERP | Liest Datanorm, BMEcat und Excel-Listen mit festem Aufbau ein | Fast alle Lieferanten schicken strukturierte Dateien oder jedes Mal dieselbe Excel-Vorlage |
+| Ein PIM-System | Hält Produktdaten und Katalogimporte vieler Lieferanten an einem Ort | Sie pflegen auch umfangreiche Produktdaten für Shop oder Katalog und haben jemanden, der das System betreut |
+| Eine eigene Schicht auf Ihren vorhandenen Systemen | Liest jeden Aufbau und Zuschlagsschreiben, ordnet zu, prüft Margen und bereitet den ERP-Import vor | Viele Lieferanten schicken PDFs, wechselnde Excel-Listen und Briefe, und die Verkaufsseite einer Preisänderung wird von Hand erledigt |
+
+Wenn der Import Ihres ERP schon fast alle Lieferanten abdeckt, nutzen Sie ihn und setzen Sie das Geld anderswo ein. Eine eigene Lösung lohnt sich, wenn ein großer Teil Ihres Einkaufsvolumens als PDF und Brief kommt und der Weg vom neuen Einkaufspreis zum neuen Verkaufspreis im Kopf einer Person liegt.
+
+<Calc title="Überschlag: ein Großhändler mit 60 Beschäftigten, 150 Lieferanten und 40 Mio. € Umsatz" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer dem Anteil der Käufe am Umsatz und den Personalkosten je Stunde, beides Eurostat-Werte 2024 für den deutschen Großhandel (WZ 46). Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Preislisten, Zuschlagsschreiben und Preisänderungs-Mails pro Jahr (Annahme)", "300"],
+  ["Stunden je Änderung für Lesen, Zuordnen, Einlesen und Verkaufspreise prüfen (Annahme)", "2,5"],
+  ["Stunden pro Jahr für die Preispflege", "rund 750"],
+  ["Davon eingespart (Annahme)", "70 %"],
+  ["Wert bei 41,08 € Personalkosten je Stunde (Eurostat), ohne Gemeinkosten", "rund 21.600 € pro Jahr"],
+  ["Einkauf bei 86 % des Umsatzes (Eurostat-Anteil)", "rund 34,4 Mio. €"],
+  ["Davon in einem Jahr von Preiserhöhungen betroffen, mittlere Erhöhung (Annahme)", "30 % des Einkaufs, 4 %"],
+  ["Mehrkosten im Einkauf durch diese Erhöhungen", "rund 413.000 € pro Jahr"],
+  ["Wochen, bis die Verkaufspreise folgen, heute und danach (Annahme)", "6 Wochen auf 1 Woche"],
+  ["Marge, die in dieser Lücke nicht mehr verschenkt wird", "rund 40.000 € pro Jahr"]
+]} result={["Was sich ändert", "Rund 60.000 € pro Jahr an Zeit und Marge, ohne die Zuschläge, die bisher gar nicht im ERP ankamen"]} />
+
+Die Verzögerung ist die erste Zahl, die Sie messen sollten. Nehmen Sie zehn Preisänderungen von Lieferanten aus diesem Jahr und vergleichen Sie das Eingangsdatum des Schreibens mit dem Tag, an dem Ihre Verkaufspreise geändert wurden. Die meisten Inhaber sind von der Lücke überrascht.
+
+## Worauf Sie achten sollten
+
+<Callout title="Die KI liest und schlägt vor. Jeden Preis gibt ein Mensch frei." tone="warning">
+Ein falscher Preis im ERP läuft direkt in Angebote und Rechnungen. Starten Sie mit Vorschlägen neben Ihrem bisherigen Ablauf und lassen Sie die Freigabe beim Einkauf.
+</Callout>
+
+**Einheiten und Verpackungseinheiten.** Je Stück, je 100, je Meter, je Karton à 12: Hier entstehen die meisten Preisfehler, von Hand wie maschinell. Jede geänderte Einheit wird markiert, nie unterstellt.
+
+**Ein unaufgeräumter Artikelstamm.** Fehlende Querverweise, doppelte Artikel und alte Lieferantennummern bremsen die Zuordnung. Die erste Woche geht in das Verständnis Ihrer Daten, und am Ende haben Sie eine sauberere Zuordnungstabelle.
+
+**Preisregeln, die nirgends stehen.** Werden Verkaufspreise für manche Warengruppen nach Gefühl gesetzt, kann das System nur die neue Marge zeigen, nicht entscheiden. Die Regeln für Ihre wichtigsten Warengruppen aufzuschreiben, gehört zum Projekt.
+
+**Kundenvereinbarungen.** Festpreise, Rahmenverträge und Preisgleitklauseln bestimmen, wann Sie eine Erhöhung weitergeben dürfen. Die KI listet betroffene Kunden, wie Sie mit ihnen sprechen, entscheidet Ihr Vertrieb.
+
+**Vertrauliche Daten.** Lieferantenpreise und Kundenvereinbarungen sind Geschäftsgeheimnisse. Wer sie für Sie verarbeitet, braucht einen Vertrag, der regelt, was mit den Daten geschieht, und, soweit personenbezogene Daten betroffen sind, einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/).
+
+## Ein erstes Projekt, das sich trägt
+
+Dieses Vorgehen würde ich der Geschäftsführung, der Einkaufsleitung oder der Leitung Produktmanagement und Preise eines Großhändlers mit 10 bis 250 Beschäftigten vorschlagen:
+
+<Timeline title="Vierwöchiges Pilotprojekt Preispflege" caption="Nach einem kostenlosen Erstgespräch fest umrissen und vorab angeboten. Ihr ERP bleibt, wie es ist.">
+<Phase when="Woche 1" title="Ausgangslage">Die Preisänderungen dieses Jahres von Ihren 20 größten Lieferanten nach Einkaufsvolumen. Ich messe, wie lange jede Änderung gedauert hat und wie groß die Lücke zwischen Gültigkeitsdatum des Lieferanten und Ihren neuen Verkaufspreisen war.</Phase>
+<Phase when="Woche 2" title="Lesen und Zuordnen">Preislisten und Zuschlagsschreiben dieser 20 Lieferanten gelesen und Ihren Artikeln zugeordnet, mit einem Änderungsbericht je Lieferant und einer Entwurfsdatei für den ERP-Import.</Phase>
+<Phase when="Wochen 3 und 4" title="Parallelbetrieb">Neue Preisdokumente laufen neben Ihrem gewohnten Ablauf durch den Assistenten, mit Verkaufspreisvorschlägen nach Ihren Regeln. Nichts wird ohne den Einkauf eingelesen. Wir zählen Stunden, Tage Verzögerung und abgefangene Fehler.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Preislisten-Assistenten für Ihre größten Lieferanten, belastbare Zahlen zu Stunden und Marge, eine sauberere Zuordnungstabelle und eine klare Entscheidung: auf die übrigen Lieferanten ausweiten oder aufhören. Wenn der Import Ihres ERP die Aufgabe nach einer Datenbereinigung selbst schafft, sage ich Ihnen auch das.
+
+<Checklist title="Bevor Sie anfangen" items={[
+  "Ihre 20 größten Lieferanten nach Einkaufsvolumen auflisten, mit dem Format, in dem jeder seine Preise schickt",
+  "Zehn Preisänderungen aus diesem Jahr nehmen und das Datum des Schreibens mit dem Datum der neuen Verkaufspreise vergleichen",
+  "Die Stunden zählen, die der Einkauf im letzten Monat mit Preispflege verbracht hat",
+  "Prüfen, wie viele Lieferantenrechnungen im letzten Quartal eine Preisdifferenz zur Bestellung hatten",
+  "Aufschreiben, wie die Verkaufspreise Ihrer drei größten Warengruppen gebildet werden"
+]} />
+
+## Fragen zur Preispflege mit KI
+
+### Was ist KI-gestützte Preispflege im Großhandel?
+
+Software, die Preislisten, Zuschlagsschreiben und Preisänderungs-Mails Ihrer Lieferanten in jedem Format liest, Ihren Artikelnummern zuordnet, die Änderungen gegenüber dem ERP zeigt, neue Verkaufspreise nach Ihren Regeln vorschlägt und für die vom Einkauf freigegebenen Änderungen eine Importdatei vorbereitet.
+
+### Kann KI PDF-Preislisten von Lieferanten lesen?
+
+Ja. Aktuelle KI-Modelle lesen Tabellen in PDFs, Excel-Listen mit wechselndem Aufbau und einfache Briefe zuverlässig. Sorgfalt braucht der Schritt danach: Einheiten, Verpackungseinheiten und die Zuordnung zu Ihren Artikeln. Deshalb wird jede Änderung mit dem aktuellen Preis verglichen, und Ausreißer gehen an einen Menschen.
+
+### Wie viel Marge kostet es, Preiserhöhungen zu spät weiterzugeben?
+
+Das hängt von Ihrem Sortiment ab. Als Faustregel aus den Eurostat-Zahlen 2024 für den deutschen Großhandel, wo der Einkauf 86 % des Umsatzes ausmacht und die Bruttobetriebsrate 5,1 % beträgt: Jedes Prozent Einkaufspreiserhöhung, das Sie nicht weitergeben, kostet etwa ein Sechstel Ihres Betriebsüberschusses, solange die Lücke besteht.
+
+### Ersetzt das unser ERP oder PIM?
+
+Nein. Das ERP bleibt der Ort, an dem die Preise stehen. Die KI-Schicht bereitet den Import vor, den Ihr ERP schon kennt, etwa im Datanorm- oder Excel-Format. Wenn Sie ein PIM betreiben, kann sie stattdessen dieses beliefern.
+
+### Wie lange dauert ein erstes Projekt?
+
+Etwa vier Wochen für ein Pilotprojekt mit Ihren 20 größten Lieferanten: eine Woche für die Ausgangslage, eine für Lesen und Zuordnen und zwei im Parallelbetrieb neben Ihrem gewohnten Ablauf.
+
+## Den Preis weitergeben, bevor Sie ihn bezahlen
+
+Ihre Lieferanten werden ihre Preise weiter ändern. Die KI verhandelt nicht für Sie, aber sie sorgt dafür, dass jede Preisliste und jedes Zuschlagsschreiben in der Woche des Eingangs gelesen, jede Einheit geprüft und Ihre Verkaufspreise angepasst werden, bevor Ihre Marge die Lücke bezahlt.
+
+Wenn Sie Einkauf oder Preise bei einem Großhändler verantworten und sich Preislisten im Postfach stapeln, [schreiben Sie mir, welches ERP Sie nutzen und wie Ihre Lieferanten Preise schicken](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte. Dasselbe Lesen von Lieferantendokumenten hilft beim [Prüfen von Auftragsbestätigungen](/de/posts/ki-einkauf-auftragsbestaetigungen-pruefen), bei der [Auftragserfassung](/de/posts/ki-grosshandel-auftragserfassung) und beim [Zusatzverkauf im Verpackungshandel](/de/posts/ki-verpackungshandel-zusatzverkauf).
