@@ -1,0 +1,152 @@
+---
+id: "ai-for-wholesalers-supplier-price-list-updates"
+title: "AI for Wholesalers: Get Supplier Price Increases Into Your ERP and Sales Prices the Week They Arrive"
+authorName: "Josip Ledić"
+date: "2026-12-14"
+tags: ["Retail & wholesale", "Wholesalers", "Purchasing and pricing", "AI for small business"]
+description: "How a wholesaler or distributor with 10 to 250 staff can use AI to read supplier price lists and surcharge letters in any format, match them to its own articles, update purchase prices and check sales prices before the margin leaks. With Eurostat and Destatis figures on wholesale margins and 2026 price rises, and a first project you can start in a month."
+excerpt: "How a wholesaler or distributor with 10 to 250 staff can use AI to read supplier price lists and surcharge letters in any format, match them to its own articles, update purchase prices and check sales prices before the margin leaks. With Eurostat and Destatis figures on wholesale margins and 2026 price rises, and a first project you can start in a month."
+---
+
+AI for supplier price lists means that every new price list, surcharge letter or "prices change on 1 February" email from a supplier is read the day it arrives, matched to your own article numbers, compared with the prices in your ERP, and turned into a checked import with a valid-from date. Your purchasing team sees what changed and by how much, your sales prices are recalculated where they need to be, and nobody spends a week copying columns from a PDF into Excel.
+
+For a wholesaler or distributor with 10 to 250 people, price maintenance is quiet work that nobody budgets for. Big suppliers send clean files. Many smaller ones send a PDF, a spreadsheet in a new layout every year, or a letter announcing a metal or energy surcharge. Until those prices are in the ERP, you buy at the new price and sell at the old one.
+
+## Why this matters more in 2026
+
+Wholesale prices in Germany rose sharply this year. In October 2026 wholesale selling prices were 8.8 % higher than a year earlier, the biggest rise since February 2023. Mineral oil products were up 47.6 %, grain, seeds and animal feed 21.2 %, chemical products 18.6 %, non-ferrous metals 13.8 % and computers and peripherals 13.4 % ([Destatis, press release 396 of 13 November 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_396_61281.html)). In May the rise was 5.9 %, with non-ferrous metals up 36.1 % on the year ([Destatis, press release 202 of 15 June 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_202_61281.html)).
+
+Every one of those increases reached a wholesaler first as a supplier price list or surcharge letter. The faster it reaches your sales prices, the less of it you pay out of your own margin.
+
+## How thin the margin is
+
+Wholesalers turn over a lot of money and keep very little of it. In Germany, Eurostat counts 128,937 wholesale enterprises (NACE G46) with €1,288 billion of turnover in 2024. Their purchases of goods and services were €1,113 billion, 86 % of turnover, and their gross operating surplus €65.9 billion, a gross operating rate of 5.1 % ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en), read on 14 December 2026).
+
+<Stats title="German wholesalers, 2024" caption="Eurostat, Enterprise statistics by size class and NACE Rev. 2 activity (sbs_sc_ovw), wholesale trade except motor vehicles (NACE G46). Averages calculated from turnover and enterprise counts; shares calculated from purchases, gross operating surplus and turnover. Read on 14 December 2026.">
+  <Stat value="€16.1m" label="average turnover of the 8,590 firms with 20 to 49 staff; €64.9m for the 4,466 firms with 50 to 249" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="86 %" label="of turnover spent on purchases of goods and services" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="5.1 %" label="gross operating rate: what is left of turnover after purchases and staff costs" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+</Stats>
+
+Put those two numbers together. When 86 % of turnover is bought in and 5.1 % is left over, a 1 % rise in buying prices that you don't pass on costs 0.86 % of turnover, about a sixth of the whole operating surplus. A price list that sits in someone's inbox for six weeks is not an admin backlog. It is margin.
+
+The 23,982 German wholesalers with 10 to 249 staff turn over €507 billion between them. Many of them are not new to the topic: in 2025, 32.4 % of German wholesale enterprises with 10 or more staff used at least one AI technology, against 26.0 % across all sectors ([Eurostat, isoc_eb_ain2](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en)). Price maintenance is one of the places where it pays back fastest.
+
+## Where price maintenance goes wrong
+
+**Every supplier has its own format.** Some send structured catalogue files such as BMEcat or, in the German building services and electrical trade, Datanorm, which most ERPs can import. Many send an Excel file with renamed columns, a PDF price book, or a one-page letter that says "plus 6 % on all copper products from 1 March".
+
+**Their article numbers are not yours.** The supplier's numbers, your numbers and the manufacturer's numbers have to be matched. New articles, discontinued ones and changed pack sizes break the match, and a price per 100 metres treated as a price per metre is an expensive mistake.
+
+**Surcharges hide outside the list.** Metal, energy, freight and packaging surcharges arrive as letters or footnotes. They often never reach the ERP and only show up when the supplier invoice doesn't match the order.
+
+**The sales side lags behind.** A new purchase price is only half the job. Sales prices, price groups, customer agreements with fixed prices and open quotes all need a decision, and the person who knows which customers have price protection until June is usually the busiest one in the building.
+
+## What the AI layer does
+
+**Reads every price document.** Excel in any layout, PDFs, structured files and surcharge letters from the purchasing inbox. It pulls out article, unit, pack size, price, currency, discount and valid-from date, and says what it could not read.
+
+**Matches to your articles.** Supplier numbers are matched to your article master through the existing cross-references, the manufacturer number, EAN or the description. New, discontinued and changed articles are listed separately instead of being forced into a match.
+
+**Shows what changed.** Old against new price per article, the average increase per supplier and product group, and the outliers: a price that doubled, a unit that changed, a pack size that halved. Those go to a buyer before anything is imported.
+
+**Works out the sales side.** For each changed article it calculates the new margin at today's sales price, suggests the new list or price group price under your rules, and lists customers with fixed-price agreements and open quotes that contain the article.
+
+**Prepares the import.** Approved changes become an import file in the format your ERP already takes, with the valid-from date, so the ERP stays the place where prices live.
+
+<Flow title="From supplier price list to updated sales prices" caption="AI reads, matches and calculates. Purchasing and sales decide.">
+<Step title="Read" who="AI" tone="ai" time="minutes">Price lists, PDFs and surcharge letters from the purchasing inbox, every field with a valid-from date.</Step>
+<Step title="Match" who="AI and your article master" tone="ai" time="minutes">Supplier numbers matched to your articles; new, discontinued and changed items listed separately.</Step>
+<Step title="Compare" who="AI" tone="ai" time="minutes">Old and new prices side by side, outliers and unit changes flagged.</Step>
+<Step title="Decide" who="Purchasing and sales" tone="human" time="under an hour per supplier">Approve the purchase prices, accept or change the suggested sales prices, decide on fixed-price customers.</Step>
+<Step title="Import" who="AI and your ERP" tone="ai" time="seconds">Approved changes imported with the valid-from date; open quotes and agreements listed for sales.</Step>
+</Flow>
+
+## What the off-the-shelf tools do
+
+| Option | What it does | When it fits |
+|---|---|---|
+| The price list import in your ERP | Imports structured catalogue files and fixed-layout spreadsheets | Most of your suppliers send BMEcat, Datanorm or the same Excel layout every time |
+| A product information management (PIM) system | Holds product data and catalogue imports for many suppliers in one place | You also maintain rich product data for a web shop or catalogue and have someone to run it |
+| A custom layer on your existing tools | Reads any layout and surcharge letters, matches to your articles, checks margins and prepares the ERP import | Many suppliers send PDFs, changing spreadsheets and letters, and the sales side of a price change is done by hand |
+
+If your ERP import already covers nearly all suppliers, use it and spend the money elsewhere. Custom work makes sense when a large share of your purchase volume comes in as PDFs and letters, and when the step from a new purchase price to a new sales price lives in someone's head.
+
+<Calc title="Napkin math: a wholesaler with 60 staff, 150 suppliers and €40 million turnover" caption="All inputs are assumptions for illustration, apart from the share of purchases in turnover and the staff cost per hour, which are Eurostat's 2024 figures for German wholesale (NACE G46). Replace them with your own numbers." rows={[
+  ["Price lists, surcharge letters and price change emails per year (assumption)", "300"],
+  ["Hours per update for reading, matching, importing and checking sales prices (assumption)", "2.5"],
+  ["Hours per year on price maintenance", "about 750"],
+  ["Share of that time saved (assumption)", "70 %"],
+  ["Value at €41.08 staff cost per hour (Eurostat), before overheads", "about €21,600 a year"],
+  ["Purchases at 86 % of turnover (Eurostat share)", "about €34.4 million"],
+  ["Purchase volume hit by a price rise in a year, and the average rise (assumption)", "30 % of purchases, 4 %"],
+  ["Extra buying cost from those rises", "about €413,000 a year"],
+  ["Weeks until sales prices follow, today and after (assumption)", "6 weeks down to 1 week"],
+  ["Margin no longer given away in the gap", "about €40,000 a year"]
+]} result={["What changes", "Roughly €60,000 a year in time and margin, before counting the surcharges that never reached the ERP at all"]} />
+
+The lag is the number to measure first. Pick ten supplier price changes from this year and check the date the letter arrived against the date your sales prices changed. Most owners are surprised by the gap.
+
+## Where it goes wrong
+
+<Callout title="AI reads and suggests. People approve every price." tone="warning">
+A wrong price imported into your ERP flows straight into quotes and invoices. Start with suggestions next to your current process and keep a buyer on the approve button.
+</Callout>
+
+**Units and pack sizes.** Per piece, per 100, per metre, per carton of 12: this is where most price errors come from, by hand or by machine. Every unit change is flagged, never assumed.
+
+**A messy article master.** Missing cross-references, duplicate articles and old supplier numbers slow down matching. The first week goes into understanding your data, and the project leaves you with a cleaner cross-reference table.
+
+**Pricing rules nobody wrote down.** If sales prices are set by feel for some product groups, the system can only show the new margin, not decide. Writing down the rules for your top product groups is part of the work.
+
+**Customer agreements.** Fixed prices, framework contracts and price protection clauses decide when you can pass on an increase. The AI lists affected customers; your sales team decides how to talk to them.
+
+**Confidential data.** Supplier prices and customer agreements are commercially sensitive. Any provider that processes them for you needs a contract that says what happens to the data, and a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/) where personal data is involved.
+
+## A first project that pays for itself
+
+This is the engagement I would suggest to the managing director, the head of purchasing or the head of product management and pricing at a wholesaler or distributor with 10 to 250 staff:
+
+<Timeline title="Four-week price list pilot" caption="Scoped and quoted up front after a free first conversation. Your ERP stays where it is.">
+<Phase when="Week 1" title="Baseline">This year's price changes from your 20 largest suppliers by purchase volume. I measure how long each update took and the gap between the supplier's valid-from date and your new sales prices.</Phase>
+<Phase when="Week 2" title="Reading and matching">Price lists and surcharge letters from those 20 suppliers read and matched to your articles, with a change report per supplier and a draft ERP import file.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">New price documents go through the assistant next to your normal process, with sales price suggestions under your rules. Nothing is imported without a buyer. We count hours, days of lag and errors caught.</Phase>
+</Timeline>
+
+At the end you have a working price list assistant for your biggest suppliers, numbers on hours and margin, a cleaner cross-reference table and a clear decision: extend it to the long tail of suppliers, or stop. If your ERP's own import can do the job once the data is cleaned up, I'll tell you that too.
+
+<Checklist title="Before you start" items={[
+  "List your 20 largest suppliers by purchase volume and the format each sends prices in",
+  "Pick ten price changes from this year and compare the letter date with the date your sales prices changed",
+  "Count the hours your purchasing team spent on price maintenance last month",
+  "Check how many supplier invoices in the last quarter had a price difference to the order",
+  "Write down how sales prices are set for your three biggest product groups"
+]} />
+
+## Questions about AI for supplier price lists
+
+### What is AI price list maintenance for wholesalers?
+
+It is software that reads supplier price lists, surcharge letters and price change emails in any format, matches them to your own article numbers, shows what changed against your ERP, suggests new sales prices under your rules and prepares an import file for the changes a buyer approves.
+
+### Can AI read PDF price lists from suppliers?
+
+Yes. Current AI models read tables in PDFs, spreadsheets in changing layouts and plain letters well. What needs care is the step after reading: units, pack sizes and matching to your articles. That is why every change is compared with the current price and outliers go to a person.
+
+### How much margin do wholesalers lose when price increases are passed on late?
+
+That depends on your mix. As a rule of thumb from Eurostat's 2024 figures for German wholesale, where purchases are 86 % of turnover and the gross operating rate is 5.1 %, every 1 % of buying price increase you don't pass on costs about a sixth of your operating surplus for as long as it lasts.
+
+### Does this replace our ERP or PIM system?
+
+No. The ERP stays the place where prices live. The AI layer prepares the import your ERP already accepts. If you run a PIM, it can feed that instead.
+
+### How long does a first project take?
+
+About four weeks for a pilot with your 20 largest suppliers: one week to measure the baseline, one to set up reading and matching, and two running next to your normal process.
+
+## Pass on the price before you pay it
+
+Your suppliers will keep changing their prices. AI won't negotiate with them, but it makes sure every price list and surcharge letter is read the week it arrives, every unit is checked and your sales prices follow before your margin pays for the gap.
+
+If you run purchasing or pricing at a wholesaler and price lists pile up in an inbox, [tell me which ERP you use and how your suppliers send prices](/contact?intent=improve). I'll tell you what a first month could look like. The same reading of supplier documents checks [supplier order confirmations](/posts/ai-for-manufacturers-supplier-order-confirmations), speeds up [order entry](/posts/ai-for-wholesale-order-entry) and helps distributors find [cross-selling gaps](/posts/ai-for-packaging-distributors-cross-sell) in their customer data.
