@@ -1,0 +1,143 @@
+---
+id: "ai-for-machine-builders-spare-parts-inquiries"
+title: "AI for Machine Builders: Spare Parts Inquiries Answered the Same Day"
+authorName: "Josip Ledić"
+date: "2026-12-18"
+tags: ["Manufacturing", "Machine builders", "Spare parts", "AI for small business"]
+description: "How a machine builder with 20 to 250 staff can use AI to read spare parts inquiries from email, photos and old order numbers, find the right part in the machine's bill of materials and draft the quote, so the service team answers the same day and fewer orders go to copy parts. With Eurostat and German labour market figures, what the VDMA says about service revenue, and a four-week first project."
+excerpt: "How a machine builder with 20 to 250 staff can use AI to read spare parts inquiries from email, photos and old order numbers, find the right part in the machine's bill of materials and draft the quote, so the service team answers the same day and fewer orders go to copy parts. With Eurostat and German labour market figures, what the VDMA says about service revenue, and a four-week first project."
+---
+
+AI for spare parts inquiries means that every request that reaches your service inbox, an email with a blurry photo, a machine number from 2009, a part described as "the black seal behind the pump", is read automatically, matched to the right machine and its bill of materials, and turned into a draft answer: the part number, price, stock and delivery time, or the one question the customer still has to answer. Someone in your service team checks it and sends it, instead of spending twenty minutes digging through drawings for each request.
+
+For a machine builder with 20 to 250 people, spare parts are some of the best money the company makes. The customer already owns your machine, needs the part now, and will buy it from whoever answers first. When the answer takes three days, the order often goes to a copy part or a local workshop.
+
+## How big these firms are
+
+Machine builders in Germany are mostly mid-sized companies with real revenue. In 2024, Eurostat counted 2,282 German machinery manufacturers with 20 to 49 staff, averaging €5.4 million of turnover each, and 2,067 with 50 to 249 staff, averaging €22.5 million. Across the EU there were 9,046 and 7,000 firms in those two size classes ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en), NACE C28).
+
+<Stats title="Machine building and its service business" caption="Eurostat structural business statistics (NACE C28 and C33.12, 2024), the VDMA's customer service benchmarks and the Federal Employment Agency's 2026 report on the machine building labour market.">
+  <Stat value="≈ 20 %" label="of machine builders' revenue comes from service, one of the industry's biggest revenue sources; the VDMA calls spare parts the backbone of that business" source="VDMA" href="https://www.vdma.org/en/customer-service" />
+  <Stat value="€44.07" label="average staff cost per hour worked in German machinery manufacturers with 50 to 249 staff in 2024 (€38.76 at 20 to 49 staff)" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="233 days" label="average time a skilled worker vacancy in German machine building stayed open in 2025, against 167 days for vacancies across all industries" source="Bundesagentur für Arbeit" href="https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Wirtschaftszweige/generische-Publikationen/Arbeitsmarktsituation-Maschinenbau.pdf" />
+</Stats>
+
+Two more numbers show where the pressure comes from. Independent firms that repair and maintain machinery turned over €12.1 billion in Germany in 2024, across 6,889 companies ([Eurostat, sbs_ovw_act](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en), NACE C33.12). That is the market your own service team competes with for every repair and every part. And the number of skilled workers in German machine building fell to 576,000 in June 2025, the lowest June figure in twelve years ([Bundesagentur für Arbeit, June 2026](https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Wirtschaftszweige/generische-Publikationen/Arbeitsmarktsituation-Maschinenbau.pdf)). The people who know which seal fits which machine are hard to replace, and they are the ones answering the inbox.
+
+## Why spare parts requests eat service time
+
+**The customer doesn't know the part number.** The label has worn off, the machine was bought used, or the person ordering is a buyer who has never seen the machine. TRUMPF built its own photo app for exactly this reason: "Wear and tear on the shop floor eventually makes it impossible to read material numbers on spare parts" ([TRUMPF, 2022](https://www.trumpf.com/en_US/newsroom/global-press-releases/press-release-detail-page/release/trumpf-harnesses-ai-to-help-customers-order-spare-parts-faster/)).
+
+**The answer depends on the machine.** The same function can be a different part on a machine built in 2012 and one built in 2019. Someone has to find the serial number, the bill of materials as built, any later modifications, and whether the original part has been replaced by a successor.
+
+**The knowledge sits in a few heads.** Every service team has the one colleague who recognises a part from a photo. When that person is on a customer site or on holiday, requests wait.
+
+**Quotes need four systems.** Part number from the drawings or the product data system, price and stock from the ERP, delivery time from purchasing for parts you don't keep, and the customer's conditions from the CRM. Each request means switching between all of them.
+
+**Speed is the sale.** A customer with a stopped machine buys the first part that fits. A slow answer doesn't just cost goodwill, it hands the order and the margin to someone else.
+
+Large manufacturers have started to solve this with their own apps. Liebherr launched a free app in May 2026 that identifies parts by photo, by text search in more than 100 languages, by QR code or item number, "even when nameplates become damaged or unreadable through time" ([Liebherr, May 2026](https://www.liebherr.com/en-il/n/parts-assistant-the-easy-way-to-identify-and-order-maintenance-and-spare-parts-261760-5345836)). A company with 80 people won't build and maintain an app like that. But it can put the same kind of recognition behind the inbox its customers already use.
+
+## What the AI layer does
+
+**Reads the request.** Email text, attachments, photos of parts and rating plates, old order confirmations and delivery notes. It pulls out the customer, machine or serial number, the part described and how urgent it is, in whatever language the customer writes.
+
+**Finds the machine.** The serial number or customer name is matched against your installed base in the ERP or service software, so the draft knows which machine, which year and which configuration the customer has.
+
+**Finds the part.** The description and photos are matched against the bill of materials for that machine, your spare parts catalogue and past orders for similar machines. The draft shows the two or three most likely parts with the reason for each, including successor parts where the original has been replaced.
+
+**Drafts the quote.** Part number, price for this customer, stock and delivery time from the ERP, and a short answer in your wording. If a detail is missing, it drafts the single question that settles it, for example a photo of the other side of the part.
+
+**Learns from your team.** Every correction the service team makes is recorded, so the next request for the same machine type is matched better.
+
+<Flow title="From a customer's email to a sent spare parts quote" caption="AI reads, matches and drafts. Your service team checks and sends.">
+<Step title="Read" who="AI" tone="ai" time="seconds">Email, photos and attachments read; customer, machine number, part description and urgency extracted.</Step>
+<Step title="Match" who="AI" tone="ai" time="seconds">Machine found in the installed base; likely parts found in its bill of materials, catalogue and past orders.</Step>
+<Step title="Draft" who="AI" tone="ai" time="seconds">Quote with part number, customer price, stock and delivery time, or one clear question if a detail is missing.</Step>
+<Step title="Check" who="Service team" tone="human" time="2 to 5 minutes">Confirms the part, adjusts price or delivery if needed, and sends from your normal system.</Step>
+<Step title="Follow up" who="AI and your team" tone="ai" time="ongoing">Open quotes chased after a few days; corrections recorded so the next match is better.</Step>
+</Flow>
+
+## What the off-the-shelf tools do
+
+| Option | What it does | When it fits |
+|---|---|---|
+| Electronic spare parts catalogues and customer portals | Exploded views and part lists customers can browse and order from | Customers know their machine, log in and are willing to search themselves |
+| Your ERP or service software | Holds prices, stock, the installed base and orders | You already know the part number; the quote itself is the job |
+| A custom layer on your existing systems | Reads free-form emails and photos, finds the machine and the likely parts in your own data, drafts the quote in your ERP's numbers | Most requests still arrive by email or phone, many machines are older than your portal, and a few experts answer everything |
+
+A parts portal is worth having, but in most mid-sized companies the majority of requests still come in by email from people who will never log in. The custom layer sits in front of the inbox and uses the systems you already have. It doesn't replace them.
+
+<Calc title="Napkin math: a machine builder with 80 staff" caption="All inputs are assumptions for illustration, apart from the staff cost per hour, Eurostat's 2024 figure for German machinery manufacturers with 50 to 249 staff (NACE C28). Replace them with your own numbers." rows={[
+  ["Spare parts inquiries per year (assumption: about 15 per working day)", "3,500"],
+  ["Minutes per inquiry today, reading to sent quote (assumption)", "20"],
+  ["Hours per year on spare parts inquiries", "about 1,170"],
+  ["Share of that time saved (assumption)", "50 %"],
+  ["Hours back per year", "about 580"],
+  ["Value at €44.07 staff cost per hour (Eurostat), before overheads", "about €26,000 a year"],
+  ["If 3 in 100 more quotes become orders, at an assumed €400 average order", "about €42,000 more parts revenue a year"]
+]} result={["What changes", "Around 580 hours a year back for your service experts, and quotes out the same day instead of after two or three"]} />
+
+The hours are the smaller part. Parts orders that would have gone to a copy part or a local workshop, and customers whose machines run again a day earlier, are what the owner will notice.
+
+## Where it goes wrong
+
+<Callout title="AI suggests the part. Your team confirms it." tone="warning">
+A wrong seal or a wrong motor costs a return, a second shipment and the customer's trust. Let AI do the searching and the first draft, and keep a person's check on every quote until the error rate on your own requests is known.
+</Callout>
+
+**Bills of materials that don't match reality.** Machines get modified in the field and parts get superseded. The first weeks show how often the data is wrong, and the corrections the team makes are where the value starts.
+
+**Old machines with no data.** For machines built before your current ERP, there may only be scanned drawings. Start with the machine types that generate most requests and add older ones later.
+
+**Photos that can't decide.** Two seals can look identical. The system has to say when it isn't sure and ask for a dimension or a second photo, not guess.
+
+**Customer data.** Requests contain names, email addresses and sometimes photos from inside the customer's plant. Any provider that processes them for you needs a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/), and the data should stay in the EU.
+
+## A first project for your spare parts inbox
+
+This is the engagement I would suggest to the head of service or after-sales, or to the managing director, of a machine builder with 20 to 250 staff.
+
+<Timeline title="Four-week spare parts inquiry pilot" caption="Scoped and quoted up front after a free first conversation. Your ERP and service software stay where they are.">
+<Phase when="Week 1" title="Baseline and data">200 to 300 past inquiries with the part that was finally sold, plus read access to the installed base, bills of materials and spare parts catalogue for your top machine types. I measure how long answers take today and where the time goes.</Phase>
+<Phase when="Week 2" title="Reader and matching">Request reading, machine lookup and part matching, tested on past inquiries where we know the right answer, so we see the hit rate before anyone relies on it.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">Every new inquiry also gets a draft quote. Your team uses it or ignores it, and we count minutes, corrections and time to answer.</Phase>
+</Timeline>
+
+At the end you have a working assistant on your real inbox, a measured hit rate on your own machines, numbers on time saved and answer speed, and a clear decision: roll it out to all machine types, or stop. If your ERP or parts portal can already do the job, I'll tell you that too.
+
+<Checklist title="Before you start" items={[
+  "Count the spare parts inquiries your team answered last year, and how many became orders",
+  "Estimate how long a typical inquiry takes from email to sent quote",
+  "Note which machine types generate the most requests",
+  "Check where the installed base and as-built bills of materials live, and whether they can be exported",
+  "Ask who on your team gets the hard requests, and how often they are away"
+]} />
+
+## Questions about AI for spare parts inquiries
+
+### What is AI for spare parts inquiries?
+
+It is software that reads incoming spare parts requests, including emails, photos and old order numbers, finds the customer's machine and the most likely parts in your own data, and drafts a quote with price, stock and delivery time for your service team to check and send.
+
+### Can AI recognise a part from a photo?
+
+Often, when it can compare the photo with your catalogue images and the bill of materials of the specific machine. It should show its top suggestions with the reason and ask for another photo or a dimension when two parts look alike. Liebherr and TRUMPF use photo recognition in their own parts apps.
+
+### Do we need a spare parts portal first?
+
+No. Most mid-sized machine builders still receive most requests by email. The AI layer works on that inbox and reads from your ERP and product data. A portal can come later, and the matching built in the pilot can feed it.
+
+### What if our bills of materials are incomplete?
+
+That's normal. The pilot starts with the machine types that cause the most requests, and every correction your team makes is recorded. The gaps it finds are useful in their own right.
+
+### How long does a first project take?
+
+About four weeks: one to measure the baseline and collect past inquiries, one to build the reader and matching, and two running next to your normal process on live requests.
+
+## Answer before the copy part ships
+
+Your service team knows your machines better than anyone. AI won't replace that knowledge, but it can take the searching through drawings and systems off their desks, so every customer with a stopped machine gets an answer the same day.
+
+If you build machines and spare parts requests pile up in your service inbox, [tell me roughly how many you get a week and which ERP you use](/contact?intent=improve). I'll tell you what a first month could look like. The same reading problem shows up earlier in the sales cycle, in [turning RFQs into quotes](/posts/ai-for-manufacturing-quotations) and [following up trade fair leads](/posts/ai-for-manufacturers-trade-fair-lead-follow-up), and on the purchasing side in [checking supplier order confirmations](/posts/ai-for-manufacturers-supplier-order-confirmations).

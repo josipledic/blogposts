@@ -1,0 +1,144 @@
+---
+id: "ki-maschinenbau-ersatzteilanfragen"
+translationOf: "ai-for-machine-builders-spare-parts-inquiries"
+title: "Ersatzteilanfragen im Maschinenbau mit KI: am selben Tag beantwortet"
+authorName: "Josip Ledić"
+date: "2026-12-18"
+tags: ["Industrie", "Maschinenbau", "Ersatzteilanfragen", "KI für kleine Unternehmen"]
+description: "Wie ein Maschinenbauer mit 20 bis 250 Beschäftigten mit KI Ersatzteilanfragen aus E-Mails, Fotos und alten Auftragsnummern auswertet, das passende Teil in der Stückliste der Maschine findet und das Angebot vorbereitet, damit der Service am selben Tag antwortet. Mit Zahlen von Eurostat und der Bundesagentur für Arbeit, der Einordnung des VDMA zum Servicegeschäft und einem ersten Projekt über vier Wochen."
+excerpt: "Wie ein Maschinenbauer mit 20 bis 250 Beschäftigten mit KI Ersatzteilanfragen aus E-Mails, Fotos und alten Auftragsnummern auswertet, das passende Teil in der Stückliste der Maschine findet und das Angebot vorbereitet, damit der Service am selben Tag antwortet. Mit Zahlen von Eurostat und der Bundesagentur für Arbeit, der Einordnung des VDMA zum Servicegeschäft und einem ersten Projekt über vier Wochen."
+---
+
+Ersatzteilanfragen mit KI bearbeiten heißt: Jede Anfrage, die im Service-Postfach ankommt, ob E-Mail mit unscharfem Foto, Maschinennummer von 2009 oder „die schwarze Dichtung hinter der Pumpe“, wird automatisch gelesen, der richtigen Maschine und ihrer Stückliste zugeordnet und zu einem Antwortentwurf: Teilenummer, Preis, Bestand und Lieferzeit, oder die eine Rückfrage, die noch offen ist. Ihr Service prüft den Entwurf und schickt ihn ab, statt für jede Anfrage zwanzig Minuten in Zeichnungen und Systemen zu suchen.
+
+Für einen Maschinenbauer mit 20 bis 250 Beschäftigten gehört das Ersatzteilgeschäft zum Besten, was das Unternehmen verdient. Der Kunde besitzt Ihre Maschine bereits, braucht das Teil jetzt und kauft bei dem, der zuerst antwortet. Dauert die Antwort drei Tage, geht der Auftrag oft an einen Nachbau oder die Werkstatt um die Ecke.
+
+## Wie groß diese Unternehmen sind
+
+Der Maschinenbau in Deutschland ist überwiegend Mittelstand mit soliden Umsätzen. Eurostat zählte 2024 in Deutschland 2.282 Maschinenbauunternehmen mit 20 bis 49 Beschäftigten, die im Schnitt 5,4 Mio. € umsetzten, und 2.067 Unternehmen mit 50 bis 249 Beschäftigten mit durchschnittlich 22,5 Mio. € Umsatz ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de), WZ 28). Insgesamt setzte die Branche 2025 laut Bundesagentur für Arbeit rund 264 Mrd. € um, zwei Drittel davon im Export ([Bundesagentur für Arbeit, Juni 2026](https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Wirtschaftszweige/generische-Publikationen/Arbeitsmarktsituation-Maschinenbau.pdf)).
+
+<Stats title="Maschinenbau und sein Servicegeschäft" caption="Eurostat-Strukturstatistik (WZ 28 und 33.12, 2024), VDMA-Benchmarks Kundendienst und der Bericht der Bundesagentur für Arbeit zum Arbeitsmarkt im Maschinenbau vom Juni 2026.">
+  <Stat value="≈ 20 %" label="des Umsatzes im Maschinenbau entfallen auf den Service, einen der größten Umsatzbringer der Branche; Ersatzteile nennt der VDMA das Rückgrat dieses Geschäfts" source="VDMA" href="https://www.vdma.org/en/customer-service" />
+  <Stat value="44,07 €" label="Personalkosten je geleisteter Arbeitsstunde bei deutschen Maschinenbauern mit 50 bis 249 Beschäftigten im Jahr 2024 (38,76 € bei 20 bis 49 Beschäftigten)" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="233 Tage" label="blieben gemeldete Fachkräftestellen im Maschinenbau 2025 im Schnitt unbesetzt, gegenüber 167 Tagen über alle Branchen" source="Bundesagentur für Arbeit" href="https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Wirtschaftszweige/generische-Publikationen/Arbeitsmarktsituation-Maschinenbau.pdf" />
+</Stats>
+
+Zwei weitere Zahlen zeigen, woher der Druck kommt. Unabhängige Betriebe für Reparatur und Instandhaltung von Maschinen setzten 2024 in Deutschland 12,1 Mrd. € um, verteilt auf 6.889 Unternehmen ([Eurostat, sbs_ovw_act](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=de), WZ 33.12). Mit diesem Markt konkurriert Ihr eigener Service um jede Reparatur und jedes Teil. Gleichzeitig sank die Zahl der sozialversicherungspflichtig beschäftigten Fachkräfte im Maschinenbau im Juni 2025 auf 576.000, den niedrigsten Juni-Wert seit zwölf Jahren ([Bundesagentur für Arbeit](https://statistik.arbeitsagentur.de/DE/Statischer-Content/Statistiken/Themen-im-Fokus/Wirtschaftszweige/generische-Publikationen/Arbeitsmarktsituation-Maschinenbau.pdf)). Die Leute, die wissen, welche Dichtung in welche Maschine gehört, sind schwer zu ersetzen, und genau sie beantworten das Postfach.
+
+## Warum Ersatzteilanfragen so viel Servicezeit kosten
+
+**Der Kunde kennt die Teilenummer nicht.** Das Etikett ist abgerieben, die Maschine wurde gebraucht gekauft, oder es bestellt der Einkauf, der die Maschine nie gesehen hat. TRUMPF hat aus genau diesem Grund eine eigene Foto-App gebaut: Verschleiß in der Fertigung mache Materialnummern auf Ersatzteilen irgendwann unlesbar ([TRUMPF, 2022](https://www.trumpf.com/en_US/newsroom/global-press-releases/press-release-detail-page/release/trumpf-harnesses-ai-to-help-customers-order-spare-parts-faster/)).
+
+**Die Antwort hängt an der Maschine.** Dieselbe Funktion kann bei Baujahr 2012 ein anderes Teil sein als bei Baujahr 2019. Jemand muss die Seriennummer finden, die Stückliste im Auslieferungszustand, spätere Umbauten, und prüfen, ob es inzwischen ein Nachfolgeteil gibt.
+
+**Das Wissen steckt in wenigen Köpfen.** Jedes Serviceteam hat die eine Kollegin oder den einen Kollegen, der ein Teil auf dem Foto erkennt. Ist diese Person beim Kunden oder im Urlaub, bleiben Anfragen liegen.
+
+**Ein Angebot braucht vier Systeme.** Teilenummer aus Zeichnung oder PDM, Preis und Bestand aus dem ERP, Lieferzeit vom Einkauf für Teile, die nicht am Lager sind, und die Konditionen des Kunden aus dem CRM. Für jede Anfrage wechselt man zwischen allen.
+
+**Schnelligkeit verkauft.** Ein Kunde mit stehender Maschine nimmt das erste Teil, das passt. Eine langsame Antwort kostet nicht nur Ansehen, sie gibt Auftrag und Marge an andere ab.
+
+Große Hersteller lösen das inzwischen mit eigenen Apps. Liebherr hat im Mai 2026 eine kostenlose App vorgestellt, die Teile per Foto, per Textsuche in über 100 Sprachen, per QR-Code oder Artikelnummer erkennt, auch wenn das Typenschild beschädigt oder unlesbar ist ([Liebherr, Mai 2026](https://www.liebherr.com/en-il/n/parts-assistant-the-easy-way-to-identify-and-order-maintenance-and-spare-parts-261760-5345836)). Ein Unternehmen mit 80 Beschäftigten wird so eine App nicht entwickeln und pflegen. Dieselbe Art der Erkennung lässt sich aber hinter das Postfach setzen, das Ihre Kunden ohnehin nutzen.
+
+## Was die KI dabei übernimmt
+
+**Anfrage lesen.** E-Mail-Text, Anhänge, Fotos von Teilen und Typenschildern, alte Auftragsbestätigungen und Lieferscheine. Heraus kommen Kunde, Maschinen- oder Seriennummer, das beschriebene Teil und die Dringlichkeit, in welcher Sprache der Kunde auch schreibt.
+
+**Maschine finden.** Seriennummer oder Kundenname werden mit Ihrer installierten Basis im ERP oder in der Servicesoftware abgeglichen. So weiß der Entwurf, welche Maschine, welches Baujahr und welche Ausstattung der Kunde hat.
+
+**Teil finden.** Beschreibung und Fotos werden mit der Stückliste dieser Maschine, Ihrem Ersatzteilkatalog und früheren Bestellungen für ähnliche Maschinen verglichen. Der Entwurf zeigt die zwei oder drei wahrscheinlichsten Teile mit Begründung, einschließlich Nachfolgeteilen.
+
+**Angebot vorbereiten.** Teilenummer, Preis für diesen Kunden, Bestand und Lieferzeit aus dem ERP und eine kurze Antwort in Ihrem Ton. Fehlt eine Angabe, formuliert die KI die eine Rückfrage, die sie klärt, etwa ein Foto der anderen Seite.
+
+**Aus Korrekturen lernen.** Jede Korrektur Ihres Teams wird festgehalten, damit die nächste Anfrage zum selben Maschinentyp besser zugeordnet wird.
+
+<Flow title="Von der E-Mail des Kunden zum versendeten Ersatzteilangebot" caption="Die KI liest, ordnet zu und entwirft. Ihr Service prüft und versendet.">
+<Step title="Lesen" who="KI" tone="ai" time="Sekunden">E-Mail, Fotos und Anhänge gelesen; Kunde, Maschinennummer, Teilebeschreibung und Dringlichkeit erfasst.</Step>
+<Step title="Zuordnen" who="KI" tone="ai" time="Sekunden">Maschine in der installierten Basis gefunden; wahrscheinliche Teile aus Stückliste, Katalog und früheren Bestellungen.</Step>
+<Step title="Entwerfen" who="KI" tone="ai" time="Sekunden">Angebot mit Teilenummer, Kundenpreis, Bestand und Lieferzeit, oder eine klare Rückfrage, wenn eine Angabe fehlt.</Step>
+<Step title="Prüfen" who="Service" tone="human" time="2 bis 5 Minuten">Teil bestätigen, Preis oder Lieferzeit bei Bedarf anpassen und aus dem gewohnten System versenden.</Step>
+<Step title="Nachfassen" who="KI und Ihr Team" tone="ai" time="laufend">Offene Angebote nach einigen Tagen nachgefasst; Korrekturen festgehalten, damit die nächste Zuordnung besser wird.</Step>
+</Flow>
+
+## Was fertige Lösungen leisten
+
+| Lösung | Was sie macht | Wann sie passt |
+|---|---|---|
+| Elektronische Ersatzteilkataloge und Kundenportale | Explosionszeichnungen und Teilelisten zum Suchen und Bestellen | Kunden kennen ihre Maschine, melden sich an und suchen selbst |
+| Ihr ERP oder Ihre Servicesoftware | Preise, Bestände, installierte Basis und Aufträge | Die Teilenummer ist bekannt, es geht nur noch um das Angebot |
+| Eine eigene Schicht auf Ihren Systemen | Liest freie E-Mails und Fotos, findet Maschine und wahrscheinliche Teile in Ihren Daten, bereitet das Angebot mit den Zahlen aus dem ERP vor | Die meisten Anfragen kommen per E-Mail oder Telefon, viele Maschinen sind älter als das Portal, und wenige Fachleute beantworten alles |
+
+Ein Ersatzteilportal lohnt sich, aber in den meisten mittelständischen Betrieben kommt der Großteil der Anfragen weiterhin per E-Mail, von Menschen, die sich nie in einem Portal anmelden werden. Die eigene Schicht sitzt vor dem Postfach und nutzt die Systeme, die Sie schon haben. Sie ersetzt sie nicht.
+
+<Calc title="Überschlag: ein Maschinenbauer mit 80 Beschäftigten" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer den Personalkosten je Stunde, dem Eurostat-Wert 2024 für deutsche Maschinenbauer mit 50 bis 249 Beschäftigten (WZ 28). Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Ersatzteilanfragen pro Jahr (Annahme: rund 15 je Arbeitstag)", "3.500"],
+  ["Minuten je Anfrage heute, vom Lesen bis zum versendeten Angebot (Annahme)", "20"],
+  ["Stunden pro Jahr für Ersatzteilanfragen", "rund 1.170"],
+  ["Davon eingespart (Annahme)", "50 %"],
+  ["Gewonnene Stunden pro Jahr", "rund 580"],
+  ["Wert bei 44,07 € Personalkosten je Stunde (Eurostat), ohne Gemeinkosten", "rund 26.000 € im Jahr"],
+  ["Wenn 3 von 100 Angeboten mehr zum Auftrag werden, bei angenommen 400 € je Auftrag", "rund 42.000 € mehr Ersatzteilumsatz im Jahr"]
+]} result={["Was sich ändert", "Rund 580 Stunden im Jahr zurück für Ihre Servicefachleute, und Angebote am selben Tag statt nach zwei oder drei"]} />
+
+Die Stunden sind der kleinere Teil. Was die Geschäftsführung merkt, sind Ersatzteilaufträge, die sonst an einen Nachbau gegangen wären, und Kunden, deren Maschine einen Tag früher wieder läuft.
+
+## Worauf Sie achten sollten
+
+<Callout title="Die KI schlägt das Teil vor. Ihr Team bestätigt es." tone="warning">
+Eine falsche Dichtung oder ein falscher Motor bedeutet Rücksendung, zweite Lieferung und weniger Vertrauen beim Kunden. Lassen Sie die KI suchen und den ersten Entwurf schreiben, und behalten Sie bei jedem Angebot eine menschliche Prüfung, bis die Fehlerquote auf Ihren eigenen Anfragen bekannt ist.
+</Callout>
+
+**Stücklisten, die nicht zur Realität passen.** Maschinen werden beim Kunden umgebaut, Teile abgekündigt. Die ersten Wochen zeigen, wie oft die Daten falsch sind, und die Korrekturen des Teams sind der Punkt, an dem der Nutzen beginnt.
+
+**Alte Maschinen ohne Daten.** Für Maschinen aus der Zeit vor dem heutigen ERP gibt es oft nur gescannte Zeichnungen. Beginnen Sie mit den Maschinentypen, die die meisten Anfragen erzeugen, und nehmen Sie ältere später dazu.
+
+**Fotos, die nicht eindeutig sind.** Zwei Dichtungen können gleich aussehen. Das System muss sagen, wenn es unsicher ist, und nach einem Maß oder einem zweiten Foto fragen, statt zu raten.
+
+**Kundendaten.** Anfragen enthalten Namen, E-Mail-Adressen und manchmal Fotos aus dem Werk des Kunden. Jeder Dienstleister, der sie für Sie verarbeitet, braucht einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/), und die Daten sollten in der EU bleiben.
+
+## Ein erstes Projekt für Ihr Ersatzteilpostfach
+
+Dieses Projekt würde ich der Leitung Service oder After-Sales vorschlagen, oder der Geschäftsführung eines Maschinenbauers mit 20 bis 250 Beschäftigten.
+
+<Timeline title="Pilot für Ersatzteilanfragen über vier Wochen" caption="Nach einem kostenlosen Erstgespräch zum Festpreis angeboten. Ihr ERP und Ihre Servicesoftware bleiben, wie sie sind.">
+<Phase when="Woche 1" title="Ausgangslage und Daten">200 bis 300 frühere Anfragen mit dem Teil, das am Ende verkauft wurde, dazu Lesezugriff auf installierte Basis, Stücklisten und Ersatzteilkatalog Ihrer wichtigsten Maschinentypen. Ich messe, wie lange Antworten heute dauern und wo die Zeit hingeht.</Phase>
+<Phase when="Woche 2" title="Auswertung und Zuordnung">Anfragen lesen, Maschine finden, Teile zuordnen, getestet an früheren Anfragen mit bekannter Lösung, damit die Trefferquote feststeht, bevor sich jemand darauf verlässt.</Phase>
+<Phase when="Wochen 3 und 4" title="Parallelbetrieb">Jede neue Anfrage bekommt zusätzlich einen Angebotsentwurf. Ihr Team nutzt ihn oder nicht, und wir zählen Minuten, Korrekturen und Antwortzeit.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Assistenten auf Ihrem echten Postfach, eine gemessene Trefferquote auf Ihren eigenen Maschinen, Zahlen zu Zeitersparnis und Antwortgeschwindigkeit und eine klare Entscheidung: auf alle Maschinentypen ausweiten oder aufhören. Wenn Ihr ERP oder Ihr Ersatzteilportal die Aufgabe schon lösen kann, sage ich Ihnen das auch.
+
+<Checklist title="Bevor Sie anfangen" items={[
+  "Zählen Sie, wie viele Ersatzteilanfragen Ihr Team im letzten Jahr beantwortet hat und wie viele zum Auftrag wurden",
+  "Schätzen Sie, wie lange eine typische Anfrage von der E-Mail bis zum versendeten Angebot dauert",
+  "Notieren Sie, welche Maschinentypen die meisten Anfragen erzeugen",
+  "Klären Sie, wo installierte Basis und Stücklisten im Auslieferungszustand liegen und ob sie sich exportieren lassen",
+  "Fragen Sie, wer im Team die schwierigen Anfragen bekommt und wie oft diese Person nicht da ist"
+]} />
+
+## Fragen zu Ersatzteilanfragen mit KI
+
+### Was heißt Ersatzteilanfragen mit KI bearbeiten?
+
+Eine Software liest eingehende Ersatzteilanfragen mit E-Mails, Fotos und alten Auftragsnummern, findet die Maschine des Kunden und die wahrscheinlichsten Teile in Ihren eigenen Daten und bereitet ein Angebot mit Preis, Bestand und Lieferzeit vor. Ihr Service prüft und versendet.
+
+### Kann die KI ein Teil auf einem Foto erkennen?
+
+Oft, wenn sie das Foto mit Ihren Katalogbildern und der Stückliste der konkreten Maschine vergleichen kann. Sie sollte ihre besten Vorschläge mit Begründung zeigen und nach einem weiteren Foto oder einem Maß fragen, wenn zwei Teile gleich aussehen. Liebherr und TRUMPF nutzen Fotoerkennung in ihren eigenen Ersatzteil-Apps.
+
+### Brauchen wir zuerst ein Ersatzteilportal?
+
+Nein. Bei den meisten mittelständischen Maschinenbauern kommt der Großteil der Anfragen per E-Mail. Die KI arbeitet auf diesem Postfach und liest aus ERP und Produktdaten. Ein Portal kann später folgen, und die im Pilot aufgebaute Zuordnung kann es speisen.
+
+### Was ist, wenn unsere Stücklisten lückenhaft sind?
+
+Das ist normal. Der Pilot beginnt mit den Maschinentypen, die die meisten Anfragen erzeugen, und jede Korrektur Ihres Teams wird festgehalten. Die Lücken, die dabei sichtbar werden, sind für sich schon wertvoll.
+
+### Wie lange dauert ein erstes Projekt?
+
+Rund vier Wochen: eine Woche für Ausgangslage und frühere Anfragen, eine für Auswertung und Zuordnung, zwei im Parallelbetrieb mit echten Anfragen.
+
+## Antworten, bevor der Nachbau verschickt ist
+
+Ihr Service kennt Ihre Maschinen besser als jeder andere. KI ersetzt dieses Wissen nicht. Sie nimmt aber das Suchen in Zeichnungen und Systemen vom Schreibtisch, damit jeder Kunde mit stehender Maschine am selben Tag eine Antwort bekommt.
+
+Wenn sich in Ihrem Service-Postfach die Ersatzteilanfragen stapeln, [schreiben Sie mir, wie viele Sie ungefähr pro Woche bekommen und welches ERP Sie nutzen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte, schrittweise und mit klaren Regeln für Ihre Daten. Dasselbe Leseproblem gibt es früher im Vertrieb, bei der [Angebotskalkulation](/de/posts/ki-fertigung-angebotskalkulation) und der [Nachbereitung von Messekontakten](/de/posts/ki-messe-leads-nachbereitung), und im Einkauf beim [Prüfen von Auftragsbestätigungen](/de/posts/ki-einkauf-auftragsbestaetigungen-pruefen).
