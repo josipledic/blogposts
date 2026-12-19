@@ -1,0 +1,146 @@
+---
+id: "ai-for-manufacturers-order-status-inquiries"
+title: "AI for Order Status Inquiries: Answering \"Where Is My Order?\" From the ERP"
+authorName: "Josip Ledić"
+date: "2026-12-19"
+tags: ["Manufacturing", "Wholesale", "Customer service", "AI for small business"]
+description: "How a manufacturer or wholesaler with 20 to 250 staff can use AI to read order status and delivery date inquiries, look up the order, production and shipment in the ERP, and draft the answer, so inside sales stops chasing the same information all day. With Eurostat and Destatis figures on firm size, staff costs and record order backlogs, and a four-week first project."
+excerpt: "How a manufacturer or wholesaler with 20 to 250 staff can use AI to read order status and delivery date inquiries, look up the order, production and shipment in the ERP, and draft the answer, so inside sales stops chasing the same information all day. With Eurostat and Destatis figures on firm size, staff costs and record order backlogs, and a four-week first project."
+---
+
+AI for order status inquiries means that every "where is my order?" and "can you still deliver by Friday?" that reaches your sales or customer service inbox is read automatically, matched to the right customer order, and answered in draft from what your ERP already knows: confirmed delivery date, production or picking status, shipment and tracking number. Someone in your team checks the draft and sends it, instead of opening three systems and walking to the shop floor for each email.
+
+For a manufacturer or wholesaler with 20 to 250 people, these questions are rarely hard. They are just constant. Each one takes a few minutes, they arrive all day, and they land on the same people who should be entering orders, writing quotes and calling customers back.
+
+## Why there are so many of these questions right now
+
+German industry is sitting on a record pile of open orders. In October 2026, manufacturers' order backlog was 10.8 % higher than a year earlier, and at current sales it would take 8.9 months to work through. For capital goods makers the figure is 12.6 months, for intermediate goods 4.5 months ([Destatis, 17 December 2026](https://www.destatis.de/EN/Press/2026/12/PE26_441_421.html)). The biggest single driver of October's increase was fabricated metal products, up 4.7 % on the month. In July the range reached 9.0 months, the first rise since the series began in 2015 ([Destatis, 17 September 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_327_421.html)).
+
+Long backlogs mean long waits, and customers who wait ask. Every open order is a future "any update?" email, and every changed delivery date produces a few more.
+
+<Stats title="Who answers these questions, and what their time costs" caption="Eurostat structural business statistics (sbs_sc_ovw, Germany, 2024) and the Destatis release on manufacturing order backlogs of 17 December 2026.">
+  <Stat value="8.9 months" label="of work in German manufacturers' order backlog in October 2026 at current sales; 12.6 months for capital goods" source="Destatis" href="https://www.destatis.de/EN/Press/2026/12/PE26_441_421.html" />
+  <Stat value="€36.70" label="staff cost per hour worked at German metal products manufacturers with 50 to 249 staff in 2024 (€33.02 at 20 to 49 staff)" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="5.1 %" label="gross operating rate of German wholesalers in 2024: a thin margin where every hour of inside sales time counts" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+</Stats>
+
+The companies that feel this most are mid-sized. In 2024 Germany had 4,731 metal products manufacturers with 20 to 49 staff, averaging €4.2 million of turnover each, and 2,541 with 50 to 249 staff, averaging €17.7 million. Wholesalers are bigger by turnover: 8,590 with 20 to 49 staff averaging €16.1 million, and 4,466 with 50 to 249 staff averaging €64.9 million ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en), NACE C25 and G46). They have real customers with real deadlines, and an inside sales team of three to fifteen people who answer them.
+
+## Where the time goes
+
+**The question rarely names the order.** Customers write "our order from last month", quote their own PO number, or forward an old email thread. Someone has to find which of your order numbers they mean, and sometimes which of five open orders.
+
+**The answer lives in several places.** The confirmed date is in the ERP, the real production status is on the shop floor or in a planning spreadsheet, the picking status is in the warehouse, and the tracking number is in the carrier's portal. Many smaller firms don't even have one system across these: in 2025 only 37 % of German companies with 10 to 49 staff used an ERP package that shares information between functions, against 68 % of companies with 50 to 249 staff ([Eurostat, isoc_eb_iip](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_iip/default/table?lang=en)).
+
+**The date in the system is often stale.** When a supplier delivers late or a machine goes down, the confirmed date in the ERP isn't always updated. So the person answering asks production first, and the customer waits for that answer too.
+
+**Partial deliveries and backorders make it worse.** "Where is my order?" often means "where are the three lines that didn't come?", which takes a line-by-line check.
+
+**Every answer is written from scratch.** The same information goes out in slightly different words, by different people, with no record of what was promised.
+
+## What the AI layer does
+
+**Reads the inquiry.** Email text, the forwarded thread, attached POs or delivery notes. It pulls out the customer, their PO number or your order number, the lines they ask about and what they actually want to know: a date, a tracking number, whether a change is still possible.
+
+**Finds the order.** It matches the customer's reference against open orders in the ERP and shows the person checking which order it picked and why. If several fit, the draft says so.
+
+**Collects the status.** Confirmed delivery date per line, production or picking status, shipped quantities, delivery note and carrier tracking. Where a date is older than the planning data says it should be, it flags the line instead of repeating a date nobody believes.
+
+**Drafts the answer.** Short, in your company's tone and the customer's language, with the lines that are fine and the lines that are late kept apart. If something needs a decision, such as an earlier delivery or a partial shipment, it routes the draft to the right person with the facts attached.
+
+**Keeps a record.** Every answer and every promised date is logged against the order, so the next question from the same customer starts from what was said last time.
+
+<Flow title="From a customer's email to a sent status answer" caption="AI reads, finds and drafts. Your inside sales team checks and sends.">
+<Step title="Read" who="AI" tone="ai" time="seconds">Inquiry read; customer, PO or order number, lines and the actual question extracted.</Step>
+<Step title="Find" who="AI" tone="ai" time="seconds">Matching open order found in the ERP; ambiguous matches shown, not guessed.</Step>
+<Step title="Collect" who="AI" tone="ai" time="seconds">Confirmed dates, production and picking status, shipments and tracking pulled together; stale dates flagged.</Step>
+<Step title="Check" who="Inside sales" tone="human" time="1 to 2 minutes">Reads the draft, corrects a date if needed, and sends from your normal mailbox.</Step>
+<Step title="Log" who="AI" tone="ai" time="ongoing">Answer and promised dates stored on the order for the next question.</Step>
+</Flow>
+
+## What the off-the-shelf options do
+
+| Option | What it does | When it fits |
+|---|---|---|
+| Automatic order confirmations and shipping notices from your ERP | Sends the confirmed date and the delivery note when they are created | Dates rarely change and customers don't need to ask |
+| A customer portal or EDI connection | Lets large customers look up orders and receive status messages themselves | A few big accounts order through structured channels and will log in |
+| Carrier tracking emails | Tell the customer where the parcel or pallet is once it has left | The question is about transport, not production |
+| A custom layer on your inbox and ERP | Reads free-text questions, finds the order, combines ERP, production and shipping status, drafts the answer for a person to send | Most customers still email, dates move, and your team answers the same questions all day |
+
+Confirmations and portals are worth having, and the pilot will show which customers would use one. But most mid-sized suppliers have dozens or hundreds of customers who will never log in. The custom layer works on the inbox they already write to and reads from the systems you already have.
+
+<Calc title="Napkin math: a metal products manufacturer with 80 staff" caption="All inputs are assumptions for illustration, apart from the staff cost per hour, Eurostat's 2024 figure for German metal products manufacturers with 50 to 249 staff (NACE C25). Replace them with your own numbers." rows={[
+  ["Order status and delivery date inquiries per working day (assumption)", "25"],
+  ["Working days per year", "220"],
+  ["Minutes per inquiry today, reading to sent answer (assumption)", "8"],
+  ["Hours per year on status inquiries", "about 730"],
+  ["Share of that time saved (assumption)", "60 %"],
+  ["Hours back per year", "about 440"],
+  ["Value at €36.70 staff cost per hour (Eurostat), before overheads", "about €16,000 a year"]
+]} result={["What changes", "About a quarter of a full-time job back for quotes and order entry, and customers who get an answer within the hour instead of tomorrow"]} />
+
+The hours are only part of it. A wholesaler at a 5 % operating margin or a manufacturer with a full order book makes money by getting orders in and out, not by answering the same question three times. And customers who get a straight answer about a late delivery are more likely to wait than to order elsewhere next time.
+
+## Where it goes wrong
+
+<Callout title="AI drafts the answer. Your team confirms the date." tone="warning">
+A delivery date you send is a promise. Let the AI collect the facts and write the draft, and keep a person's check on every answer until you know how often the system's data is right.
+</Callout>
+
+**Dates nobody updated.** If confirmed dates in the ERP are routinely stale, the AI will find that quickly, and fixing the habit of updating them is worth more than any automation. The pilot measures how often it happens.
+
+**Status that lives in a spreadsheet.** Many firms plan production in Excel next to the ERP. That file can be read too, but it has to be in a known place and a stable format.
+
+**Customers with more than one open order.** References in emails are messy. The system must show its match and ask when it isn't sure, not pick the most likely order and hope.
+
+**Customer data.** Inquiries contain names, email addresses and order details. Any provider that processes them for you needs a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/), and the data should stay in the EU.
+
+Mid-sized firms are not starting from zero here: 36 % of German companies with 50 to 249 staff used at least one AI technology in 2025, and 23 % of those with 10 to 49 staff ([Eurostat, isoc_eb_ai](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table?lang=en)). Answering status questions is one of the safest places to start, because every answer is checked and every fact comes from your own systems.
+
+## A first project for your order status inbox
+
+This is the engagement I would suggest to the head of sales or customer service, the kaufmännische Leitung or the managing director of a manufacturer or wholesaler with 20 to 250 staff.
+
+<Timeline title="Four-week order status pilot" caption="Scoped and quoted up front after a free first conversation. Your ERP and mailbox stay as they are.">
+<Phase when="Week 1" title="Baseline and access">Two to three hundred past status inquiries and how they were answered, plus read access to open orders, delivery dates, shipments and tracking. I measure how many questions you get, how long answers take and where the time goes.</Phase>
+<Phase when="Week 2" title="Reader and lookup">Inquiry reading and order matching, tested on past emails where we know the right order and answer, so we see the hit rate before anyone relies on it.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">Every new status inquiry also gets a draft answer. Your team uses it or ignores it, and we count minutes, corrections, stale dates found and time to answer.</Phase>
+</Timeline>
+
+At the end you have a working assistant on your real inbox, a measured hit rate on your own orders, a list of where your ERP dates go stale, numbers on time saved and answer speed, and a clear decision: roll it out, or stop. If your ERP can already send what your customers need, I'll tell you that too.
+
+<Checklist title="Before you start" items={[
+  "Count the status and delivery date questions your team gets in a normal week",
+  "Ask your inside sales team how long a typical one takes and which systems they open",
+  "Check how often confirmed delivery dates in the ERP are updated when plans change",
+  "Note where production and picking status really live: ERP, spreadsheet or the shop floor",
+  "List the customers who ask most often, and whether any of them would use a portal"
+]} />
+
+## Questions about AI for order status inquiries
+
+### What is AI for order status inquiries?
+
+It is software that reads incoming questions about orders and delivery dates, finds the matching order in your ERP, collects production, picking and shipping status, and drafts an answer for your team to check and send.
+
+### Do we need a customer portal first?
+
+No. The AI layer works on the email inbox your customers already use and reads from your existing ERP. A portal can come later for the customers who want one.
+
+### What if our ERP dates are often wrong?
+
+That's common, and the pilot will show how often it happens. The system flags lines where the confirmed date looks stale instead of repeating it, so your team checks with production before answering.
+
+### Which ERP systems does it work with?
+
+Any system that can export or expose open orders, delivery dates and shipments, through an interface, a database view or scheduled exports. That covers most ERP packages used by mid-sized manufacturers and wholesalers.
+
+### How long does a first project take?
+
+About four weeks: one to measure the baseline and set up access, one to build reading and lookup, and two running next to your normal process on live inquiries.
+
+## Answer the question before it is asked twice
+
+Your inside sales team knows your customers and your orders. AI won't replace that, but it can take the searching through systems off their desks, so a customer asking about a late delivery gets a straight answer the same hour.
+
+If your team spends its day answering "where is my order?", [tell me roughly how many of these you get a week and which ERP you use](/contact?intent=improve). I'll tell you what a first month could look like. The same inbox carries [incoming orders that still get typed into the ERP](/posts/ai-for-wholesale-order-entry), and on the purchasing side [supplier order confirmations that need checking](/posts/ai-for-manufacturers-supplier-order-confirmations). Once the goods are out, [late payments](/posts/ai-for-b2b-suppliers-late-payments-collections) are the next place time disappears.

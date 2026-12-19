@@ -1,0 +1,147 @@
+---
+id: "ki-lieferterminanfragen-auftragsstatus"
+translationOf: "ai-for-manufacturers-order-status-inquiries"
+title: "Lieferterminanfragen mit KI beantworten: „Wo bleibt meine Bestellung?“"
+authorName: "Josip Ledić"
+date: "2026-12-19"
+tags: ["Industrie", "Großhandel", "Innendienst", "KI für kleine Unternehmen"]
+description: "Wie ein Hersteller oder Großhändler mit 20 bis 250 Beschäftigten mit KI Liefertermin- und Statusanfragen auswertet, Auftrag, Fertigungsstand und Versand im ERP nachschlägt und die Antwort vorbereitet, damit der Innendienst nicht den ganzen Tag denselben Informationen hinterherläuft. Mit Zahlen von Eurostat und Destatis zu Unternehmensgröße, Personalkosten und dem Rekord-Auftragsbestand und einem ersten Projekt über vier Wochen."
+excerpt: "Wie ein Hersteller oder Großhändler mit 20 bis 250 Beschäftigten mit KI Liefertermin- und Statusanfragen auswertet, Auftrag, Fertigungsstand und Versand im ERP nachschlägt und die Antwort vorbereitet, damit der Innendienst nicht den ganzen Tag denselben Informationen hinterherläuft. Mit Zahlen von Eurostat und Destatis zu Unternehmensgröße, Personalkosten und dem Rekord-Auftragsbestand und einem ersten Projekt über vier Wochen."
+---
+
+Lieferterminanfragen mit KI beantworten heißt: Jedes „Wo bleibt unsere Bestellung?“ und jedes „Schaffen Sie es noch bis Freitag?“, das im Postfach von Vertrieb oder Innendienst ankommt, wird automatisch gelesen, dem richtigen Kundenauftrag zugeordnet und aus dem beantwortet, was Ihr ERP schon weiß: bestätigter Liefertermin, Fertigungs- oder Kommissionierstand, Versand und Sendungsnummer. Jemand aus Ihrem Team prüft den Entwurf und schickt ihn ab, statt für jede E-Mail drei Systeme zu öffnen und in die Fertigung zu gehen.
+
+Für einen Hersteller oder Großhändler mit 20 bis 250 Beschäftigten sind diese Anfragen selten schwierig. Sie hören nur nie auf. Jede kostet ein paar Minuten, sie kommen den ganzen Tag, und sie landen bei denselben Leuten, die eigentlich Aufträge erfassen, Angebote schreiben und Kunden zurückrufen sollten.
+
+## Warum es gerade so viele dieser Anfragen gibt
+
+Die deutsche Industrie sitzt auf einem Rekord an offenen Aufträgen. Im Oktober 2026 lag der reale Auftragsbestand im Verarbeitenden Gewerbe 10,8 % über dem Vorjahresmonat, und bei gleichbleibendem Umsatz würde es 8,9 Monate dauern, ihn abzuarbeiten. Bei den Herstellern von Investitionsgütern sind es 12,6 Monate, bei Vorleistungsgütern 4,5 Monate ([Destatis, Pressemitteilung Nr. 441 vom 17. Dezember 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_441_421.html)). Den größten Anteil am Anstieg im Oktober hatte die Herstellung von Metallerzeugnissen mit +4,7 % zum Vormonat. Im Juli war die Reichweite auf 9,0 Monate gestiegen, zum ersten Mal seit Beginn der Zeitreihe 2015 ([Destatis, 17. September 2026](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/09/PD26_327_421.html)).
+
+Lange Auftragsbestände heißen lange Wartezeiten, und wer wartet, fragt nach. Jeder offene Auftrag ist eine künftige Nachfrage nach dem Stand, und jeder verschobene Liefertermin erzeugt ein paar weitere.
+
+<Stats title="Wer diese Anfragen beantwortet und was die Zeit kostet" caption="Eurostat-Strukturstatistik (sbs_sc_ovw, Deutschland, 2024) und die Destatis-Pressemitteilung zum Auftragsbestand im Verarbeitenden Gewerbe vom 17. Dezember 2026.">
+  <Stat value="8,9 Monate" label="reicht der Auftragsbestand im deutschen Verarbeitenden Gewerbe im Oktober 2026 bei gleichbleibendem Umsatz; 12,6 Monate bei Investitionsgütern" source="Destatis" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_441_421.html" />
+  <Stat value="36,70 €" label="Personalkosten je geleisteter Arbeitsstunde bei deutschen Herstellern von Metallerzeugnissen mit 50 bis 249 Beschäftigten im Jahr 2024 (33,02 € bei 20 bis 49 Beschäftigten)" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+  <Stat value="5,1 %" label="Bruttobetriebsrate im deutschen Großhandel 2024: eine schmale Marge, bei der jede Stunde im Innendienst zählt" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de" />
+</Stats>
+
+Am stärksten trifft es den Mittelstand. 2024 gab es in Deutschland 4.731 Hersteller von Metallerzeugnissen mit 20 bis 49 Beschäftigten, die im Schnitt 4,2 Mio. € umsetzten, und 2.541 mit 50 bis 249 Beschäftigten und durchschnittlich 17,7 Mio. € Umsatz. Großhändler sind gemessen am Umsatz größer: 8.590 Unternehmen mit 20 bis 49 Beschäftigten und durchschnittlich 16,1 Mio. €, 4.466 mit 50 bis 249 Beschäftigten und durchschnittlich 64,9 Mio. € ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=de), WZ 25 und 46). Das sind Betriebe mit echten Kunden, echten Terminen und einem Innendienst von drei bis fünfzehn Leuten, der die Fragen beantwortet.
+
+## Wo die Zeit hingeht
+
+**Die Anfrage nennt selten den Auftrag.** Kunden schreiben „unsere Bestellung vom letzten Monat“, nennen ihre eigene Bestellnummer oder leiten einen alten Mailverlauf weiter. Jemand muss herausfinden, welche Ihrer Auftragsnummern gemeint ist, und manchmal, welcher von fünf offenen Aufträgen.
+
+**Die Antwort liegt an mehreren Stellen.** Der bestätigte Termin steht im ERP, der tatsächliche Fertigungsstand in der Werkstatt oder in einer Planungstabelle, der Kommissionierstand im Lager und die Sendungsnummer im Portal des Spediteurs. Viele kleinere Betriebe haben nicht einmal ein System über alle Bereiche hinweg: 2025 nutzten nur 37 % der deutschen Unternehmen mit 10 bis 49 Beschäftigten eine ERP-Software, die Informationen zwischen Unternehmensbereichen teilt, gegenüber 68 % bei 50 bis 249 Beschäftigten ([Eurostat, isoc_eb_iip](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_iip/default/table?lang=de)).
+
+**Der Termin im System ist oft veraltet.** Liefert ein Lieferant zu spät oder fällt eine Maschine aus, wird der bestätigte Termin im ERP nicht immer nachgezogen. Also fragt der Innendienst erst in der Fertigung nach, und der Kunde wartet auch auf diese Antwort.
+
+**Teillieferungen und Rückstände machen es schwerer.** „Wo bleibt die Bestellung?“ heißt oft „wo bleiben die drei Positionen, die nicht gekommen sind?“, und das braucht eine Prüfung Position für Position.
+
+**Jede Antwort wird neu geschrieben.** Dieselbe Information geht in leicht anderen Worten von verschiedenen Leuten hinaus, ohne festzuhalten, was zugesagt wurde.
+
+## Was die KI-Schicht übernimmt
+
+**Liest die Anfrage.** E-Mail-Text, weitergeleiteten Verlauf, angehängte Bestellungen oder Lieferscheine. Sie erkennt Kunde, Bestell- oder Auftragsnummer, die betroffenen Positionen und was der Kunde eigentlich wissen will: einen Termin, eine Sendungsnummer oder ob eine Änderung noch geht.
+
+**Findet den Auftrag.** Sie gleicht die Referenz des Kunden mit den offenen Aufträgen im ERP ab und zeigt, welchen Auftrag sie gewählt hat und warum. Passen mehrere, sagt der Entwurf das.
+
+**Trägt den Stand zusammen.** Bestätigter Liefertermin je Position, Fertigungs- oder Kommissionierstand, gelieferte Mengen, Lieferschein und Sendungsverfolgung. Wirkt ein Termin älter, als es die Planungsdaten erlauben, markiert sie die Position, statt einen Termin zu wiederholen, an den niemand mehr glaubt.
+
+**Bereitet die Antwort vor.** Kurz, im Ton Ihres Hauses und in der Sprache des Kunden, pünktliche und verspätete Positionen klar getrennt. Braucht es eine Entscheidung, etwa eine frühere Lieferung oder eine Teillieferung, geht der Entwurf mit allen Fakten an die zuständige Person.
+
+**Hält fest, was gesagt wurde.** Jede Antwort und jeder zugesagte Termin wird am Auftrag gespeichert, damit die nächste Nachfrage desselben Kunden dort ansetzt, wo die letzte aufgehört hat.
+
+<Flow title="Von der Kundenmail zur versendeten Statusantwort" caption="Die KI liest, sucht und bereitet vor. Ihr Innendienst prüft und versendet.">
+<Step title="Lesen" who="KI" tone="ai" time="Sekunden">Anfrage gelesen; Kunde, Bestell- oder Auftragsnummer, Positionen und die eigentliche Frage erkannt.</Step>
+<Step title="Finden" who="KI" tone="ai" time="Sekunden">Passender offener Auftrag im ERP gefunden; unklare Zuordnungen werden gezeigt, nicht geraten.</Step>
+<Step title="Zusammentragen" who="KI" tone="ai" time="Sekunden">Bestätigte Termine, Fertigungs- und Kommissionierstand, Lieferungen und Sendungsnummern gebündelt; veraltete Termine markiert.</Step>
+<Step title="Prüfen" who="Innendienst" tone="human" time="1 bis 2 Minuten">Liest den Entwurf, korrigiert bei Bedarf einen Termin und versendet aus dem gewohnten Postfach.</Step>
+<Step title="Festhalten" who="KI" tone="ai" time="laufend">Antwort und zugesagte Termine am Auftrag gespeichert, für die nächste Nachfrage.</Step>
+</Flow>
+
+## Was es schon fertig gibt
+
+| Möglichkeit | Was sie leistet | Wann sie passt |
+|---|---|---|
+| Automatische Auftragsbestätigungen und Versandavis aus dem ERP | Verschickt den bestätigten Termin und den Lieferschein, sobald sie entstehen | Termine ändern sich selten und Kunden müssen nicht nachfragen |
+| Kundenportal oder EDI-Anbindung | Große Kunden sehen ihre Aufträge selbst ein und bekommen Statusmeldungen | Einige große Kunden bestellen über strukturierte Kanäle und melden sich auch an |
+| Tracking-Mails des Spediteurs | Zeigen dem Kunden, wo Paket oder Palette ist, sobald sie unterwegs sind | Es geht um den Transport, nicht um die Fertigung |
+| Eine eigene Schicht auf Postfach und ERP | Liest Fragen in freiem Text, findet den Auftrag, bündelt ERP-, Fertigungs- und Versandstand und bereitet die Antwort vor, die ein Mensch versendet | Die meisten Kunden schreiben noch E-Mails, Termine verschieben sich, und Ihr Team beantwortet den ganzen Tag dieselben Fragen |
+
+Auftragsbestätigungen und Portale lohnen sich, und der Pilot zeigt, welche Kunden ein Portal tatsächlich nutzen würden. Die meisten mittelständischen Lieferanten haben aber Dutzende oder Hunderte Kunden, die sich nie irgendwo anmelden. Die eigene Schicht arbeitet auf dem Postfach, an das diese Kunden ohnehin schreiben, und liest aus den Systemen, die Sie schon haben.
+
+<Calc title="Überschlagsrechnung: ein Hersteller von Metallerzeugnissen mit 80 Beschäftigten" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer den Personalkosten je Stunde, dem Eurostat-Wert 2024 für deutsche Hersteller von Metallerzeugnissen mit 50 bis 249 Beschäftigten (WZ 25). Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Status- und Lieferterminanfragen pro Arbeitstag (Annahme)", "25"],
+  ["Arbeitstage pro Jahr", "220"],
+  ["Minuten pro Anfrage heute, vom Lesen bis zur versendeten Antwort (Annahme)", "8"],
+  ["Stunden pro Jahr für Statusanfragen", "rund 730"],
+  ["Davon eingesparter Anteil (Annahme)", "60 %"],
+  ["Zurückgewonnene Stunden pro Jahr", "rund 440"],
+  ["Wert bei 36,70 € Personalkosten je Stunde (Eurostat), ohne Gemeinkosten", "rund 16.000 € pro Jahr"]
+]} result={["Was sich ändert", "Rund eine Viertelstelle zurück für Angebote und Auftragserfassung, und Kunden, die innerhalb einer Stunde eine Antwort bekommen statt am nächsten Tag"]} />
+
+Die Stunden sind nur ein Teil. Ein Großhändler mit 5 % Betriebsmarge oder ein Hersteller mit vollem Auftragsbuch verdient sein Geld damit, Aufträge herein- und hinauszubringen, nicht damit, dieselbe Frage dreimal zu beantworten. Und Kunden, die bei einer verspäteten Lieferung eine klare Auskunft bekommen, warten eher, als beim nächsten Mal woanders zu bestellen.
+
+## Wo es schiefgehen kann
+
+<Callout title="Die KI bereitet die Antwort vor. Ihr Team bestätigt den Termin." tone="warning">
+Ein Liefertermin, den Sie nennen, ist eine Zusage. Lassen Sie die KI die Fakten zusammentragen und den Entwurf schreiben, und lassen Sie jede Antwort von einem Menschen prüfen, bis Sie wissen, wie oft die Daten im System stimmen.
+</Callout>
+
+**Termine, die niemand nachgezogen hat.** Sind die bestätigten Termine im ERP regelmäßig veraltet, merkt die KI das schnell. Die Gewohnheit zu ändern, Termine nachzupflegen, bringt dann mehr als jede Automatisierung. Der Pilot misst, wie oft das vorkommt.
+
+**Fertigungsstand in einer Excel-Tabelle.** Viele Betriebe planen die Fertigung in Excel neben dem ERP. Auch diese Datei lässt sich lesen, sie muss aber an einem festen Ort und in einem stabilen Format liegen.
+
+**Kunden mit mehreren offenen Aufträgen.** Referenzen in E-Mails sind unordentlich. Das System muss seine Zuordnung zeigen und nachfragen, wenn es unsicher ist, statt den wahrscheinlichsten Auftrag zu wählen und zu hoffen.
+
+**Kundendaten.** Anfragen enthalten Namen, E-Mail-Adressen und Auftragsdetails. Jeder Dienstleister, der sie für Sie verarbeitet, braucht einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/), und die Daten sollten in der EU bleiben.
+
+Der Mittelstand fängt dabei nicht bei null an: 36 % der deutschen Unternehmen mit 50 bis 249 Beschäftigten nutzten 2025 mindestens eine KI-Technologie, bei 10 bis 49 Beschäftigten waren es 23 % ([Eurostat, isoc_eb_ai](https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table?lang=de)). Statusanfragen sind einer der sichersten Einstiege, weil jede Antwort geprüft wird und jede Information aus Ihren eigenen Systemen stammt.
+
+## Ein erstes Projekt für Ihr Postfach
+
+Dieses Projekt würde ich der Vertriebs- oder Innendienstleitung, der kaufmännischen Leitung oder der Geschäftsführung eines Herstellers oder Großhändlers mit 20 bis 250 Beschäftigten vorschlagen.
+
+<Timeline title="Pilot Lieferterminanfragen über vier Wochen" caption="Nach einem kostenlosen ersten Gespräch abgegrenzt und vorab angeboten. ERP und Postfach bleiben, wie sie sind.">
+<Phase when="Woche 1" title="Ausgangslage und Zugang">Zwei- bis dreihundert frühere Statusanfragen mit den gegebenen Antworten, dazu Lesezugriff auf offene Aufträge, Liefertermine, Lieferungen und Sendungsverfolgung. Ich messe, wie viele Anfragen kommen, wie lange Antworten dauern und wo die Zeit hingeht.</Phase>
+<Phase when="Woche 2" title="Auswertung und Abfrage">Lesen der Anfragen und Zuordnung zu Aufträgen, getestet an früheren E-Mails, bei denen wir den richtigen Auftrag und die Antwort kennen, damit die Trefferquote feststeht, bevor sich jemand darauf verlässt.</Phase>
+<Phase when="Wochen 3 und 4" title="Parallelbetrieb">Jede neue Statusanfrage bekommt zusätzlich einen Antwortentwurf. Ihr Team nutzt ihn oder nicht, und wir zählen Minuten, Korrekturen, gefundene veraltete Termine und Antwortzeit.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Assistenten auf Ihrem echten Postfach, eine gemessene Trefferquote auf Ihren eigenen Aufträgen, eine Liste, wo Termine im ERP veralten, Zahlen zu Zeitersparnis und Antwortgeschwindigkeit und eine klare Entscheidung: ausrollen oder aufhören. Wenn Ihr ERP Ihren Kunden schon liefern kann, was sie brauchen, sage ich Ihnen das auch.
+
+<Checklist title="Bevor Sie anfangen" items={[
+  "Zählen Sie, wie viele Status- und Lieferterminanfragen in einer normalen Woche ankommen",
+  "Fragen Sie im Innendienst, wie lange eine typische Anfrage dauert und welche Systeme dafür geöffnet werden",
+  "Prüfen Sie, wie oft bestätigte Liefertermine im ERP nachgezogen werden, wenn sich die Planung ändert",
+  "Notieren Sie, wo Fertigungs- und Kommissionierstand wirklich stehen: im ERP, in einer Tabelle oder nur in der Werkstatt",
+  "Listen Sie die Kunden auf, die am häufigsten nachfragen, und ob einer davon ein Portal nutzen würde"
+]} />
+
+## Fragen zu Lieferterminanfragen mit KI
+
+### Was heißt Lieferterminanfragen mit KI beantworten?
+
+Eine Software liest eingehende Fragen zu Aufträgen und Lieferterminen, findet den passenden Auftrag im ERP, trägt Fertigungs-, Kommissionier- und Versandstand zusammen und bereitet eine Antwort vor, die Ihr Team prüft und versendet.
+
+### Brauchen wir zuerst ein Kundenportal?
+
+Nein. Die KI arbeitet auf dem Postfach, an das Ihre Kunden ohnehin schreiben, und liest aus Ihrem bestehenden ERP. Ein Portal kann später für die Kunden folgen, die eines wollen.
+
+### Was ist, wenn die Termine in unserem ERP oft nicht stimmen?
+
+Das ist verbreitet, und der Pilot zeigt, wie oft es vorkommt. Das System markiert Positionen, deren bestätigter Termin veraltet wirkt, statt ihn zu wiederholen, damit Ihr Team vor der Antwort in der Fertigung nachfragt.
+
+### Mit welchen ERP-Systemen funktioniert das?
+
+Mit jedem System, das offene Aufträge, Liefertermine und Lieferungen bereitstellen kann, über eine Schnittstelle, eine Datenbanksicht oder regelmäßige Exporte. Das trifft auf die meisten ERP-Systeme im Mittelstand zu.
+
+### Wie lange dauert ein erstes Projekt?
+
+Rund vier Wochen: eine Woche für Ausgangslage und Zugang, eine für Auswertung und Abfrage, zwei im Parallelbetrieb mit echten Anfragen.
+
+## Antworten, bevor die Frage zweimal kommt
+
+Ihr Innendienst kennt Ihre Kunden und Ihre Aufträge. KI ersetzt das nicht. Sie nimmt aber das Suchen in Systemen vom Schreibtisch, damit ein Kunde, der nach einer verspäteten Lieferung fragt, noch in derselben Stunde eine klare Auskunft bekommt.
+
+Wenn Ihr Team den Tag damit verbringt, „Wo bleibt meine Bestellung?“ zu beantworten, [schreiben Sie mir, wie viele solcher Anfragen Sie ungefähr pro Woche bekommen und welches ERP Sie nutzen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte, schrittweise und mit klaren Regeln für Ihre Daten. Im selben Postfach liegen oft [Bestellungen, die noch von Hand ins ERP getippt werden](/de/posts/ki-grosshandel-auftragserfassung), und im Einkauf [Auftragsbestätigungen von Lieferanten, die geprüft werden müssen](/de/posts/ki-einkauf-auftragsbestaetigungen-pruefen). Ist die Ware draußen, verschwindet die nächste Zeit im [Forderungsmanagement](/de/posts/ki-forderungsmanagement-mahnwesen-zahlungsabgleich).
