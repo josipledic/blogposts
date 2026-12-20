@@ -1,0 +1,154 @@
+---
+id: "ai-for-supplier-invoice-processing"
+title: "AI for Supplier Invoice Processing: Matching, Coding and Approval After the E-Invoice Mandate"
+authorName: "Josip Ledić"
+date: "2026-12-20"
+tags: ["Accounting", "Manufacturing", "Wholesale", "AI for small business"]
+description: "How a company with 20 to 250 staff can use AI to check incoming supplier invoices against purchase orders and goods receipts, propose the account and cost centre, and route exceptions for approval, so accounting stops typing and chasing. With the German e-invoice deadlines from January 2027, official figures on what the format change saves, Eurostat data on how suppliers still invoice, and a four-week first project."
+excerpt: "How a company with 20 to 250 staff can use AI to check incoming supplier invoices against purchase orders and goods receipts, propose the account and cost centre, and route exceptions for approval, so accounting stops typing and chasing. With the German e-invoice deadlines from January 2027, official figures on what the format change saves, Eurostat data on how suppliers still invoice, and a four-week first project."
+---
+
+AI for supplier invoice processing means that every incoming invoice, whether it arrives as an XRechnung, a ZUGFeRD PDF, a plain PDF or on paper, is read automatically, matched to the purchase order and the goods receipt, given a proposed account, cost centre and tax code, and either passed straight to posting or sent to the right person with the exact difference highlighted. Accounting checks exceptions instead of typing and chasing every invoice.
+
+The e-invoice mandate makes this more urgent, not less. A structured invoice removes the typing. It does not tell you whether you ordered the goods, whether they arrived, whether the price is the one you agreed, or who has to sign off.
+
+## What the e-invoice deadline changes, and what it doesn't
+
+Since 1 January 2025, every German business has had to be able to receive e-invoices from other German businesses. The obligation to send them is phased in. Invoices for supplies made in 2026 can still go out on paper or as plain PDF until 31 December 2026. For supplies in 2027, that stays allowed only for suppliers with prior-year turnover of €800,000 or less, or for invoices sent by EDI; from 2028 the exceptions end ([§ 27 (38) UStG](https://www.gesetze-im-internet.de/ustg_1980/__27.html), [§ 14 UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html)). So from next month, a growing share of what lands in your inbox will be structured data, mixed with PDFs and paper from smaller suppliers for at least another year.
+
+The government's own estimate of what this saves is modest. The draft law put the number of affected B2B invoices at about 1.18 billion a year, with a saving of 15 seconds of staff time and €1 of material costs per invoice, about €1.36 billion a year in total. The Normenkontrollrat, which reviews these estimates, criticised that the figures were not derived and that the one-off cost of switching was left out ([Bundestag Drucksache 20/8628](https://dserver.bundestag.de/btd/20/086/2008628.pdf), pages 243 and 244).
+
+Fifteen seconds is about how long it takes to type an invoice header. It is not how long it takes to process an invoice. The checking, matching, coding and approving stay where they were.
+
+<Stats title="What the format change does and doesn't cover" caption="Bundestag Drucksache 20/8628 (Normenkontrollrat statement on the Wachstumschancengesetz), Eurostat isoc_e_ecis (2023) and Destatis press release 148 of 29 April 2026.">
+  <Stat value="15 seconds" label="staff time the draft law expected the e-invoice to save per B2B invoice, plus €1 of material costs" source="Bundestag" href="https://dserver.bundestag.de/btd/20/086/2008628.pdf" />
+  <Stat value="23 %" label="of German companies with 10 to 249 staff sent e-invoices suitable for automated processing in 2023; 90 % still sent paper invoices" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_e_ecis/default/table?lang=en" />
+  <Stat value="€45.00" label="average labour cost per hour worked at German businesses in 2025" source="Destatis" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" />
+</Stats>
+
+Germany starts from further back than most of Europe. In 2023, 23 % of German companies with 10 to 249 staff sent e-invoices that a computer could process, against 38 % across the EU, and 90 % still sent paper invoices, against 70 % in the EU. Among companies with 50 to 249 staff it was 36 % against 44 % ([Eurostat, isoc_e_ecis](https://ec.europa.eu/eurostat/databrowser/view/isoc_e_ecis/default/table?lang=en)). Those are your suppliers. The mix in your inbox will stay messy for a while.
+
+## Where the time goes in accounts payable
+
+**Finding the order.** The supplier quotes your PO number, or an old one, or none. Someone searches the ERP or asks purchasing which order this belongs to.
+
+**Checking against the goods receipt.** Did all ten pallets arrive, or eight? Was the partial delivery already invoiced? Is the goods receipt even booked yet, or is the delivery note still on someone's desk in the warehouse?
+
+**Checking prices and terms.** The invoice says €14.20, the order said €13.90. Freight was supposed to be included. The early payment discount is missing. Every one of these is a phone call or an email.
+
+**Invoices without an order.** Services, maintenance, software, travel, utilities. Nobody ordered them through the ERP, so someone has to work out the account, the cost centre and who is allowed to approve.
+
+**Approval chasing.** The invoice sits in the inbox of a site manager or department head who is out for a week. The discount period runs out, then the payment term.
+
+**Duplicates and changed bank details.** The same invoice arrives by email and by post, or a reminder comes in as if it were a new invoice. A supplier's bank details suddenly change in an email that looks right. These are the expensive mistakes.
+
+## What the AI layer does
+
+**Reads every format.** Structured XRechnung and ZUGFeRD data is taken as it is. PDFs, scans and photos are read for the same fields: supplier, invoice number, dates, lines, quantities, prices, tax and bank details. Every value keeps a link to where it came from.
+
+**Finds the order and the receipt.** It matches the invoice to open purchase orders and goods receipts in your ERP, line by line where it can, and says plainly when it can't find a match or when several fit.
+
+**Checks within your tolerances.** Quantity against received, price against ordered, terms and discount against the supplier's master data, bank details against the last known account. Within your tolerance the invoice is ready to post; outside it, the draft shows the exact difference.
+
+**Proposes the coding for invoices without an order.** Account, cost centre, tax code and approver, based on how you coded the same supplier and the same kind of service before. A person confirms.
+
+**Routes and reminds.** Exceptions go to the person who can answer, purchasing for price differences, the warehouse for missing receipts, the budget owner for unordered services, with a reminder before the discount date.
+
+**Flags the risky ones.** Possible duplicates and changed bank details are stopped and shown to a person, never paid automatically.
+
+<Flow title="From incoming invoice to approved posting" caption="AI reads, matches and proposes. Accounting and the budget owners decide.">
+<Step title="Read" who="AI" tone="ai" time="seconds">E-invoice data taken over, PDFs and scans read; every field linked to its source.</Step>
+<Step title="Match" who="AI" tone="ai" time="seconds">Purchase order and goods receipt found line by line; open questions named, not guessed.</Step>
+<Step title="Check" who="AI" tone="ai" time="seconds">Quantity, price, terms, discount and bank details compared within your tolerances; duplicates flagged.</Step>
+<Step title="Decide" who="Accounting or budget owner" tone="human" time="under a minute per exception">Clean invoices confirmed in a batch; exceptions answered by the person who knows.</Step>
+<Step title="Post" who="AI" tone="ai" time="seconds">Posting proposal handed to your ERP or accounting system with the approval trail attached.</Step>
+</Flow>
+
+## What the off-the-shelf options do
+
+| Option | What it does | When it fits |
+|---|---|---|
+| Your ERP or accounting software's e-invoice import | Reads XRechnung and ZUGFeRD data into a posting proposal | Most invoices are structured and simple, few have orders behind them |
+| An invoice capture and approval tool | Scans PDFs, routes invoices through an approval workflow, exports to accounting | Volumes are high and standard, and you can adapt your process to the tool |
+| Your tax adviser's digital document exchange | Collects invoices and receipts for bookkeeping | The tax adviser does your bookkeeping and order matching is not the problem |
+| A custom layer on your inbox and ERP | Reads every format, matches against your own orders and receipts, applies your tolerances and approval rules, explains every exception | Purchasing and goods receipts live in your ERP, invoices come in mixed formats, and the time goes into matching and chasing |
+
+The standard tools are a good fit for many firms, and the pilot will tell you if yours is one of them. Where they struggle is the mid-sized company whose orders, receipts and approval rules sit in an ERP the tool doesn't fully know, and whose exceptions are the real work.
+
+<Calc title="Napkin math: a wholesaler or manufacturer with 80 staff" caption="All inputs are assumptions for illustration, apart from the labour cost per hour, the Destatis average for German businesses in 2025. Replace them with your own numbers." rows={[
+  ["Supplier invoices per month (assumption)", "600"],
+  ["Minutes per invoice today, from arrival to approved posting (assumption)", "7"],
+  ["Hours per year on supplier invoices", "about 840"],
+  ["Share of that time saved (assumption)", "60 %"],
+  ["Hours back per year", "about 500"],
+  ["Value at €45.00 labour cost per hour (Destatis)", "about €22,700 a year"],
+  ["Purchases on terms with 2 % early payment discount (assumption)", "€3 million a year"],
+  ["Share of those discounts missed today because approval is late (assumption)", "20 %"],
+  ["Discounts recovered if approvals arrive in time", "up to €12,000 a year"]
+]} result={["What changes", "A third of a full-time job back in accounting, discounts taken instead of lost, and a month-end close that doesn't wait for missing approvals"]} />
+
+The discount line is often the bigger one. Missing a 2 % discount for paying 20 days early costs far more than any overdraft, and it happens because invoices wait in someone's inbox, not because there's no money.
+
+## Where it goes wrong
+
+<Callout title="AI proposes. People approve payments." tone="warning">
+Let the system read, match and explain. Keep a person's approval on every payment, and never let a changed bank detail through without a call to a number you already had.
+</Callout>
+
+**Goods receipts that are booked late.** If the warehouse books receipts days after delivery, matching fails for reasons that have nothing to do with the invoice. The pilot shows how often this happens, and fixing it helps everyone.
+
+**Messy supplier master data.** Duplicate suppliers, old bank details and missing payment terms make every check weaker. Part of the first project is a list of what to clean up.
+
+**Tolerances nobody wrote down.** Most teams accept small differences by feel. Those rules need to be agreed and written down before a system can apply them.
+
+**Archiving.** The original invoice, for an e-invoice the structured file, still has to be kept for the statutory period. Whatever reads it adds data next to it and must never replace it. Check with your tax adviser how your archive handles this.
+
+**Supplier and personal data.** Invoices contain names, bank details and sometimes personal data. Any provider that processes them for you needs a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/), and the data should stay in the EU.
+
+## A first project for your supplier invoices
+
+This is the engagement I would suggest to the head of accounting, the kaufmännische Leitung or the managing director of a company with 20 to 250 staff that buys from many suppliers.
+
+<Timeline title="Four-week supplier invoice pilot" caption="Scoped and quoted up front after a free first conversation. Your ERP and accounting system stay as they are.">
+<Phase when="Week 1" title="Baseline and access">Two to three months of supplier invoices with how they were posted, plus read access to purchase orders, goods receipts and supplier master data. I measure volumes, formats, minutes per invoice, exception types and missed discounts.</Phase>
+<Phase when="Week 2" title="Reader and matching">Reading for every format and matching against orders and receipts, tested on past invoices where we know the right result, so we see the hit rate before anyone relies on it.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">Every new invoice also gets a match result and a posting proposal. Your team uses it or ignores it, and we count minutes, corrections, exceptions caught and discounts taken.</Phase>
+</Timeline>
+
+At the end you have a working assistant on your real invoices, a measured match rate on your own orders, a list of where receipts and master data cause exceptions, numbers on time saved and discounts recovered, and a clear decision: roll it out, buy a standard tool, or stop. If your ERP's own e-invoice import already covers it, I'll tell you that too.
+
+<Checklist title="Before you start" items={[
+  "Count supplier invoices per month, and roughly how many arrive as e-invoice, PDF and paper",
+  "Ask accounting how long a typical invoice takes and where it gets stuck",
+  "Check how many invoices have a purchase order behind them",
+  "Find out how many early payment discounts you missed last year",
+  "Note who approves invoices without an order, and how long that usually takes"
+]} />
+
+## Questions about AI for supplier invoice processing
+
+### What is AI for supplier invoice processing?
+
+It is software that reads incoming supplier invoices in any format, matches them to purchase orders and goods receipts, proposes the account, cost centre and tax code, and routes exceptions to the right person for approval, so accounting checks instead of types.
+
+### Doesn't the e-invoice make this unnecessary?
+
+No. An e-invoice saves the typing, which the draft law valued at 15 seconds per invoice. Matching it to the order and receipt, checking prices and terms, coding invoices without an order and getting approvals still take the time.
+
+### When do German suppliers have to send e-invoices?
+
+German businesses have had to be able to receive e-invoices since 1 January 2025. Paper and plain PDF invoices remain allowed for supplies made in 2026. For supplies in 2027 they remain allowed only for suppliers with prior-year turnover of up to €800,000 or for EDI; from 2028 the e-invoice is required for B2B invoices between German businesses, apart from exceptions such as small invoices up to €250 ([§ 33 UStDV](https://www.gesetze-im-internet.de/ustdv_1980/__33.html)).
+
+### Which systems does it work with?
+
+Any ERP or accounting system that can expose purchase orders, goods receipts and supplier data, through an interface, a database view or scheduled exports, and accept a posting proposal or an import file. That covers most systems used by mid-sized companies.
+
+### How long does a first project take?
+
+About four weeks: one to measure the baseline and set up access, one to build reading and matching, and two running next to your normal process on live invoices.
+
+## Let accounting check, not type
+
+Your accounting team knows your suppliers and your rules. AI doesn't replace that, but it takes the searching, typing and chasing off their desks, so invoices are approved in time to take the discount.
+
+If your team still types or chases supplier invoices, [tell me roughly how many you get a month and which ERP you use](/contact?intent=improve). I'll tell you what a first month could look like. Earlier in the same chain sit [supplier order confirmations that need checking](/posts/ai-for-manufacturers-supplier-order-confirmations) and [supplier price lists that change every quarter](/posts/ai-for-wholesalers-supplier-price-list-updates). On the other side of the ledger, [late customer payments](/posts/ai-for-b2b-suppliers-late-payments-collections) are where the next hours go.

@@ -1,0 +1,155 @@
+---
+id: "ki-eingangsrechnungen-pruefen-e-rechnung"
+translationOf: "ai-for-supplier-invoice-processing"
+title: "Eingangsrechnungen mit KI prüfen: Abgleich, Kontierung und Freigabe nach der E-Rechnungspflicht"
+authorName: "Josip Ledić"
+date: "2026-12-20"
+tags: ["Rechnungswesen", "Industrie", "Großhandel", "KI für kleine Unternehmen"]
+description: "Wie ein Unternehmen mit 20 bis 250 Beschäftigten mit KI Eingangsrechnungen gegen Bestellung und Wareneingang prüft, Konto und Kostenstelle vorschlägt und Abweichungen zur Freigabe weiterleitet, damit die Buchhaltung nicht mehr abtippt und hinterhertelefoniert. Mit den Fristen der E-Rechnung ab Januar 2027, der amtlichen Schätzung, was das neue Format spart, Eurostat-Zahlen dazu, wie Lieferanten heute noch abrechnen, und einem ersten Projekt über vier Wochen."
+excerpt: "Wie ein Unternehmen mit 20 bis 250 Beschäftigten mit KI Eingangsrechnungen gegen Bestellung und Wareneingang prüft, Konto und Kostenstelle vorschlägt und Abweichungen zur Freigabe weiterleitet, damit die Buchhaltung nicht mehr abtippt und hinterhertelefoniert. Mit den Fristen der E-Rechnung ab Januar 2027, der amtlichen Schätzung, was das neue Format spart, Eurostat-Zahlen dazu, wie Lieferanten heute noch abrechnen, und einem ersten Projekt über vier Wochen."
+---
+
+Eingangsrechnungen mit KI prüfen heißt: Jede Lieferantenrechnung, ob als XRechnung, ZUGFeRD, einfaches PDF oder auf Papier, wird automatisch gelesen, der Bestellung und dem Wareneingang zugeordnet, mit einem Vorschlag für Konto, Kostenstelle und Steuerschlüssel versehen und dann entweder zur Buchung durchgereicht oder mit der genauen Abweichung an die richtige Person weitergegeben. Die Buchhaltung klärt nur noch die Ausnahmen, statt jede Rechnung abzutippen und jeder Freigabe hinterherzulaufen.
+
+Die E-Rechnungspflicht macht das dringlicher, nicht überflüssig. Eine strukturierte Rechnung erspart das Abtippen. Sie sagt Ihnen aber nicht, ob die Ware bestellt wurde, ob sie angekommen ist, ob der Preis stimmt und wer freigeben muss.
+
+## Was sich mit der E-Rechnung ändert und was nicht
+
+Seit dem 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen anderer inländischer Unternehmen empfangen können. Die Pflicht zum Versand kommt schrittweise. Rechnungen über Umsätze aus 2026 dürfen bis zum 31. Dezember 2026 noch auf Papier oder als einfaches PDF verschickt werden. Für Umsätze aus 2027 gilt das nur noch für Rechnungssteller mit einem Vorjahresumsatz bis 800.000 Euro oder für Rechnungen per EDI; ab 2028 enden die Übergangsregeln ([§ 27 Abs. 38 UStG](https://www.gesetze-im-internet.de/ustg_1980/__27.html), [§ 14 UStG](https://www.gesetze-im-internet.de/ustg_1980/__14.html)). Ab nächsten Monat wird also ein wachsender Teil Ihrer Eingangsrechnungen strukturierte Daten sein, gemischt mit PDFs und Papier von kleineren Lieferanten, mindestens noch ein Jahr lang.
+
+Die amtliche Schätzung, was das spart, ist bescheiden. Der Gesetzentwurf zum Wachstumschancengesetz ging von rund 1,18 Milliarden betroffenen B2B-Rechnungen im Jahr aus, mit einer Ersparnis von 15 Sekunden Arbeitszeit und einem Euro Sachkosten je Rechnung, zusammen rund 1,36 Milliarden Euro im Jahr. Der Normenkontrollrat bemängelte, dass die Zahlen nicht hergeleitet und der einmalige Umstellungsaufwand nicht dargestellt war ([Bundestag, Drucksache 20/8628](https://dserver.bundestag.de/btd/20/086/2008628.pdf), Seiten 243 und 244).
+
+15 Sekunden reichen, um einen Rechnungskopf abzutippen. Für die Bearbeitung einer Rechnung reichen sie nicht. Abgleich, Kontierung und Freigabe bleiben, wo sie waren.
+
+<Stats title="Was das neue Format abdeckt und was nicht" caption="Bundestag Drucksache 20/8628 (Stellungnahme des Normenkontrollrats zum Wachstumschancengesetz), Eurostat isoc_e_ecis (2023) und Destatis Pressemitteilung Nr. 148 vom 29. April 2026.">
+  <Stat value="15 Sekunden" label="Arbeitszeit, die der Gesetzentwurf je B2B-Rechnung durch die E-Rechnung einsparen wollte, dazu ein Euro Sachkosten" source="Bundestag" href="https://dserver.bundestag.de/btd/20/086/2008628.pdf" />
+  <Stat value="23 %" label="der deutschen Unternehmen mit 10 bis 249 Beschäftigten verschickten 2023 maschinell verarbeitbare E-Rechnungen; 90 % verschickten noch Papierrechnungen" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_e_ecis/default/table?lang=de" />
+  <Stat value="45,00 €" label="kostete eine geleistete Arbeitsstunde in deutschen Unternehmen 2025 im Durchschnitt" source="Destatis" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" />
+</Stats>
+
+Deutschland startet dabei weiter hinten als der Großteil Europas. 2023 verschickten 23 % der deutschen Unternehmen mit 10 bis 249 Beschäftigten E-Rechnungen, die sich maschinell verarbeiten lassen, im EU-Schnitt waren es 38 %. Papierrechnungen verschickten 90 %, in der EU 70 %. Bei Unternehmen mit 50 bis 249 Beschäftigten lag der Anteil maschinell verarbeitbarer E-Rechnungen bei 36 % gegenüber 44 % ([Eurostat, isoc_e_ecis](https://ec.europa.eu/eurostat/databrowser/view/isoc_e_ecis/default/table?lang=de)). Das sind Ihre Lieferanten. Der Posteingang bleibt noch eine Weile gemischt.
+
+## Wo in der Kreditorenbuchhaltung die Zeit verloren geht
+
+**Die Bestellung finden.** Der Lieferant nennt Ihre Bestellnummer, eine alte oder gar keine. Jemand sucht im ERP oder fragt im Einkauf nach, zu welchem Vorgang die Rechnung gehört.
+
+**Den Wareneingang prüfen.** Kamen alle zehn Paletten oder nur acht? Wurde die Teillieferung schon berechnet? Ist der Wareneingang überhaupt gebucht, oder liegt der Lieferschein noch im Lager?
+
+**Preise und Konditionen prüfen.** Auf der Rechnung stehen 14,20 €, bestellt war zu 13,90 €. Fracht sollte inklusive sein. Das Skonto fehlt. Jeder dieser Punkte ist ein Anruf oder eine E-Mail.
+
+**Rechnungen ohne Bestellung.** Dienstleistungen, Wartung, Software, Reisen, Energie. Niemand hat sie über das ERP bestellt, also muss jemand Konto, Kostenstelle und Freigabeberechtigten herausfinden.
+
+**Freigaben nachhalten.** Die Rechnung liegt bei einer Niederlassungsleitung oder Abteilungsleitung, die eine Woche nicht da ist. Erst läuft die Skontofrist ab, dann das Zahlungsziel.
+
+**Dubletten und geänderte Bankverbindungen.** Dieselbe Rechnung kommt per E-Mail und per Post, oder eine Mahnung wird wie eine neue Rechnung erfasst. Die Bankverbindung eines Lieferanten ändert sich plötzlich, per E-Mail, die echt aussieht. Das sind die teuren Fehler.
+
+## Was die KI-Schicht übernimmt
+
+**Liest jedes Format.** Strukturierte Daten aus XRechnung und ZUGFeRD werden direkt übernommen. PDFs, Scans und Fotos werden nach denselben Feldern ausgelesen: Lieferant, Rechnungsnummer, Daten, Positionen, Mengen, Preise, Steuer und Bankverbindung. Jeder Wert bleibt mit seiner Fundstelle verknüpft.
+
+**Findet Bestellung und Wareneingang.** Sie ordnet die Rechnung offenen Bestellungen und Wareneingängen im ERP zu, wo möglich Position für Position, und sagt klar, wenn sie nichts findet oder mehrere Vorgänge passen.
+
+**Prüft in Ihren Toleranzen.** Menge gegen Wareneingang, Preis gegen Bestellung, Konditionen und Skonto gegen die Lieferantenstammdaten, Bankverbindung gegen die zuletzt bekannte. Innerhalb Ihrer Toleranz ist die Rechnung buchungsreif; außerhalb zeigt der Vorschlag die genaue Abweichung.
+
+**Schlägt die Kontierung für Rechnungen ohne Bestellung vor.** Konto, Kostenstelle, Steuerschlüssel und Freigabe, auf Grundlage dessen, wie Sie denselben Lieferanten und dieselbe Art Leistung bisher gebucht haben. Ein Mensch bestätigt.
+
+**Leitet weiter und erinnert.** Abweichungen gehen an die Person, die sie klären kann: Preisabweichungen an den Einkauf, fehlende Wareneingänge ans Lager, Rechnungen ohne Bestellung an die Budgetverantwortlichen, mit Erinnerung vor Ablauf der Skontofrist.
+
+**Hält die riskanten zurück.** Mögliche Dubletten und geänderte Bankverbindungen werden angehalten und einem Menschen gezeigt, nie automatisch bezahlt.
+
+<Flow title="Vom Rechnungseingang zur freigegebenen Buchung" caption="KI liest, gleicht ab und schlägt vor. Buchhaltung und Budgetverantwortliche entscheiden.">
+<Step title="Lesen" who="KI" tone="ai" time="Sekunden">E-Rechnungsdaten übernommen, PDFs und Scans ausgelesen; jedes Feld mit Fundstelle.</Step>
+<Step title="Zuordnen" who="KI" tone="ai" time="Sekunden">Bestellung und Wareneingang Position für Position gefunden; offene Fragen benannt, nicht geraten.</Step>
+<Step title="Prüfen" who="KI" tone="ai" time="Sekunden">Menge, Preis, Konditionen, Skonto und Bankverbindung in Ihren Toleranzen verglichen; Dubletten markiert.</Step>
+<Step title="Entscheiden" who="Buchhaltung oder Budgetverantwortliche" tone="human" time="unter einer Minute je Abweichung">Saubere Rechnungen gesammelt bestätigt; Abweichungen von der Person geklärt, die es weiß.</Step>
+<Step title="Buchen" who="KI" tone="ai" time="Sekunden">Buchungsvorschlag mit Freigabeprotokoll an ERP oder Finanzbuchhaltung übergeben.</Step>
+</Flow>
+
+## Was Standardlösungen leisten
+
+| Lösung | Was sie macht | Wann sie passt |
+|---|---|---|
+| E-Rechnungsimport Ihres ERP oder Ihrer Buchhaltungssoftware | Liest XRechnung und ZUGFeRD in einen Buchungsvorschlag ein | Die meisten Rechnungen sind strukturiert und einfach, wenige haben eine Bestellung dahinter |
+| Ein Werkzeug für Rechnungserfassung und Freigabe | Liest PDFs aus, steuert einen Freigabeprozess, exportiert an die Buchhaltung | Hohe, gleichförmige Mengen, und Sie können Ihren Ablauf an das Werkzeug anpassen |
+| Der digitale Belegaustausch Ihrer Steuerkanzlei | Sammelt Rechnungen und Belege für die Buchführung | Die Kanzlei bucht für Sie, und der Abgleich mit Bestellungen ist nicht das Problem |
+| Eine eigene Schicht auf Postfach und ERP | Liest jedes Format, gleicht gegen Ihre Bestellungen und Wareneingänge ab, wendet Ihre Toleranzen und Freigaberegeln an und begründet jede Abweichung | Einkauf und Wareneingang laufen im ERP, Rechnungen kommen gemischt, und die Zeit geht in Abgleich und Nachfassen |
+
+Die Standardlösungen passen für viele Unternehmen, und das Pilotprojekt zeigt, ob Ihres dazugehört. Schwierig wird es beim mittelständischen Betrieb, dessen Bestellungen, Wareneingänge und Freigaberegeln in einem ERP liegen, das das Werkzeug nicht vollständig kennt, und bei dem die Abweichungen die eigentliche Arbeit sind.
+
+<Calc title="Überschlag: ein Großhändler oder Hersteller mit 80 Beschäftigten" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer den Arbeitskosten je Stunde, dem Destatis-Durchschnitt für deutsche Unternehmen 2025. Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Eingangsrechnungen pro Monat (Annahme)", "600"],
+  ["Minuten je Rechnung heute, vom Eingang bis zur freigegebenen Buchung (Annahme)", "7"],
+  ["Stunden pro Jahr für Eingangsrechnungen", "rund 840"],
+  ["Davon eingespart (Annahme)", "60 %"],
+  ["Gewonnene Stunden pro Jahr", "rund 500"],
+  ["Wert bei 45,00 € Arbeitskosten je Stunde (Destatis)", "rund 22.700 € pro Jahr"],
+  ["Einkaufsvolumen mit 2 % Skonto (Annahme)", "3 Mio. € pro Jahr"],
+  ["Davon heute verpasstes Skonto, weil die Freigabe zu spät kommt (Annahme)", "20 %"],
+  ["Zurückgewonnenes Skonto bei rechtzeitiger Freigabe", "bis zu 12.000 € pro Jahr"]
+]} result={["Was sich ändert", "Ein Drittel einer Vollzeitstelle in der Buchhaltung wieder frei, Skonto gezogen statt verschenkt und ein Monatsabschluss, der nicht auf fehlende Freigaben wartet"]} />
+
+Das Skonto ist oft der größere Posten. Wer 2 % Skonto für 20 Tage frühere Zahlung liegen lässt, zahlt deutlich mehr als jeder Kontokorrentkredit kostet. Und es passiert, weil Rechnungen in einem Postfach liegen, nicht weil das Geld fehlt.
+
+## Wo es schiefgehen kann
+
+<Callout title="Die KI schlägt vor. Zahlungen geben Menschen frei." tone="warning">
+Lassen Sie das System lesen, abgleichen und begründen. Behalten Sie die Freigabe jeder Zahlung bei einem Menschen, und lassen Sie keine geänderte Bankverbindung durch, ohne unter einer Nummer zurückzurufen, die Sie schon vorher hatten.
+</Callout>
+
+**Spät gebuchte Wareneingänge.** Bucht das Lager Wareneingänge erst Tage nach der Lieferung, scheitert der Abgleich aus Gründen, die mit der Rechnung nichts zu tun haben. Das Pilotprojekt zeigt, wie oft das vorkommt, und die Lösung hilft allen.
+
+**Unsaubere Lieferantenstammdaten.** Doppelte Lieferanten, alte Bankverbindungen und fehlende Zahlungsbedingungen schwächen jede Prüfung. Zum ersten Projekt gehört eine Liste, was bereinigt werden sollte.
+
+**Toleranzen, die nirgends stehen.** Die meisten Teams akzeptieren kleine Abweichungen nach Gefühl. Diese Regeln müssen vereinbart und aufgeschrieben werden, bevor ein System sie anwenden kann.
+
+**Archivierung.** Die Originalrechnung, bei einer E-Rechnung die strukturierte Datei, muss weiter über die gesetzliche Frist aufbewahrt werden. Was sie ausliest, ergänzt Daten daneben und ersetzt sie nie. Klären Sie mit Ihrer Steuerberatung, wie Ihr Archiv das handhabt.
+
+**Lieferanten- und personenbezogene Daten.** Rechnungen enthalten Namen, Bankverbindungen und mitunter personenbezogene Daten. Jeder Anbieter, der sie für Sie verarbeitet, braucht einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/), und die Daten sollten in der EU bleiben.
+
+## Ein erstes Projekt für Ihre Eingangsrechnungen
+
+Dieses Vorgehen schlage ich der Leitung Rechnungswesen, der kaufmännischen Leitung oder der Geschäftsführung eines Unternehmens mit 20 bis 250 Beschäftigten vor, das bei vielen Lieferanten einkauft.
+
+<Timeline title="Pilotprojekt Eingangsrechnungen über vier Wochen" caption="Nach einem kostenlosen Erstgespräch vorab festgelegt und angeboten. Ihr ERP und Ihre Finanzbuchhaltung bleiben, wie sie sind.">
+<Phase when="Woche 1" title="Ausgangslage und Zugang">Eingangsrechnungen aus zwei bis drei Monaten mit ihrer Buchung, dazu Lesezugriff auf Bestellungen, Wareneingänge und Lieferantenstammdaten. Ich messe Mengen, Formate, Minuten je Rechnung, Arten von Abweichungen und verpasstes Skonto.</Phase>
+<Phase when="Woche 2" title="Auslesen und Abgleich">Auslesen aller Formate und Abgleich mit Bestellungen und Wareneingängen, getestet an vergangenen Rechnungen mit bekanntem Ergebnis, damit die Trefferquote feststeht, bevor sich jemand darauf verlässt.</Phase>
+<Phase when="Wochen 3 und 4" title="Parallelbetrieb">Jede neue Rechnung bekommt zusätzlich ein Abgleichergebnis und einen Buchungsvorschlag. Ihr Team nutzt ihn oder nicht, und wir zählen Minuten, Korrekturen, gefundene Abweichungen und gezogenes Skonto.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Assistenten auf Ihren echten Rechnungen, eine gemessene Trefferquote auf Ihren eigenen Bestellungen, eine Liste, wo Wareneingänge und Stammdaten Abweichungen verursachen, Zahlen zu gesparter Zeit und zurückgewonnenem Skonto und eine klare Entscheidung: ausrollen, ein Standardwerkzeug kaufen oder aufhören. Wenn der E-Rechnungsimport Ihres ERP das bereits abdeckt, sage ich Ihnen das auch.
+
+<Checklist title="Bevor Sie anfangen" items={[
+  "Zählen Sie die Eingangsrechnungen pro Monat und schätzen Sie, wie viele als E-Rechnung, PDF und auf Papier kommen",
+  "Fragen Sie die Buchhaltung, wie lange eine typische Rechnung dauert und wo sie hängen bleibt",
+  "Prüfen Sie, wie viele Rechnungen eine Bestellung im ERP haben",
+  "Ermitteln Sie, wie viel Skonto im letzten Jahr verfallen ist",
+  "Notieren Sie, wer Rechnungen ohne Bestellung freigibt und wie lange das meist dauert"
+]} />
+
+## Fragen zum Prüfen von Eingangsrechnungen mit KI
+
+### Was heißt Eingangsrechnungen mit KI prüfen?
+
+Eine Software liest Lieferantenrechnungen in jedem Format, ordnet sie Bestellungen und Wareneingängen zu, schlägt Konto, Kostenstelle und Steuerschlüssel vor und leitet Abweichungen zur Freigabe an die richtige Person weiter. Die Buchhaltung prüft, statt zu tippen.
+
+### Macht die E-Rechnung das nicht überflüssig?
+
+Nein. Die E-Rechnung erspart das Abtippen, das der Gesetzentwurf mit 15 Sekunden je Rechnung bewertet hat. Abgleich mit Bestellung und Wareneingang, Prüfung von Preisen und Konditionen, Kontierung von Rechnungen ohne Bestellung und Freigaben kosten weiter die Zeit.
+
+### Ab wann müssen Lieferanten E-Rechnungen schicken?
+
+Empfangen können müssen Unternehmen E-Rechnungen seit dem 1. Januar 2025. Für Umsätze aus 2026 sind Papier und einfache PDFs noch erlaubt. Für Umsätze aus 2027 nur noch bei Rechnungsstellern mit höchstens 800.000 Euro Vorjahresumsatz oder per EDI; ab 2028 ist die E-Rechnung zwischen inländischen Unternehmen Pflicht, mit Ausnahmen etwa für Kleinbetragsrechnungen bis 250 Euro ([§ 33 UStDV](https://www.gesetze-im-internet.de/ustdv_1980/__33.html)).
+
+### Mit welchen Systemen funktioniert das?
+
+Mit jedem ERP oder jeder Finanzbuchhaltung, die Bestellungen, Wareneingänge und Lieferantendaten über eine Schnittstelle, eine Datenbanksicht oder regelmäßige Exporte bereitstellt und einen Buchungsvorschlag oder eine Importdatei annimmt. Das gilt für die meisten Systeme im Mittelstand.
+
+### Wie lange dauert ein erstes Projekt?
+
+Rund vier Wochen: eine für Ausgangslage und Zugang, eine für Auslesen und Abgleich und zwei im Parallelbetrieb mit echten Rechnungen.
+
+## Die Buchhaltung prüft, statt zu tippen
+
+Ihre Buchhaltung kennt Ihre Lieferanten und Ihre Regeln. KI ersetzt das nicht. Sie nimmt aber das Suchen, Abtippen und Nachfassen vom Schreibtisch, damit Rechnungen rechtzeitig freigegeben werden, um das Skonto zu ziehen.
+
+Wenn Ihr Team Eingangsrechnungen noch abtippt oder Freigaben hinterherläuft, [schreiben Sie mir, wie viele Rechnungen Sie ungefähr im Monat bekommen und welches ERP Sie nutzen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte, schrittweise und mit klaren Regeln für Ihre Daten. Früher in derselben Kette liegen [Auftragsbestätigungen von Lieferanten, die geprüft werden müssen](/de/posts/ki-einkauf-auftragsbestaetigungen-pruefen), und [Lieferanten-Preislisten, die sich jedes Quartal ändern](/de/posts/ki-grosshandel-lieferanten-preislisten). Auf der anderen Seite der Bilanz geht die nächste Zeit ins [Forderungsmanagement](/de/posts/ki-forderungsmanagement-mahnwesen-zahlungsabgleich).
