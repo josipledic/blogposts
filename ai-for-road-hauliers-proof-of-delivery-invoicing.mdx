@@ -1,0 +1,151 @@
+---
+id: "ai-for-road-hauliers-proof-of-delivery-invoicing"
+title: "AI for Proof of Delivery in Road Haulage: Invoice Every Load the Day It Is Delivered"
+authorName: "Josip Ledić"
+date: "2026-12-22"
+tags: ["Logistics", "Finance", "Operations", "AI for small business"]
+description: "How a road haulier with 20 to 250 staff can use AI to read signed delivery notes and CMR copies from drivers' photos, check them against the order, catch damage remarks and waiting times, and prepare the invoice the same day. With the legal rules on freight payment, delivery reservations and waiting time, Eurostat figures on the companies doing this work, and a four-week first project."
+excerpt: "How a road haulier with 20 to 250 staff can use AI to read signed delivery notes and CMR copies from drivers' photos, check them against the order, catch damage remarks and waiting times, and prepare the invoice the same day."
+---
+
+AI for proof of delivery in road haulage means that every signed delivery note, CMR copy and driver photo is read as soon as it arrives, matched to the right order and tour, checked for signature, stamp, quantities and remarks, and turned into a ready invoice with waiting time and extra stops already on it. Someone in the office checks the exceptions. Nobody spends the morning sorting crumpled paperwork from the cab or typing reference numbers into the transport management system.
+
+For a haulier, that is not an admin detail. Freight is earned at delivery, but it is paid when the customer accepts an invoice with a valid proof of delivery attached. Every day in between is your money sitting in a driver's door pocket.
+
+## Delivery is when you get paid, on paper
+
+Under German law, freight is payable on delivery of the goods ([§ 420 (1) HGB](https://www.gesetze-im-internet.de/hgb/__420.html)). In practice, shippers and forwarders pay against an invoice with the signed delivery document, and many won't pay at all without it. So the speed of your billing is the speed of your proof of delivery paperwork.
+
+The same documents decide disputes. On an international CMR consignment note, the note is prima facie evidence of the contract and of the goods' condition when the carrier took them over ([CMR Art. 9](https://www.legislation.gov.uk/ukpga/1965/37/schedule)). If the consignee accepts the goods without reservations, that counts as evidence that they arrived as described. Visible damage has to be noted at delivery; hidden damage has to be reported in writing within seven days, Sundays and public holidays excepted, and a claim for delay needs a written reservation within 21 days ([CMR Art. 30](https://www.legislation.gov.uk/ukpga/1965/37/schedule)). German domestic freight law sets the same seven and 21 day periods ([§ 438 HGB](https://www.gesetze-im-internet.de/hgb/__438.html)).
+
+That makes every remark on a delivery note matter. "2 pallets damaged", "1 carton short" or a scribbled note next to the signature is the start of a claim, and if nobody in your office reads it the day it arrives, you find out when the customer short-pays the invoice.
+
+Then there is waiting time. If your truck waits beyond the loading or unloading time because of an agreement or for reasons outside your sphere, you are entitled to reasonable payment for it ([§ 412 (3) HGB](https://www.gesetze-im-internet.de/hgb/__412.html)). Most contracts set a free period and an hourly rate. But waiting time is only paid if it is on the invoice, and it is only on the invoice if someone took the arrival and departure times from the delivery note or the telematics and added it.
+
+<Stats title="Who does this work" caption="Eurostat sbs_sc_ovw (Germany, 2024, freight transport by road and removal services, NACE H49.4) and isoc_eb_ain2 (Germany, 2025, companies with 10 or more staff). Turnover is the average per company in the size class.">
+  <Stat value="3,457" label="German road freight and removal companies with 20 to 49 staff in 2024, averaging €3.7 million turnover each" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="1,339" label="more with 50 to 249 staff, averaging €12.5 million turnover each" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+  <Stat value="12.2 %" label="of German transport and storage companies used AI in 2025, less than half the 26.0 % across all sectors" source="Eurostat" href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en" />
+</Stats>
+
+These are the hauliers with 20 to 150 trucks that move goods for manufacturers, wholesalers, retailers and forwarders every day. Their margins are thin and their office teams are small, which is exactly why a few days of billing delay and a few unbilled waiting hours a week show up on the bottom line. And as the AI figure shows, most of them haven't started.
+
+## Where the time goes today
+
+**Collecting the paper.** Drivers hand in delivery notes at the end of the tour or the week, or photograph them with whatever app or messenger the company uses. Some are missing, some are blurred, some are in the wrong truck's folder.
+
+**Matching it to the order.** The delivery note carries the customer's reference, not yours. Someone has to find the right order and tour in the transport management system, often for multi-drop tours with ten or more stops.
+
+**Checking it.** Is it signed and stamped? Do the pallet and carton counts match? Is there a damage or shortage remark? Were pallets exchanged, and how many?
+
+**Finding the extras.** Waiting time, an extra stop, a failed delivery attempt, a tail lift that was ordered on the day. These sit on the delivery note, in the driver's message or in the telematics, and rarely all in one place.
+
+**Writing the invoice.** Order data, the agreed rate, the diesel surcharge, the extras, and the delivery note scanned and attached in the format each customer wants, or uploaded to their portal.
+
+**Chasing the gaps.** Every missing or unreadable delivery note blocks an invoice. Every remark that nobody saw becomes a short payment weeks later.
+
+## What the AI layer does
+
+**Reads every document.** Photos and scans of delivery notes, CMR copies and pallet receipts are read for the same facts: references, consignee, date and time, quantities, signature, stamp and handwritten remarks. Every value keeps a link to the image it came from.
+
+**Matches it to the order and tour.** It finds the order in your transport management system from the customer reference, the consignee and the date, and says plainly when two orders could fit or none does.
+
+**Flags what needs a person.** Missing signature, a count that doesn't match, a damage or shortage remark, pallets not exchanged. These go to a short exception list for the office the same day, while the driver still remembers the delivery and the seven day period is still running.
+
+**Finds billable extras.** It compares arrival and departure times from the delivery note or telematics with the free waiting time in the customer's contract, and spots extra stops or services. Each one becomes a proposed invoice line with its evidence attached.
+
+**Prepares the invoice.** Order, rate, surcharges, proposed extras and the matched delivery document go into a draft invoice in your system, for someone to approve and send.
+
+<Flow title="From driver's photo to approved invoice" caption="AI reads, matches and drafts. Your office decides what is billed and what is disputed.">
+<Step title="Capture" who="Driver" tone="human" time="seconds">Photo of the signed delivery note or CMR copy, sent from the cab at the delivery point.</Step>
+<Step title="Read" who="AI" tone="ai" time="minutes">References, counts, signature, stamp, remarks and times read; unreadable photos sent back to the driver at once.</Step>
+<Step title="Match and check" who="AI" tone="ai" time="minutes">Order and tour found, counts compared, remarks and waiting time flagged with evidence.</Step>
+<Step title="Approve" who="Office" tone="human" time="minutes">Exceptions reviewed, extras accepted or dropped, invoice released with the delivery document attached.</Step>
+</Flow>
+
+## What the off-the-shelf options do
+
+| Option | What it does | When it fits |
+|---|---|---|
+| Driver app or telematics with photo capture | Gets a picture of the signed delivery note to the office quickly | You still have to read, match and check every picture yourself |
+| Your transport management system's scan module | Files scanned documents against orders, sometimes with barcode matching | Your customers' documents carry your barcode, which most don't |
+| Electronic consignment note (e-CMR) | Signs and shares the consignment note digitally | Your customers and their receivers take part, which in a mixed customer base many won't for years |
+| A custom layer on your photos, TMS and invoicing | Reads any delivery document, matches it, flags remarks and waiting time, drafts the invoice with evidence | Mixed customers and formats, paper still common, and billing that waits for someone to sort documents |
+
+Paper will not disappear soon. The EU's electronic freight information rules oblige authorities to accept freight information from certified platforms only from [9 July 2027](https://transport.ec.europa.eu/news-events/news/towards-paperless-freight-transport-eu-takes-step-forward-efti-regulation-implementation-2025-01-09_en), and companies may keep using paper documents. Reading paper well is a lasting need, not a stopgap.
+
+<Calc title="Napkin math: a haulier with 35 trucks" caption="All inputs are assumptions for illustration, apart from the staff cost per hour, the Eurostat 2024 employee benefits expense per hour worked for German road freight companies (all sizes). Replace them with your own numbers." rows={[
+  ["Deliveries per month (assumption: 35 trucks, 2 drops a day, 21 days)", "about 1,470"],
+  ["Office minutes per delivery note today: sorting, matching, checking, attaching (assumption)", "4"],
+  ["Office hours per year on delivery paperwork", "about 1,180"],
+  ["Share of that time saved (assumption)", "50 %"],
+  ["Value at €27.73 per hour (Eurostat, H49.4)", "about €16,000 a year"],
+  ["Waiting time recovered: 3 % of deliveries with €40 billable waiting that goes unbilled today (assumption)", "about €21,000 a year"],
+  ["Invoices sent 5 days earlier on €5 million turnover (assumption)", "about €68,000 less tied up in receivables"]
+]} result={["What changes", "Half the delivery note work off the office's desk, waiting time billed instead of written off, and cash in about five days sooner"]} />
+
+The time saving pays for the project. The unbilled waiting time and the cash that arrives a week earlier are what a haulier with a few per cent margin actually feels.
+
+## Where it goes wrong
+
+<Callout title="AI reads and drafts. People decide what gets billed and what gets disputed." tone="warning">
+Never let a system send an invoice, add a charge or answer a damage claim on its own. Every extra on an invoice needs evidence a person has looked at, or it will cost you a customer.
+</Callout>
+
+**Bad photos.** A blurred photo taken at night in a cab is useless. The fix is instant feedback: the driver gets a message within a minute if the photo can't be read, while they are still at the ramp.
+
+**Handwriting.** Remarks are scrawled, in several languages, sometimes on the back. The system should flag "there is a handwritten remark" even when it can't read it, so a person looks.
+
+**Billing waiting time the customer doesn't accept.** Waiting time is only billable as far as your contract and § 412 HGB allow. Put the free period and rate for each customer into the rules, attach the evidence, and let the dispatcher drop anything that would cost more goodwill than it brings in.
+
+**Matching against messy references.** Customers reuse references or send several orders on one note. The pilot shows how often that happens and which customers cause it.
+
+**Personal data.** Delivery notes carry names and signatures of receivers and drivers. Any provider that processes them for you needs a data processing agreement under [Article 28 GDPR](https://gdpr-info.eu/art-28-gdpr/), and the data should stay in the EU.
+
+## A first project for your delivery notes
+
+This is the engagement I would suggest to the managing director, the head of dispatch or the head of finance of a haulier with 20 to 250 staff whose office still sorts, checks and attaches delivery notes by hand before invoicing.
+
+<Timeline title="Four-week proof of delivery pilot" caption="Scoped and quoted up front after a free first conversation. Your transport management system and invoicing stay as they are.">
+<Phase when="Week 1" title="Baseline and access">300 to 500 delivery notes from the last two months with their orders and invoices, plus read access to orders, tours and, if you have it, telematics times. I measure how long the paperwork takes today, how many days pass from delivery to invoice, and how much waiting time was noted but not billed.</Phase>
+<Phase when="Week 2" title="Reader and matching">Reading, matching to order and tour, and checks for signature, counts and remarks, tested on past delivery notes where we know the answer, so we see the hit rate before anyone relies on it.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it alongside">Every new delivery note is also read, matched and checked, with a draft invoice and proposed extras. Your office uses it or ignores it, and we count minutes, corrections, days to invoice and extras found.</Phase>
+</Timeline>
+
+At the end you have a working reader on your real delivery notes, a measured hit rate, a figure for unbilled waiting time from your own data, and a clear decision: roll it out, get more from the systems you already have, or stop.
+
+<Checklist title="Before you start" items={[
+  "Count delivery notes per month and how many customers want them attached to the invoice",
+  "Measure the average days from delivery to invoice for last month",
+  "Pull 50 delivery notes and count how many show waiting time, damage or shortage remarks",
+  "Check which customer contracts set a free waiting period and an hourly rate",
+  "Find out how drivers send documents today: paper, photos, an app or a messenger"
+]} />
+
+## Questions about AI for proof of delivery in road haulage
+
+### What is AI for proof of delivery processing?
+
+It is software that reads signed delivery notes, CMR copies and drivers' photos, matches them to the order and tour in your transport management system, flags missing signatures, wrong counts, damage remarks and waiting time, and prepares the invoice with the document attached, so the office checks exceptions instead of sorting paper.
+
+### When is freight payable in Germany?
+
+Under § 420 (1) HGB, freight is payable on delivery of the goods. In practice, most customers pay against an invoice that has a signed proof of delivery attached, so the faster the document is checked, the faster you are paid.
+
+### How long does the consignee have to report damage?
+
+Under CMR Art. 30 and § 438 HGB, visible loss or damage has to be noted at delivery, hidden damage reported in writing within seven days, and delay within 21 days. Without that, the delivery counts as evidence that the goods arrived in good order.
+
+### Can we bill waiting time at the ramp?
+
+Under § 412 (3) HGB, a carrier who waits beyond the loading or unloading time, by agreement or for reasons outside its own sphere, is entitled to reasonable payment. Most contracts set a free period and a rate. You can only bill it if the times are documented and someone puts them on the invoice.
+
+### Do we need e-CMR first?
+
+No. Electronic consignment notes help where all parties use them, but most small and mid-sized hauliers deal with paper and photos for years to come. Reading those well is the faster win.
+
+## Bill every load while it is still fresh
+
+Your drivers deliver the goods, your dispatchers know the customers, and your office knows which delivery notes cause trouble. AI doesn't replace any of them. It takes the sorting, typing and checking off the desk, so every load is billed within a day, with the waiting time on it and the remarks seen in time.
+
+If your office still sorts delivery notes before it can invoice, [tell me roughly how many deliveries you run a month and which transport management system you use](/contact?intent=improve). I'll tell you what a first month could look like. The same reading helps hauliers with [drivers' hours follow-up](/posts/ai-for-haulage-companies-tachograph-infringements), forwarders with [freight quote requests](/posts/ai-for-freight-forwarders-quote-requests), warehouses with [client billing](/posts/ai-for-3pl-warehouses-client-billing) and every supplier with [late payments and collections](/posts/ai-for-b2b-suppliers-late-payments-collections), the step after the invoice.
