@@ -1,0 +1,160 @@
+---
+id: "ki-reisekostenabrechnung-automatisieren"
+translationOf: "ai-for-travel-expense-reports"
+title: "Reisekostenabrechnung mit KI: Belege, Verpflegungspauschalen und Reiserichtlinie prüfen, ohne jede Reise abzutippen"
+authorName: "Josip Ledić"
+date: "2026-12-25"
+tags: ["Rechnungswesen", "Vertrieb", "Service", "KI für kleine Unternehmen"]
+description: "Wie ein Unternehmen mit 50 bis 250 Beschäftigten und Mitarbeitenden im Außendienst mit KI Reisebelege liest, Verpflegungspauschalen samt Mahlzeitenkürzung berechnet, die Reiserichtlinie prüft und der Buchhaltung eine fertige Reisekostenabrechnung übergibt. Mit Prüfzahlen des Sächsischen Rechnungshofs zum Bearbeitungsaufwand, der VDR-Geschäftsreiseanalyse, den Pauschalen 2026 und einem ersten Projekt über vier Wochen."
+excerpt: "Wie ein Unternehmen mit 50 bis 250 Beschäftigten und Mitarbeitenden im Außendienst mit KI Reisebelege liest, Verpflegungspauschalen samt Mahlzeitenkürzung berechnet, die Reiserichtlinie prüft und der Buchhaltung eine fertige Reisekostenabrechnung übergibt."
+---
+
+Reisekostenabrechnung mit KI heißt: Kommt eine Mitarbeiterin von der Dienstreise zurück, liest ein System Hotelrechnung, Bahnticket, Taxiquittung und Tankbeleg, setzt daraus die Reise zusammen, berechnet die Verpflegungspauschalen mit den richtigen Kürzungen für gestellte Mahlzeiten, prüft alles gegen Ihre Reiserichtlinie und legt der Buchhaltung eine fertige Abrechnung vor, bei der jeder Betrag mit seinem Beleg verknüpft ist. Die Reisende bestätigt in zwei Minuten, statt am Sonntagabend eine Tabelle auszufüllen. Die Buchhaltung prüft die Ausnahmen, statt jede Reise nachzurechnen.
+
+Das betrifft jedes Unternehmen, dessen Vertrieb, Kundendienst, Projektleitung oder Montage jede Woche unterwegs ist. Das Geld für die Reisen selbst ist meist gut angelegt. Verschwendet wird es bei der Abrechnung.
+
+## Was die Abrechnung einer Dienstreise wirklich kostet
+
+Aus Unternehmen gibt es dazu kaum belastbare Zahlen, weil fast niemand den Aufwand misst. Die besten öffentlichen Zahlen stammen aus einer Prüfung der Verwaltung, denn dort hat der Rechnungshof gemessen.
+
+Der Sächsische Rechnungshof hat untersucht, wie die sächsische Staatsverwaltung im Jahr 2017 rund 166.300 Reisekostenanträge abgerechnet hat. Die durchschnittliche Bearbeitungszeit lag zwischen 31 Minuten je Fall in Stellen mit mehr als 5.000 Fällen im Jahr und 56 Minuten in kleinen Stellen. Im Landesdurchschnitt fielen für 100 Euro ausgezahlte Reisekosten rund 27 Euro Bearbeitungsaufwand an. Fast drei Viertel der Abrechnungsstellen gaben Medienbrüche an, 28 Stellen nutzten gar keine IT ([Sächsischer Rechnungshof, Jahresbericht 2020, Beitrag 6](https://www.rechnungshof.sachsen.de/JB2020-06.pdf)).
+
+Eine Landesverwaltung ist kein mittelständischer Maschinenbauer, und das Reisekostenrecht im öffentlichen Dienst ist strenger. Die Arbeitsschritte sind aber dieselben: Belege prüfen, Pauschalen berechnen, Regeln anwenden, fehlende Angaben nachfragen, buchen. Und die Zahl erfasst nur die Bearbeitung, nicht die Zeit, die die Reisenden selbst mit Belegen und Formular verbringen.
+
+<Stats title="Dienstreisen und ihr Abrechnungsaufwand" caption="Sächsischer Rechnungshof, Jahresbericht 2020 (Anträge aus 2017); VDR-Geschäftsreiseanalyse 2025 (Reisen 2024, Statista-Modellierung für Unternehmen ab 10 Beschäftigten); Destatis-Pressemitteilung 148 vom 29. April 2026.">
+  <Stat value="31 bis 56 Min." label="durchschnittliche Bearbeitungszeit je Reisekostenantrag in der sächsischen Staatsverwaltung, je nach Größe der Stelle" source="Sächsischer Rechnungshof" href="https://www.rechnungshof.sachsen.de/JB2020-06.pdf" />
+  <Stat value="83,7 Mio." label="Geschäftsreisen von Unternehmen mit 10 bis 500 Beschäftigten im Jahr 2024, für 36,5 Mrd. Euro" source="VDR" href="https://www.vdr-service.de/fileadmin/themen/geschaeftsreiseanalyse/VDR-Geschaeftsreiseanalyse-2025.pdf" />
+  <Stat value="45,00 €" label="durchschnittliche Arbeitskosten je geleisteter Stunde in deutschen Unternehmen 2025" source="Destatis" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" />
+</Stats>
+
+Die Menge ist groß. Deutsche Unternehmen haben 2024 rund 107,1 Millionen Geschäftsreisen unternommen, im Schnitt für 439 Euro. Auf Unternehmen mit 10 bis 500 Beschäftigten entfielen 83,7 Millionen davon und 36,5 der insgesamt 47,2 Milliarden Euro. Von den kleineren Unternehmen, die im Travel Management schon KI einsetzen, nutzen sie nur 22 % für die Reisekostenabrechnung, bei Unternehmen mit mehr als 500 Beschäftigten sind es 48 %. 42 % der kleineren Unternehmen nennen die Reisekostenabrechnung als Bereich, in dem sie sich KI wünschen ([VDR-Geschäftsreiseanalyse 2025](https://www.vdr-service.de/fileadmin/themen/geschaeftsreiseanalyse/VDR-Geschaeftsreiseanalyse-2025.pdf)).
+
+## Warum eine einfache Reise eine halbe Stunde kostet
+
+**Belege an fünf Stellen.** Die Hotelrechnung liegt im Postfach der Reisenden, das Bahnticket in einer App, die Taxiquittung in der Jackentasche, das Parkticket im Auto. Manche lauten auf den Namen der Mitarbeiterin, manche auf die Firma, manche auf niemanden.
+
+**Pauschalen, die von Stunden und Mahlzeiten abhängen.** Für eine eintägige Reise mit mehr als acht Stunden Abwesenheit gibt es 14 Euro, für einen vollen Tag 28 Euro, für An- und Abreisetag einer mehrtägigen Reise mit Übernachtung jeweils 14 Euro. Stellt der Arbeitgeber eine Mahlzeit, auch ein von ihm gebuchtes Hotelfrühstück, wird die Pauschale um 20 % der vollen Tagespauschale für das Frühstück und um 40 % für Mittag- oder Abendessen gekürzt. Nach drei Monaten an derselben Tätigkeitsstätte entfällt die Pauschale ([§ 9 Abs. 4a EStG](https://www.gesetze-im-internet.de/estg/__9.html)). Jemand muss also auf der Hotelrechnung nachsehen, ob das Frühstück dabei war.
+
+**Auslandspauschalen, die sich jedes Jahr ändern.** Im Ausland gelten je Land und für einige Städte eigene Beträge, die das Bundesfinanzministerium jeden Dezember neu bekannt gibt. Für 2026 sind es für Paris 58 Euro am vollen Tag und 39 Euro am An- und Abreisetag, für London 66 und 44 Euro, für Österreich 50 und 33 Euro. Welcher Betrag an einem Reisetag gilt, richtet sich nach dem Ort, den die Reisende vor 24 Uhr Ortszeit erreicht ([BMF-Schreiben vom 5. Dezember 2025](https://www.ihk-muenchen.de/ihk/documents/Recht-Steuern/Steuerrecht/Einkommensteuer/2025-12-05-steuerliche-behandlung-reisekosten-2026.pdf)).
+
+**Kilometer und Reiserichtlinie.** Fahrten mit dem eigenen Pkw können steuerfrei mit bis zu 0,30 Euro je Kilometer erstattet werden ([§ 9 Abs. 1 Nr. 4a EStG](https://www.gesetze-im-internet.de/estg/__9.html) mit [§ 5 BRKG](https://www.gesetze-im-internet.de/brkg_2005/__5.html)). Dazu kommen Ihre eigenen Regeln: Bahnklasse, Hotelobergrenzen, wer welchen Mietwagen nehmen darf, welche Bewirtung eine Teilnehmerliste braucht.
+
+**Umsatzsteuer auf den Belegen.** Für den Vorsteuerabzug trennt eine Hotelrechnung die Übernachtung zu 7 % vom Frühstück und anderen Leistungen zu 19 % ([§ 12 Abs. 2 Nr. 11 UStG](https://www.gesetze-im-internet.de/ustg_1980/__12.html)). Belege bis 250 Euro gelten als Kleinbetragsrechnungen mit weniger Pflichtangaben ([§ 33 UStDV](https://www.gesetze-im-internet.de/ustdv_1980/__33.html)). Die Buchhaltung braucht die Aufteilung richtig.
+
+**Das Hin und Her.** „War das Frühstück dabei?“ „Wer war beim Abendessen?“ „Wo ist der Parkbeleg?“ Jede Frage ist eine E-Mail, eine Verzögerung und eine Abrechnung, die zum Monatsabschluss noch offen ist.
+
+## Ein Rechenbeispiel: drei Tage Paris
+
+Ein Vertriebsingenieur fliegt am Montag von München nach Paris, arbeitet am Dienstag beim Kunden und fliegt am Mittwoch zurück. Die Firma hat das Hotel mit Frühstück gebucht. Am Dienstagabend lädt die Firma den Kunden zum Essen ein, der Ingenieur isst mit.
+
+| Tag | Pauschale (Paris, 2026) | Kürzungen | Verpflegungspauschale |
+|---|---|---|---|
+| Montag, Anreise | 39 € | keine, an diesem Tag kein Frühstück | 39,00 € |
+| Dienstag, voller Tag | 58 € | Frühstück 11,60 €, Abendessen 23,20 € | 23,20 € |
+| Mittwoch, Abreise | 39 € | Frühstück 11,60 € | 27,40 € |
+| **Steuerfreie Pauschale gesamt** | | | **89,60 €** |
+
+Gekürzt wird um 20 % und 40 % der vollen Tagespauschale von 58 Euro, nicht der Pauschale des jeweiligen Tages. Ohne das Abendessen mit dem Kunden wären es 112,80 Euro. Wird das Abendessen bei jeder Reise übersehen, sind die steuerfreien Beträge bei jeder Reise falsch, und für die zu wenig einbehaltene Lohnsteuer haftet der Arbeitgeber ([§ 42d EStG](https://www.gesetze-im-internet.de/estg/__42d.html)). Genau solche Regeln wendet ein System bei jeder Reise gleich an, sofern es an den Belegen erkennt, dass das Frühstück auf der Hotelrechnung stand und das Abendessen über die Firmenkarte lief.
+
+## Was die KI übernimmt
+
+**Belege sammeln und lesen.** Fotos, PDFs aus dem Postfach, E-Rechnungen, Kartenumsätze. Gelesen werden Anbieter, Datum, Uhrzeit, Betrag, Steuersätze und Leistung, und jedes Feld bleibt mit dem Original verknüpft.
+
+**Die Reise zusammensetzen.** Aus Bahnticket, Hoteldaten und Kalendereintrag ergeben sich Abfahrt, Rückkehr, Reiseziele und welcher Tag wo verbracht wurde. Gefragt wird die Reisende nur nach dem, was sich nicht erkennen lässt.
+
+**Pauschalen berechnen.** Inlands- und Auslandspauschalen des richtigen Jahres, die 24-Uhr-Regel für Reisetage, Kürzungen nach dem, was Hotelrechnung und Kartenumsatz zeigen, und Kilometer nach der Strecke.
+
+**Die Reiserichtlinie prüfen.** Hotel über der Obergrenze, erste Klasse ohne Genehmigung, Bewirtung ohne Teilnehmerliste, Beleg auf fremden Namen. Jeder Verstoß wird mit der verletzten Regel markiert, nicht stillschweigend abgelehnt.
+
+**Der Buchhaltung einen Buchungsvorschlag übergeben.** Konten, Kostenstellen, Steueraufteilung und Erstattungsbetrag, fertig für Finanzbuchhaltung oder Lohnabrechnung, mit den Belegen im Anhang.
+
+<Flow title="Von den Belegen zur freigegebenen Reisekostenabrechnung" caption="Die KI liest, rechnet und prüft. Die Reisenden bestätigen, die Buchhaltung gibt frei.">
+<Step title="Sammeln" who="KI" tone="ai" time="laufend">Fotos, E-Mails, E-Rechnungen und Kartenumsätze je Reise gesammelt; jedes Feld mit seinem Beleg verknüpft.</Step>
+<Step title="Reise zusammensetzen" who="KI" tone="ai" time="Sekunden">Zeiten, Orte und Tage aus Ticket, Hotel und Kalender ermittelt; Lücken als kurze Fragen formuliert.</Step>
+<Step title="Rechnen und prüfen" who="KI" tone="ai" time="Sekunden">Pauschalen, Mahlzeitenkürzung, Kilometer und Steueraufteilung; Verstöße gegen die Reiserichtlinie mit Regel markiert.</Step>
+<Step title="Bestätigen" who="Reisende" tone="human" time="etwa zwei Minuten">Offene Fragen beantworten, Abrechnung bestätigen.</Step>
+<Step title="Freigeben und buchen" who="Buchhaltung" tone="human" time="unter einer Minute bei sauberen Abrechnungen">Saubere Abrechnungen gesammelt freigegeben, Ausnahmen geprüft, Buchungsvorschlag exportiert.</Step>
+</Flow>
+
+## Fertiges Tool oder eigene Lösung?
+
+| Möglichkeit | Was sie leistet | Wann sie passt |
+|---|---|---|
+| Tabellenvorlage mit festen Pauschalen | Berechnet Pauschalen aus Zeiten, die die Reisenden eintragen | Wenige Reisen, wenige Länder, eine Person in der Buchhaltung, die die Regeln kennt |
+| Reisekosten-App | Belegerfassung, Pauschalentabellen, Freigabe, Export an die Buchhaltung | Ihr Ablauf ist nah am Standard und Sie können ihn an die App anpassen |
+| Firmenkreditkarten mit Belegabgleich | Ordnet Kartenumsätze automatisch den Belegen zu | Der Großteil der Ausgaben läuft über Firmenkarten |
+| Eigene Schicht auf Ihren Systemen | Liest Belege, wo immer sie ankommen, wendet Ihre Richtlinie und Ausnahmen an, schreibt in Finanzbuchhaltung, Lohn oder ERP | Ihre Richtlinie hat viele Sonderfälle, Reisen hängen an Projekten oder Serviceaufträgen, oder Sie wollen nicht jedem Mitarbeitenden eine weitere App geben |
+
+Für viele Unternehmen ist eine fertige Reisekosten-App die richtige Antwort, und das sage ich auch, wenn es so ist. Eine eigene Lösung lohnt sich dort, wo das Reisen zur Arbeit selbst gehört: Servicetechniker, deren Fahrten zu einem Serviceauftrag gehören, Projektleute, deren Kosten auf ein Kundenprojekt laufen, oder ein Vertrieb, dessen Kundenessen im CRM landen sollen. Dort steckt die Arbeit in der Verknüpfung mit allem anderen, nicht im Einscannen eines Belegs.
+
+<Calc title="Überschlag: ein Unternehmen mit 120 Beschäftigten, davon 30 regelmäßig auf Reisen" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer den Arbeitskosten je Stunde, dem Destatis-Durchschnitt für deutsche Unternehmen 2025. Der Sächsische Rechnungshof hat 31 bis 56 Minuten Bearbeitungszeit je Antrag gemessen. Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Reisekostenabrechnungen pro Monat (Annahme)", "90"],
+  ["Minuten der Reisenden je Abrechnung heute (Annahme)", "25"],
+  ["Minuten der Buchhaltung je Abrechnung heute, mit Rückfragen (Annahme)", "25"],
+  ["Stunden pro Jahr für Reisekostenabrechnungen", "etwa 900"],
+  ["Anteil der Zeit, der wegfällt (Annahme)", "60 %"],
+  ["Gewonnene Stunden pro Jahr", "etwa 540"],
+  ["Wert bei 45,00 € Arbeitskosten je Stunde (Destatis)", "etwa 24.300 € im Jahr"]
+]} result={["Was sich ändert", "Vertrieb und Kundendienst verbringen ihre Zeit beim Kunden, die Buchhaltung schließt den Monat ohne Belegsuche ab, und die Pauschalen werden bei jeder Reise gleich berechnet"]} />
+
+## Wo es schiefgehen kann
+
+<Callout title="Die KI rechnet. Menschen geben Erstattungen frei." tone="warning">
+Lassen Sie das System lesen, rechnen und markieren. Jede Erstattung gibt ein Mensch frei, und vor der ersten Auszahlung bestätigt Ihre Steuerberatung die Regeln.
+</Callout>
+
+**Ungeschriebene Regeln.** Die meisten Reiserichtlinien haben ungeschriebene Teile: Die Reisen der Geschäftsführung werden nie hinterfragt, Bewirtungen ab einem bestimmten Betrag brauchen eine Begründung. Diese Regeln müssen aufgeschrieben werden, bevor ein System sie anwenden kann, und schon dieser Schritt klärt oft alte Streitfragen.
+
+**Belege, die nicht zeigen, was enthalten war.** Manche Hotelrechnungen weisen das Frühstück getrennt aus, andere fassen es in einer „Business-Pauschale“ zusammen. Das System soll markieren, was es nicht erkennen kann, statt zu raten.
+
+**Aufbewahrung.** Buchungsbelege sind acht Jahre aufzubewahren ([§ 147 Abs. 3 AO](https://dejure.org/gesetze/AO/147.html)). Was die Belege liest, ergänzt Daten neben dem Original und ersetzt es nie. Ab 2027 kommen mehr Hotel- und Lieferantenrechnungen über 250 Euro als E-Rechnung, und aufbewahrt wird die Originaldatei.
+
+**Daten der Mitarbeitenden.** Reisekostenabrechnungen zeigen, wer wann wo war. Nutzen Sie die Daten für die Abrechnung, nicht zur Überwachung, sagen Sie den Mitarbeitenden offen, was das System tut, und binden Sie einen Betriebsrat früh ein. Jeder Dienstleister, der die Daten für Sie verarbeitet, braucht einen Auftragsverarbeitungsvertrag nach [Art. 28 DSGVO](https://dsgvo-gesetz.de/art-28-dsgvo/), und die Daten sollten in der EU bleiben.
+
+## Ein erstes Projekt für Ihre Reisekosten
+
+Dieses Vorgehen würde ich der Leitung Finanzen, der kaufmännischen Leitung oder der Geschäftsführung eines Unternehmens mit 50 bis 250 Beschäftigten vorschlagen, in dem Vertrieb, Kundendienst oder Projektleute jede Woche unterwegs sind.
+
+<Timeline title="Pilot Reisekostenabrechnung über vier Wochen" caption="Nach einem kostenlosen Erstgespräch vorab abgegrenzt und angeboten. Finanzbuchhaltung und Lohnabrechnung bleiben, wie sie sind.">
+<Phase when="Woche 1" title="Ausgangslage und Regeln">Drei Monate vergangener Reisekostenabrechnungen mit Belegen, Ihre Reiserichtlinie und der Weg in Buchhaltung und Lohn. Ich messe Abrechnungen pro Monat, Minuten je Abrechnung, Rückfragen je Abrechnung und die häufigsten Korrekturen und schreibe mit Ihnen die ungeschriebenen Regeln auf.</Phase>
+<Phase when="Woche 2" title="Belege lesen und rechnen">Belegerkennung, Reiseaufbau, Pauschalen und Richtlinienprüfung, getestet an vergangenen Abrechnungen mit bekanntem Ergebnis, damit wir die Trefferquote sehen, bevor sich jemand darauf verlässt.</Phase>
+<Phase when="Woche 3 und 4" title="Testlauf mit fünf bis zehn Reisenden">Eine kleine Gruppe rechnet echte Reisen über den neuen Weg ab, der bisherige Ablauf läuft weiter. Wir zählen Minuten bei Reisenden und Buchhaltung, Korrekturen, offene Fragen und Abweichungen bei den Pauschalen.</Phase>
+</Timeline>
+
+Am Ende haben Sie einen funktionierenden Assistenten für Ihre echten Reisen, eine gemessene Übereinstimmung mit der bisherigen Abrechnung, Ihre Reiserichtlinie als klare Regeln, Zahlen zur gesparten Zeit und eine klare Entscheidung: ausrollen, eine fertige Reisekosten-App kaufen oder aufhören. Passt eine fertige App besser zu Ihrem Unternehmen, sage ich Ihnen das und helfe bei der Auswahl.
+
+<Checklist title="Bevor Sie starten" items={[
+  "Zählen Sie die Reisekostenabrechnungen pro Monat und wie viele Personen sie einreichen",
+  "Fragen Sie zwei Vielreisende, wie lange eine Abrechnung dauert und wo Belege verloren gehen",
+  "Fragen Sie die Buchhaltung, wie viele Abrechnungen eine Rückfrage brauchen und welche Fragen typisch sind",
+  "Suchen Sie Ihre schriftliche Reiserichtlinie heraus und notieren Sie die Regeln, die alle befolgen, die aber nicht drinstehen",
+  "Prüfen Sie, wo die Abrechnungen heute landen: Finanzbuchhaltung, Lohn, Projekt oder Serviceauftrag"
+]} />
+
+## Fragen zur Reisekostenabrechnung mit KI
+
+### Was ist Reisekostenabrechnung mit KI?
+
+Software, die Reisebelege in jedem Format liest, Reise, Verpflegungspauschalen und Mahlzeitenkürzungen ermittelt, die Reiserichtlinie prüft und eine fertige Abrechnung mit Buchungsvorschlag erstellt. Die Reisenden bestätigen, die Buchhaltung gibt frei, statt dass beide tippen und nachrechnen.
+
+### Wie hoch sind die Verpflegungspauschalen 2026?
+
+Im Inland 14 Euro für eine eintägige Reise mit mehr als acht Stunden Abwesenheit und für An- und Abreisetag einer mehrtägigen Reise mit Übernachtung, 28 Euro für einen vollen Tag. Gestellte Mahlzeiten kürzen die Pauschale um 5,60 Euro für das Frühstück und um 11,20 Euro für Mittag- oder Abendessen. Die Auslandspauschalen unterscheiden sich je Land und werden jedes Jahr vom Bundesfinanzministerium festgelegt.
+
+### Kommt die KI mit Auslandsreisen zurecht?
+
+Ja, wenn sie die aktuellen Länder- und Städtepauschalen kennt und die Regel anwendet, dass der vor 24 Uhr Ortszeit erreichte Ort die Pauschale für einen Reisetag bestimmt. Die Auslandspauschalen ändern sich jeden Januar, die Aktualisierung gehört also zum Betrieb dazu.
+
+### Reicht nicht eine Reisekosten-App?
+
+Oft ja. Eine eigene Lösung lohnt sich, wenn Reisen an Projekten, Serviceaufträgen oder Kunden in anderen Systemen hängen, wenn Ihre Richtlinie viele Ausnahmen hat oder wenn Sie nicht jedem Mitarbeitenden eine weitere App geben wollen.
+
+### Wie lange dauert ein erstes Projekt?
+
+Etwa vier Wochen: eine Woche für die Ausgangslage und das Aufschreiben Ihrer Regeln, eine für Belegerkennung und Berechnung und zwei Wochen Testlauf mit einer kleinen Gruppe von Reisenden neben dem normalen Ablauf.
+
+## Ihre Leute sollen reisen, nicht tippen
+
+Ihre Reisenden sollen ihre Zeit beim Kunden verbringen, und Ihre Buchhaltung kennt die Regeln besser als jede App. KI ersetzt dieses Urteil nicht. Sie nimmt das Sammeln, Abtippen und Nachrechnen von beiden Schreibtischen.
+
+Wenn Ihre Mitarbeitenden noch Reisekostentabellen ausfüllen oder die Buchhaltung zum Monatsende Belegen hinterherläuft, [schreiben Sie mir, wie viele Abrechnungen Sie ungefähr im Monat haben und wo sie landen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte, schrittweise und mit klaren Regeln für Ihre Daten. Dieselbe Art des Lesens hilft bei [Eingangsrechnungen](/de/posts/ki-eingangsrechnungen-pruefen-e-rechnung), bei [Serviceberichten, aus denen Rechnungen werden](/de/posts/ki-servicebericht-rechnung-handwerk), und bei [Stundenzetteln in der Zeitarbeit](/de/posts/ki-zeitarbeit-stundenzettel-abrechnung).
