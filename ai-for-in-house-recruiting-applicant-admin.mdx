@@ -1,0 +1,177 @@
+---
+id: "ai-for-in-house-recruiting-applicant-admin"
+title: "AI for Hiring Admin: Answer Every Applicant Within a Day Without Letting Software Pick Your People"
+authorName: "Josip Ledić"
+date: "2026-12-26"
+tags: ["HR", "Operations", "Hiring", "AI for small business"]
+description: "How a company with 50 to 250 staff and no recruiting team can use AI for the admin around hiring: confirming applications, asking for missing documents, answering candidate questions, booking interviews and chasing hiring managers, while people still choose who gets hired. With the Federal Employment Agency's vacancy figures, where the EU AI Act draws the high-risk line, the works council rule for AI in selection, and a four-week first project."
+excerpt: "How a company with 50 to 250 staff and no recruiting team can use AI for the admin around hiring, while people still choose who gets hired. With vacancy figures, the EU AI Act's high-risk line and a four-week first project."
+---
+
+AI for hiring admin means that every application gets a real answer within minutes, missing documents are requested before anyone opens the file, candidates' questions about shifts, location or start dates are answered from facts you approved, interviews are booked straight into the hiring manager's calendar, and nobody waits three weeks for a rejection. The people who decide stay the same: a person reads the applications and chooses who gets an interview and who gets the job. The software does the sending, asking, booking and reminding around those decisions.
+
+That split is not only good manners. Under the EU AI Act, software that filters, ranks or evaluates applicants is a high-risk system. Software that confirms receipt and books a slot is not. For a company of 50 to 250 people without a recruiting department, the admin side is where the hours go anyway.
+
+## Why the admin matters more than it looks
+
+Hiring in Germany takes a long time. Vacancies that the Federal Employment Agency (BA) closed between December 2025 and November 2026 had stayed open for 154 days on average past the date the employer wanted someone to start, about five months. That is two weeks shorter than a year earlier but around 60 days longer than ten years ago, and 47 % of those vacancies were open for more than three months ([BA Monatsbericht, November 2026](https://statistik.arbeitsagentur.de/Statistikdaten/Detail/202611/arbeitsmarktberichte/monatsbericht-monatsbericht/monatsbericht-d-0-202611-pdf.pdf)).
+
+At the same time there are more people looking. Unemployment stood at 2.94 million in November 2026, and among those insured under unemployment insurance it was 8 % higher than a year earlier. The BA itself says there is no general shortage of workers or skilled workers, but clear bottlenecks in care, medical jobs, construction and the trades, and for cooks, professional drivers and educators. So many companies get more applications for office and general roles, and still too few for the roles that hurt most.
+
+<Stats title="Vacancies in Germany, late 2026" caption="BA Monatsbericht zum Arbeits- und Ausbildungsmarkt, November 2026 (registered vacancies; IAB job vacancy survey for the second quarter of 2026); Destatis press release 148 of 29 April 2026.">
+  <Stat value="154 days" label="average time a vacancy stayed open past the wanted start date (vacancies closed Dec 2025 to Nov 2026)" source="BA" href="https://statistik.arbeitsagentur.de/Statistikdaten/Detail/202611/arbeitsmarktberichte/monatsbericht-monatsbericht/monatsbericht-d-0-202611-pdf.pdf" />
+  <Stat value="1.02 million" label="open positions across the economy in the second quarter of 2026, of which 52 % were reported to the BA" source="BA / IAB" href="https://statistik.arbeitsagentur.de/Statistikdaten/Detail/202611/arbeitsmarktberichte/monatsbericht-monatsbericht/monatsbericht-d-0-202611-pdf.pdf" />
+  <Stat value="€45.00" label="average labour cost per hour worked at German businesses in 2025" source="Destatis" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" />
+</Stats>
+
+Both cases end in the same place. With many applications, the inbox fills up and good candidates wait. With few, every candidate who waits a week may already have signed somewhere else. In a company without an HR team, the person handling applications is usually the office manager, the payroll clerk or the managing director's assistant, on top of their real job.
+
+## Where the hours go
+
+**Confirming receipt.** Applications arrive by email, through job boards, through the career page and sometimes on paper. Each needs an acknowledgement, and in many companies it goes out days later or not at all.
+
+**Chasing missing documents.** No CV attached, a certificate that doesn't open, no start date, no salary expectation, no driving licence class for a driver role. Every gap is an email and a reminder.
+
+**Answering the same questions.** "Is the position also part-time?" "Which shift model?" "Is there parking?" "Can I start in March?" The answers exist, but they sit in the head of the hiring manager.
+
+**Booking interviews.** Three emails to find a slot, a room, a second interviewer, a reminder the day before, and a new round when someone cancels.
+
+**Waiting for the hiring manager.** The applications have been forwarded. The production manager hasn't looked at them because the line is down. Nobody notices until the candidate calls.
+
+**Sending rejections.** Rejections are written last and late. The two-month period in which a rejected applicant can claim compensation under the German anti-discrimination act only starts when the rejection arrives ([§ 15 (4) AGG](https://www.gesetze-im-internet.de/agg/__15.html)), so a rejection that never goes out keeps that door open indefinitely.
+
+## Where the AI Act draws the line
+
+The AI Act lists "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates" as high-risk ([Annex III, point 4(a), Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)). High-risk systems carry obligations on risk management, data quality, logging, human oversight and documentation. After the Digital Omnibus, those obligations apply to Annex III systems from 2 December 2027 instead of August 2026 ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744)).
+
+There is an exception. A system listed in Annex III is not high-risk if it doesn't materially influence the outcome of a decision, for example because it performs a narrow procedural task or a preparatory task. The regulation's own example of a narrow procedural task is a system that classifies incoming documents into categories. But a system that profiles people is always high-risk, and whoever relies on the exception has to document the assessment ([Article 6 (3) and (4)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)).
+
+Two rules apply already. Since February 2025, AI that infers people's emotions at the workplace is banned, which rules out tools that judge candidates' faces or voices in video interviews ([Article 5 (1)(f)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)). And since August 2026, a chat assistant that talks to applicants must make clear that it is an AI ([Article 50 (1)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)).
+
+<Split title="Where the line runs" leftTitle="Admin: what I would build" rightTitle="Selection: high-risk, people decide" left={[
+  "Confirming receipt with a realistic timeline",
+  "Checking whether required documents are there and asking for missing ones",
+  "Answering factual questions from an approved list",
+  "Booking, moving and reminding interview slots",
+  "Reminding hiring managers of applications they haven't opened",
+  "Sending the rejection a person decided on, in your wording"
+]} right={[
+  "Ranking or scoring applicants",
+  "Filtering out applications by keywords or 'fit'",
+  "Recommending who should get an interview",
+  "Judging interviews, tone, faces or voices",
+  "Deciding who sees a job ad",
+  "Rejecting anyone automatically"
+]} />
+
+Data protection points the same way. Under the GDPR, people have the right not to be subject to a decision based solely on automated processing that significantly affects them ([Article 22 GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)), and not being hired is such a decision. In Germany, if you have a works council, guidelines for selecting staff need its consent, and since 2021 the law says explicitly that this also applies when AI is used to draw them up ([§ 95 (1) and (2a) BetrVG](https://www.gesetze-im-internet.de/betrvg/__95.html)). Bring the works council in at the start, not when the tool is ready.
+
+## What the AI layer does
+
+**Takes in every application.** Email, job boards, career page, scanned paper. It files each one under the right vacancy in your applicant system or a simple tracker, and sends a confirmation with an honest timeline.
+
+**Checks completeness, not quality.** For each vacancy you define what is required: CV, certificates, earliest start date, a licence class or a work permit. The system checks whether those are present and asks for what is missing. It does not judge whether the CV is good.
+
+**Answers questions from approved facts.** Salary band if you publish one, shift model, location, parking, part-time options, process steps. Each answer comes from a list the hiring manager signed off. Anything outside the list goes to a person, and the assistant says it is an AI.
+
+**Books interviews.** Once a person has decided to invite someone, the system offers slots from the interviewers' calendars, books the room, sends the confirmation and directions, reminds both sides and handles cancellations.
+
+**Keeps hiring managers moving.** A short daily note: three applications for the warehouse role waiting since Monday, one candidate asked about the start date, Thursday's interview has no second interviewer yet.
+
+**Sends what people decided.** When the hiring manager marks a rejection, the system drafts a polite letter in your tone, a person approves it, and it goes out the same day. It also reminds you when stored applications are due for deletion under your retention rule.
+
+<Flow title="From application to decision, with people deciding" caption="AI handles intake, questions, scheduling and letters. People read applications, invite, interview and choose.">
+<Step title="Receive and confirm" who="AI" tone="ai" time="minutes">Application filed under the right vacancy, confirmation sent with the next steps and a timeline.</Step>
+<Step title="Complete the file" who="AI" tone="ai" time="1 to 2 days">Missing documents and facts requested; candidate questions answered from the approved list.</Step>
+<Step title="Read and decide" who="Hiring manager" tone="human" time="as fast as they like, with reminders">A person reads the complete applications and decides who to invite.</Step>
+<Step title="Book the interview" who="AI" tone="ai" time="minutes">Slots offered from real calendars, confirmations and reminders sent, cancellations rebooked.</Step>
+<Step title="Choose and inform" who="People, then AI" tone="human" time="same day">People choose; the system drafts offers and rejections in your wording for approval.</Step>
+</Flow>
+
+## Buy a tool or build the layer?
+
+| Option | What it does | When it fits |
+|---|---|---|
+| A shared inbox and templates | Saved replies for confirmation, documents and rejection | A handful of hires a year, one person handling them |
+| A standard applicant tracking system | Career page, job board posting, pipeline, templates, scheduling links | Steady hiring, willingness to move everyone into one new tool |
+| The AI features of that system | Often matching, scoring or ranking | Check carefully: these are the high-risk parts, and you inherit the obligations as the deployer |
+| A custom admin layer | Works on your existing inbox, calendars and tracker; does intake, completeness checks, FAQ answers, scheduling and reminders only | Applications arrive through many channels, hiring managers live in Outlook rather than an ATS, or you want admin help with no ranking at all |
+
+If you hire five people a year, templates and a good habit are enough, and I'll tell you so. If you hire 20 to 60 people a year across production, warehouse, service and office, with hiring managers who are also running a shift, the time adds up and so does the cost of candidates who give up waiting.
+
+<Calc title="Napkin math: a company with 150 staff hiring 30 people a year" caption="All inputs are assumptions for illustration, apart from the labour cost per hour, the Destatis average for German businesses in 2025. Replace them with your own numbers." rows={[
+  ["Hires per year (assumption)", "30"],
+  ["Applications per hire (assumption)", "40"],
+  ["Applications per year", "1,200"],
+  ["Admin minutes per application: confirming, chasing, answering, rejecting (assumption)", "15"],
+  ["Admin minutes per interview booked, 4 interviews per hire (assumption)", "30"],
+  ["Admin hours per year", "about 360"],
+  ["Share of that time saved (assumption)", "60 %"],
+  ["Hours back per year", "about 215"],
+  ["Value at €45.00 labour cost per hour (Destatis)", "about €9,700 a year"]
+]} result={["What the math leaves out", "The bigger effect is usually faster answers: a candidate who hears back the same day is less likely to accept another offer while you are still sorting the inbox"]} />
+
+## Where it goes wrong
+
+<Callout title="The software sends. People choose." tone="warning">
+Keep every judgement about a candidate with a person: who gets read first, who is invited, who is hired, who is rejected. Let the system handle what happens before and after those decisions.
+</Callout>
+
+**"Completeness" that turns into filtering.** "No certificate attached" is a fact. "Not enough experience" is a judgement. Keep the checklist to facts the candidate can fix, and never let a missing item reject an application on its own.
+
+**Answers nobody approved.** A chat assistant that improvises salary or contract terms creates promises. Answer only from the approved list and hand everything else to a person.
+
+**Silent features in bought tools.** Many applicant systems switch on matching or scoring by default. Find out what is active before you rely on it.
+
+**Retention.** Applications contain sensitive personal data. Agree a retention period with your data protection officer, delete on schedule, and have a data processing agreement under [Article 28 GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) with every provider that processes the data for you.
+
+**Compensation claims.** Under German law, a rejected applicant who was discriminated against can claim compensation, capped at three months' salary if they would not have been hired even with a fair selection ([§ 15 (2) AGG](https://www.gesetze-im-internet.de/agg/__15.html)). Neutral, prompt and documented letters are cheaper than any tool.
+
+## A first project for your hiring admin
+
+This is the engagement I would suggest to the managing director, the head of HR or the kaufmännische Leitung of a company with 50 to 250 staff that hires regularly without a recruiting team.
+
+<Timeline title="Four-week hiring admin pilot" caption="Scoped and quoted up front after a free first conversation. Your inbox, calendars and applicant system stay as they are. No ranking, scoring or automatic rejection.">
+<Phase when="Week 1" title="Baseline and rules">Two or three open vacancies, how applications arrive and who handles them. I measure time to first reply, time to interview, emails per candidate and how many candidates drop out, and write down the required documents and approved answers for each vacancy with the hiring managers. If you have a works council, we brief it this week.</Phase>
+<Phase when="Week 2" title="Intake, questions and scheduling">Confirmation, completeness checks, the answer list and calendar booking set up on your inbox and calendars, tested on past applications and with internal test candidates.</Phase>
+<Phase when="Weeks 3 and 4" title="Run it on live vacancies">Real applicants go through the new flow, with a person approving every outgoing message at first. We count reply times, emails saved, interviews booked, questions handed to people and anything that went wrong.</Phase>
+</Timeline>
+
+At the end you have a working admin assistant on your real vacancies, measured reply times before and after, written rules for each role, a short note on why the setup stays outside the AI Act's high-risk category, and a clear decision: roll it out, buy a standard applicant system, or stop. If a standard system fits better, I'll tell you that and help you choose.
+
+<Checklist title="Before you start" items={[
+  "Count applications per month and how many vacancies are open at once",
+  "Check how long the last ten applicants waited for a first reply and for an interview",
+  "List the questions candidates ask most often and who answers them today",
+  "Write down the required documents for each open role, facts only",
+  "Find out whether your applicant system has matching or scoring switched on",
+  "If you have a works council, tell it what you plan before anything is built"
+]} />
+
+## Questions about AI for hiring admin
+
+### What is AI for hiring admin?
+
+It is software that handles the administrative steps around hiring: confirming applications, requesting missing documents, answering factual questions, booking interviews, reminding hiring managers and sending the letters people decided on. It does not rank, score or select applicants.
+
+### Is AI in recruiting allowed under the EU AI Act?
+
+Yes, but systems that filter, rank or evaluate applicants are high-risk, with obligations that apply from 2 December 2027. Narrow procedural tasks such as sorting incoming documents can fall outside that category, as long as the system doesn't profile people or materially influence who is chosen. Emotion recognition at the workplace is banned.
+
+### Do we need the works council's consent?
+
+If the AI is used for guidelines on selecting staff, yes: § 95 BetrVG requires the works council's consent, and § 95 (2a) says this explicitly for AI. Pure admin help still affects how people work, so involve the works council early either way.
+
+### Can the AI write rejection letters?
+
+It can draft them in your wording once a person has decided. A person should approve each one before it goes out, and the decision itself must stay with a person.
+
+### How long does a first project take?
+
+About four weeks: one to measure the baseline and write down the rules for each role, one to set up intake, answers and scheduling, and two running on live vacancies with a person approving the messages.
+
+## Answer fast, decide carefully
+
+Candidates judge your company by how it treats them before the interview. A same-day answer, a clear next step and a booked slot cost almost nothing once they run on their own. The judgement about who fits your team is the part worth your time, and it stays yours.
+
+If applications sit in an inbox for days, [tell me roughly how many you get a month and how they arrive](/contact?intent=improve). I'll tell you what a first month could look like. Recruitment agencies face the documentation side of the same line, covered in [candidate notes for recruitment agencies](/posts/ai-for-recruitment-agencies-candidate-notes), and staffing agencies spend their Fridays on [timesheets](/posts/ai-for-temp-staffing-agencies-timesheets).
