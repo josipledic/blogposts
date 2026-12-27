@@ -1,0 +1,157 @@
+---
+id: "ki-inventur-inventurdifferenzen-klaeren"
+translationOf: "ai-for-year-end-stocktake-reconciliation"
+title: "Inventur mit KI auswerten: Zähllisten erfassen, Inventurdifferenzen klären, Nachzählungen gezielt planen"
+authorName: "Josip Ledić"
+date: "2026-12-27"
+tags: ["Rechnungswesen", "Großhandel", "Industrie", "KI für kleine Unternehmen"]
+description: "Wie ein Großhändler oder Hersteller mit 20 bis 250 Beschäftigten nach der Stichtagsinventur KI einsetzt: Zähllisten lesen, Positionen dem Artikelstamm zuordnen, Inventurdifferenzen nach Ursache sortieren, gezielt nachzählen lassen und die Erklärungen für den Abschlussprüfer vorbereiten. Gezählt und entschieden wird weiter von Menschen. Mit Bundesbank-Zahlen zum Anteil der Vorräte an der Bilanzsumme, den Regeln aus §§ 240 und 241 HGB und einem ersten Projekt über vier Wochen."
+excerpt: "Wie ein Großhändler oder Hersteller nach der Stichtagsinventur KI einsetzt: Zähllisten lesen, Inventurdifferenzen nach Ursache sortieren, gezielt nachzählen und die Unterlagen für den Prüfer vorbereiten. Mit Bundesbank-Zahlen, §§ 240 und 241 HGB und einem ersten Projekt über vier Wochen."
+---
+
+Inventur mit KI auswerten heißt: Zähllisten, Fotos von handschriftlichen Aufnahmebögen und Exporte aus den Handscannern werden noch am Zähltag gelesen und dem Artikelstamm zugeordnet. Jede Differenz zum Buchbestand wird mit den Warenbewegungen rund um den Stichtag abgeglichen und nach ihrer wahrscheinlichen Ursache sortiert. Nur die Positionen, auf die es ankommt, gehen zur Nachzählung zurück, und jede verbleibende Differenz bekommt eine schriftliche Erklärung, die Ihr Abschlussprüfer nachvollziehen kann. Gezählt wird weiter von Ihren Leuten, und über jede Korrektur und jede Abwertung entscheidet ein Mensch. Die Software übernimmt das Abtippen, Zuordnen, Sortieren und Dokumentieren, das die Buchhaltung sonst bis weit in den Januar beschäftigt.
+
+Wenn Sie in diesen Tagen zählen: Bewahren Sie alle Aufnahmebögen, Fotos und Exporte auf. Sie sind die besten Testdaten, die ein erstes Projekt haben kann.
+
+## Warum die Inventur mehr wiegt, als es scheint
+
+Für einen mittelständischen Großhändler oder Hersteller sind die Vorräte kein Nebenposten. Nach der aktuellen Jahresabschlussstatistik der Bundesbank hielten Großhändler mit 10 bis 50 Millionen Euro Umsatz 2024 31,9 % ihrer Bilanzsumme als Vorräte, Unternehmen des Verarbeitenden Gewerbes derselben Größe 31,0 %. Bei kleineren Unternehmen mit 2 bis 10 Millionen Euro Umsatz waren es 34,0 % und 32,1 % ([Deutsche Bundesbank, Jahresabschlussstatistik, Verhältniszahlen, Mai 2026](https://www.bundesbank.de/resource/blob/848516/6453545bdc9c5684b60a2f9aa7936ccf/472B63F073F071307366337C94F8C870/3-i-unternehmen-nach-wirtschaftszweigen-data.pdf), Seiten 11 und 85).
+
+<Bars title="Vorräte in % der Bilanzsumme, Unternehmen mit 10 bis 50 Mio. € Umsatz, 2024" unit="%" caption="Vorläufige Werte, vergleichbarer Kreis 2023/2024. Großhandel ohne Handel mit Kraftfahrzeugen." source="Deutsche Bundesbank, Jahresabschlussstatistik (Verhältniszahlen), Mai 2026" href="https://www.bundesbank.de/resource/blob/848516/6453545bdc9c5684b60a2f9aa7936ccf/472B63F073F071307366337C94F8C870/3-i-unternehmen-nach-wirtschaftszweigen-data.pdf" data={[
+  { label: "Alle Wirtschaftszweige", value: 21.8, display: "21,8 %" },
+  { label: "Verarbeitendes Gewerbe", value: 31.0, display: "31,0 %" },
+  { label: "Großhandel", value: 31.9, display: "31,9 %", highlight: true }
+]} />
+
+Wenn ein Drittel der Bilanz an einer Zählung hängt, verschiebt jeder Prozentpunkt Fehler das Ergebnis. Eine falsche Mengeneinheit auf ein paar hundert Positionen, Ware, die angekommen, aber nicht gebucht ist, oder eine doppelt gezählte Palette wiegen schnell mehr als ein guter Vertriebsmonat. Deshalb bekommt die Inventur so viel Aufmerksamkeit, und deshalb sind die Wochen danach so mühsam.
+
+<Stats title="Was im Lager steckt" caption="Deutsche Bundesbank, Jahresabschlussstatistik, Mai 2026; Destatis Pressemitteilung Nr. 148 vom 29. April 2026; §§ 240, 241 HGB.">
+  <Stat value="31,9 %" label="der Bilanzsumme hielten Großhändler mit 10 bis 50 Mio. € Umsatz 2024 als Vorräte" source="Bundesbank" href="https://www.bundesbank.de/resource/blob/848516/6453545bdc9c5684b60a2f9aa7936ccf/472B63F073F071307366337C94F8C870/3-i-unternehmen-nach-wirtschaftszweigen-data.pdf" />
+  <Stat value="3 + 2 Monate" label="Zeitfenster für eine vor- oder nachverlegte Inventur rund um den Bilanzstichtag" source="§ 241 Abs. 3 HGB" href="https://www.gesetze-im-internet.de/hgb/__241.html" />
+  <Stat value="45,00 €" label="kostete eine geleistete Arbeitsstunde in deutschen Unternehmen 2025 im Durchschnitt" source="Destatis" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" />
+</Stats>
+
+## Was das HGB verlangt und was es erlaubt
+
+Jeder Kaufmann stellt für den Schluss jedes Geschäftsjahrs ein Inventar auf, und zwar „innerhalb der einem ordnungsmäßigen Geschäftsgang entsprechenden Zeit“ ([§ 240 Abs. 2 HGB](https://www.gesetze-im-internet.de/hgb/__240.html)). [§ 241 HGB](https://www.gesetze-im-internet.de/hgb/__241.html) erlaubt drei Vereinfachungen:
+
+- **Stichprobeninventur** (Abs. 1): Der Bestand darf mit anerkannten mathematisch-statistischen Methoden ermittelt werden, wenn der Aussagewert dem einer vollständigen Zählung gleichkommt.
+- **Permanente Inventur** (Abs. 2): Eine körperliche Aufnahme zum Stichtag ist nicht nötig, wenn ein anderes ordnungsmäßiges Verfahren den Bestand nach Art, Menge und Wert sicher feststellt. In der Praxis heißt das: laufende Bestandsführung und Zählungen über das Jahr verteilt.
+- **Vor- oder nachverlegte Inventur** (Abs. 3): Gezählt wird an einem Tag in den letzten drei Monaten vor oder den ersten zwei Monaten nach dem Bilanzstichtag, und der Bestand wird auf den Stichtag fortgeschrieben oder zurückgerechnet.
+
+Bei geprüften Unternehmen kommt der Abschlussprüfer dazu. Der internationale Prüfungsstandard ISA 501 verlangt bei wesentlichen Vorräten, dass der Prüfer an der Inventur teilnimmt, die Inventuranweisung beurteilt, die Zählung beobachtet, Testzählungen macht und anschließend prüft, ob die endgültigen Bestandsdaten den Zählergebnissen entsprechen. Ausdrücklich genannt sind dabei die Gründe für wesentliche Differenzen zwischen Zählung und Bestandsführung ([ISA 501, hier in der britischen Fassung](https://media.frc.org.uk/documents/ISA_UK_501_-_Updated_May_2022_9TNlFvi.pdf), Tz. 4 und A11). Genau diese Gründe zu finden ist die Arbeit, die sich im Januar zieht.
+
+## Wo die Stunden hingehen
+
+Die Zählung selbst ist ein Tag oder ein Wochenende, an dem alle im Lager stehen. Teuer wird, was danach kommt:
+
+- **Erfassen.** Handschriftliche Aufnahmebögen werden Zeile für Zeile ins ERP getippt. Unleserliche Mengen, durchgestrichene Artikelnummern und fehlende Bögen werden einzeln nachverfolgt.
+- **Zuordnen.** Gezählt wird, was auf dem Regaletikett steht, die Lieferantennummer oder „Pressfitting blau 22 mm“. Jemand muss Artikel, Lagerort und Einheit finden.
+- **Differenzen klären.** Für jede Position, bei der Zählung und Buchbestand auseinanderliegen, sucht jemand Wareneingänge, Kommissionierungen, Retouren und Umlagerungen rund um den Stichtag zusammen.
+- **Nachzählen.** Nachzähllisten entstehen von Hand und sind oft zu lang, weil niemand Zeit hatte, die echten Differenzen von den erklärbaren zu trennen.
+- **Bewertung.** Ladenhüter und beschädigte Ware werden für die Abwertungsrunde aus einem Export und einer langen Tabelle zusammengestellt.
+- **Prüfungsunterlagen.** Inventuranweisung, Aufnahmebögen, Differenzlisten, Erklärungen und Korrekturbuchungen gehen an den Prüfer, der dann zu den größten Differenzen nachfragt.
+
+In einem Unternehmen dieser Größe landet das meist bei zwei oder drei Personen in Buchhaltung und Logistik, und zwar in denselben Wochen wie der Jahresabschluss.
+
+## Was die KI-Schicht macht
+
+Die Zählung bleibt, Ihr ERP bleibt. Die Schicht sitzt zwischen Zählung und Buchung.
+
+<Flow title="Vom Aufnahmebogen zur gebuchten Korrektur" caption="Die KI liest, ordnet zu, sortiert und entwirft. Menschen zählen, zählen nach und entscheiden jede Korrektur.">
+<Step title="Zählen" who="Lagerteam" tone="human" time="Zähltag">Gezählt wird wie bisher: Aufnahmebögen, Etiketten oder Handscanner. Fotos der handschriftlichen Bögen genügen.</Step>
+<Step title="Lesen und zuordnen" who="KI" tone="ai" time="am selben Tag">Bögen und Exporte werden gelesen, Mengen und Einheiten geprüft, jede Zeile Artikel, Lagerplatz und Einheit im Artikelstamm zugeordnet. Unklare Zeilen werden markiert, nicht geraten.</Step>
+<Step title="Abgleichen und sortieren" who="KI" tone="ai" time="am selben Tag">Zählung gegen Buchbestand. Jede Differenz wird mit Wareneingängen, Kommissionierungen, Retouren und Umlagerungen rund um den Stichtag verglichen und nach wahrscheinlicher Ursache sortiert.</Step>
+<Step title="Gezielt nachzählen" who="Lagerteam" tone="human" time="1 bis 2 Tage">Eine kurze Nachzählliste, sortiert nach Wert, statt der vollständigen Differenzliste.</Step>
+<Step title="Entscheiden und dokumentieren" who="Buchhaltung, dann KI" tone="human" time="Tage statt Wochen">Die Buchhaltung gibt Korrekturen und Abwertungen frei; das System entwirft Erklärung und Prüfungsunterlage zu jeder Position.</Step>
+</Flow>
+
+Beim Sortieren kommt die meiste Zeit zurück. Viele Differenzen haben langweilige Ursachen, die in den Daten sichtbar sind: Ware am 30. Dezember angenommen und am 2. Januar gebucht, eine Kommissionierung im System bestätigt, die Ware aber noch im Regal, ein Artikel in Kartons gezählt und in Stück geführt, eine Umlagerung zwischen zwei Lagern nur halb gebucht. Das System sucht nach diesen Mustern, hält fest, welcher Beleg die Differenz erklärt, und lässt die Positionen ohne Erklärung für Menschen übrig. Für die lohnen sich Nachzählung und Gespräch.
+
+<Matrix title="Welche Differenz wohin gehört" caption="Der Wert entscheidet, ob eine Nachzählung lohnt. Ein eindeutiger Beleg entscheidet, ob jemand suchen muss." xLabel="Durch Belege rund um den Stichtag erklärt" yLabel="Wert der Differenz" quadrants={[
+  { title: "Hoher Wert, keine Erklärung: zuerst nachzählen", text: "Echte Verluste, Schwund, falscher Lagerplatz, Zählfehler. Diese Positionen gehen am nächsten Morgen zurück ins Lager." },
+  { title: "Hoher Wert, erklärt: mit Beleg freigeben", text: "Periodenabgrenzung, Mengeneinheit, halb gebuchte Umlagerung. Die Buchhaltung prüft den verknüpften Beleg und gibt die Korrektur frei.", highlight: true },
+  { title: "Geringer Wert, keine Erklärung: gesammelt entscheiden", text: "Kleine Differenzen bei günstigen Artikeln, nach einer klaren Regel in einem Durchgang entschieden statt Zeile für Zeile verfolgt." },
+  { title: "Geringer Wert, erklärt: zur Buchung vorbereitet", text: "Korrekturen mit Grund und Beleg vorbereitet, gebucht nach einer Stichprobenkontrolle.", highlight: true }
+]} />
+
+## Ein Werkzeug kaufen oder die Schicht bauen?
+
+Wenn Sie ohnehin ein neues Lagerverwaltungssystem auswählen, schauen Sie sich zuerst dessen Inventurmodul an. Mobile Erfassung mit Barcode beseitigt das Abtippen an der Quelle, und das lohnt sich unabhängig von allem anderen.
+
+Die Schicht, die ich baue, ist für die Lage, in der die meisten Mittelständler tatsächlich sind: ein ERP, das noch Jahre bleibt, eine Mischung aus Handscannern und Papier, mehrere Lager oder Ware bei Dritten, und Differenzen, die erst Sinn ergeben, wenn man Bewegungen aus drei Modulen zusammen ansieht. Sie liest, was da ist, nutzt Ihren Artikelstamm und Ihre Buchungsdaten und gibt die Ergebnisse als Importdatei oder Aufgabe in die Systeme zurück, die Sie schon haben.
+
+<Calc title="Überschlag: ein Großhändler mit 80 Beschäftigten und 6.000 Lagerartikeln" caption="Alle Werte sind Annahmen zur Veranschaulichung, außer den Arbeitskosten je Stunde, dem Destatis-Durchschnitt für deutsche Unternehmen 2025. Setzen Sie Ihre eigenen Zahlen ein." rows={[
+  ["Aufnahmebögen zum Erfassen (Annahme)", "300"],
+  ["Minuten je Bogen für Erfassen und Prüfen (Annahme)", "6"],
+  ["Positionen mit Inventurdifferenz (Annahme)", "900"],
+  ["Minuten je Differenz für Recherche und Erklärung (Annahme)", "6"],
+  ["Nachzählung, Listen und Prüfungsunterlagen, Stunden (Annahme)", "40"],
+  ["Stunden nach der Zählung", "rund 160"],
+  ["Davon eingespart (Annahme)", "60 %"],
+  ["Gewonnene Stunden pro Jahr", "rund 95"],
+  ["Wert bei 45,00 € Arbeitskosten je Stunde (Destatis)", "rund 4.300 € pro Jahr"]
+]} result={["Was der Überschlag nicht zeigt", "Größer wirken ein richtiger Schlussbestand, weniger Rückfragen des Prüfers und Daten, die verlässlich genug sind, um von der einen großen Stichtagsinventur auf Zählungen über das Jahr umzustellen"]} />
+
+Allein nach Stunden ist die Stichtagsinventur ein bescheidener Fall. Der eigentliche Nutzen entsteht, wenn dasselbe Zuordnen und Sortieren jede Woche bei kleinen Teilzählungen läuft. Eine permanente Inventur mit regelmäßigen Zählungen ist genau das, was nach § 241 Abs. 2 HGB die körperliche Aufnahme zum Stichtag ersetzen kann. Sie trägt aber nur, wenn Differenzen schnell geklärt werden und der Buchbestand stimmt. Dafür ist diese Schicht da.
+
+## Wo es schiefgeht
+
+<Callout title="Die Software sortiert. Was gebucht wird, entscheiden Menschen." tone="warning">
+Keine Korrektur und keine Abwertung sollte gebucht werden, nur weil die Software sie vorschlägt. Jede Korrektur trägt ihren Grund und ihren Beleg, und eine Person in der Buchhaltung gibt sie frei.
+</Callout>
+
+**Erklärungen, die Verluste verdecken.** Wer lange genug sucht, findet für fast jede Differenz eine Abgrenzung. Die Regel muss streng sein: Eine Erklärung braucht einen konkreten Beleg, und alles oberhalb Ihrer Wertgrenze wird nachgezählt, auch wenn ein Beleg zu passen scheint.
+
+**Raten bei unleserlichen Bögen.** Ist eine Menge nicht lesbar, geht die Zeile an die Zählperson zurück. Eine „18“ als „13“ zu lesen ist schlimmer als nachzufragen.
+
+**Verfahren ändern, ohne den Prüfer einzubinden.** Wenn Fotos die Originalbögen ergänzen sollen oder die Zählung auf einen anderen Tag rückt, stimmen Sie das vorher mit Ihrem Abschlussprüfer ab. Eine Zählung außerhalb des Stichtags muss nach § 241 Abs. 3 HGB im Fenster von drei Monaten davor oder zwei Monaten danach liegen.
+
+**Mit der Bewertung anfangen.** Abwertungen auf Ladenhüter berühren Ermessen, Steuern und den Prüfer. Fangen Sie mit Zuordnung und Differenzen an. Bewertungslisten können später kommen.
+
+## Ein erstes Projekt für Ihre Inventur
+
+<Timeline title="Inventur-Pilot über vier Wochen" caption="Nach einem kostenlosen Erstgespräch fest abgegrenzt und vorab angeboten. ERP und Lagerabläufe bleiben, wie sie sind. Gebucht wird nichts ohne Freigabe.">
+<Phase when="Woche 1" title="Ausgangslage und Daten">Die letzte Stichtagsinventur: Aufnahmebögen oder Exporte, Buchbestand zum Zähltag, Warenbewegungen rund um den Stichtag und die am Ende gebuchten Korrekturen. Ich messe, wie lange Erfassen, Klären und Nachzählen gedauert haben, und halte die Ursachen der Differenzen fest.</Phase>
+<Phase when="Woche 2" title="Lesen und zuordnen">Bögen und Exporte werden gelesen und dem Artikelstamm zugeordnet, unklare Zeilen markiert. Getestet gegen die Mengen, die Ihr Team von Hand erfasst hat.</Phase>
+<Phase when="Wochen 3 und 4" title="Sortieren, Nachzählen, Prüfungsunterlage">Sortierung und Nachzählliste laufen auf den Daten des Vorjahres und auf einer ersten echten Teilzählung in einem Lagerbereich. Wir vergleichen die Erklärungen mit dem, was Ihr Team gefunden hat, und entwerfen die Differenzdokumentation für den Prüfer.</Phase>
+</Timeline>
+
+Am Ende haben Sie eine funktionierende Auswertung auf Ihren eigenen Daten, einen gemessenen Vergleich mit dem Aufwand der letzten Inventur, eine Liste der Differenzursachen, die immer wiederkehren, samt Vorschlägen, wie man sie an der Quelle abstellt, und eine klare Entscheidung: bei der nächsten Inventur einsetzen, schrittweise auf permanente Inventur umstellen, zuerst in Scanner und ein Lagermodul investieren oder aufhören. Wenn ein Standardmodul Ihr Problem löst, sage ich Ihnen das.
+
+<Checklist title="Bevor Sie anfangen" items={[
+  "Aufnahmebögen, Fotos und Scannerexporte dieser Inventur unverändert aufbewahren",
+  "Buchbestand zum Zähltag und die Warenbewegungen eine Woche davor und danach exportieren",
+  "Festhalten, wie viele Positionen Differenzen hatten und wie oft nachgezählt wurde",
+  "Die nach der Inventur gebuchten Korrekturen und ihre Gründe notieren, soweit vorhanden",
+  "Beim Abschlussprüfer nachfragen, zu welchen Differenzen er welche Nachweise wollte",
+  "Je eine Person in Buchhaltung und Lager benennen, die über Korrekturen entscheidet"
+]} />
+
+## Fragen zur Inventur mit KI
+
+### Was macht KI bei der Inventur?
+
+Sie liest Aufnahmebögen und Exporte, ordnet jede Zeile dem Artikelstamm zu, gleicht Zählung und Buchbestand ab, sortiert Differenzen anhand der Warenbewegungen rund um den Stichtag nach Ursache, erstellt eine kurze Nachzählliste und entwirft Erklärungen und Prüfungsunterlagen. Gezählt und freigegeben wird von Menschen.
+
+### Kann KI die körperliche Inventur ersetzen?
+
+Nein. Die Zählung bleibt der Nachweis. Was sich ändert, ist, wie schnell Differenzen geklärt sind. Das ist die Voraussetzung, um die eine große Stichtagsinventur durch eine permanente Inventur mit Zählungen über das Jahr zu ersetzen, die § 241 Abs. 2 HGB zulässt, wenn die Bestandsführung verlässlich ist.
+
+### Welche Fristen gelten für die Inventur?
+
+Das Inventar ist nach § 240 Abs. 2 HGB innerhalb der einem ordnungsmäßigen Geschäftsgang entsprechenden Zeit aufzustellen. Bei der vor- oder nachverlegten Inventur nach § 241 Abs. 3 HGB darf an einem Tag in den drei Monaten vor oder den zwei Monaten nach dem Stichtag gezählt werden, mit Fortschreibung oder Rückrechnung auf den Stichtag.
+
+### Woher kommen die meisten Inventurdifferenzen?
+
+Im Großhandel und in der Industrie sind typische Ursachen die Abgrenzung rund um den Stichtag, Mengeneinheiten, falsche Artikelnummern, halb gebuchte Umlagerungen und Ware am falschen Lagerplatz. Echte Verluste sind meist die Minderheit. Deshalb spart das Sortieren nach Ursache so viel Zeit.
+
+### Wie lange dauert ein erstes Projekt?
+
+Etwa vier Wochen: eine, um die Daten der letzten Inventur zusammenzutragen, eine für Lesen und Zuordnen und zwei, in denen die Sortierung auf den Vorjahresdaten und einer ersten echten Teilzählung läuft.
+
+## Einmal zählen, schnell klären
+
+Der Zähltag ist anstrengend, aber jeder weiß, was zu tun ist. Die Wochen danach, in denen Bögen abgetippt und Gründe gesucht werden, kosten die meiste Zeit, und dort schleichen sich die Fehler in den Schlussbestand ein. Dieser Teil kann schneller und verlässlicher werden, schrittweise und mit klaren Regeln.
+
+Wenn die letzte Inventur Ihre Buchhaltung bis in den Februar beschäftigt hat, [schreiben Sie mir, wie viele Artikel Sie führen und wie Sie zählen](/de/kontakt?intent=improve). Ich sage Ihnen, wie ein erster Monat aussehen könnte. Dasselbe Zuordnen braucht es, wenn [Eingangsrechnungen gegen den Wareneingang geprüft werden](/de/posts/ki-eingangsrechnungen-pruefen-e-rechnung) und wenn [Lagerleistungen an Kunden abgerechnet werden](/de/posts/ki-kontraktlogistik-lagerabrechnung). Auf der anderen Seite des Tisches arbeiten Wirtschaftsprüfer ihre [PBC-Liste](/de/posts/ki-wirtschaftspruefung-pbc-liste) ab.

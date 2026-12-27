@@ -1,0 +1,156 @@
+---
+id: "ai-for-year-end-stocktake-reconciliation"
+title: "AI for Year-End Stocktakes: From Count Sheets to a Reconciled Inventory in Days, Not Weeks"
+authorName: "Josip Ledić"
+date: "2026-12-27"
+tags: ["Finance", "Wholesale", "Manufacturing", "AI for small business"]
+description: "How a wholesaler or manufacturer with 20 to 250 staff can use AI after the year-end stock count: reading count sheets, matching them to the item master, sorting count differences by likely cause, sending targeted recounts and writing the explanations the auditor asks for, while people still count and decide every write-off. With Bundesbank and ONS figures on how much of the balance sheet is stock, what UK company law, the HGB and ISA (UK) 501 require, and a four-week first project."
+excerpt: "How a wholesaler or manufacturer can use AI after the year-end count: reading count sheets, sorting differences by cause, targeting recounts and documenting them for the auditor. With Bundesbank and ONS stock figures, the legal basics and a four-week first project."
+---
+
+AI for a year-end stocktake means that the count sheets, scans and handheld exports from the warehouse are read and matched to your item master the same day, every count difference is compared with book stock and the goods movements around the count date, the differences are sorted by their likely cause, only the lines that matter go back for a recount, and each remaining difference comes with a written explanation your auditor can follow. People still count, and a person still decides every adjustment and every write-off. The software does the typing, matching, sorting and paperwork that usually keep finance busy well into January.
+
+If you count this week, keep every sheet, photo and export. They are the best test data a first project can have.
+
+## Why the stocktake matters more than it looks
+
+For a mid-sized wholesaler or manufacturer, stock is not a side item on the balance sheet. In the Bundesbank's latest company accounts statistics, German wholesalers with €10 million to €50 million revenue held 31.9 % of their total assets as inventories in 2024, and manufacturers of the same size 31.0 %. For smaller firms with €2 million to €10 million revenue it was 34.0 % and 32.1 % ([Deutsche Bundesbank, Jahresabschlussstatistik, Verhältniszahlen, May 2026](https://www.bundesbank.de/resource/blob/848516/6453545bdc9c5684b60a2f9aa7936ccf/472B63F073F071307366337C94F8C870/3-i-unternehmen-nach-wirtschaftszweigen-data.pdf), pages 11 and 85).
+
+<Bars title="Inventories as a share of total assets, German companies with €10m to €50m revenue, 2024" unit="%" caption="Preliminary figures, comparable sample 2023/2024. Wholesale excludes motor vehicles." source="Deutsche Bundesbank, Jahresabschlussstatistik (Verhältniszahlen), May 2026" href="https://www.bundesbank.de/resource/blob/848516/6453545bdc9c5684b60a2f9aa7936ccf/472B63F073F071307366337C94F8C870/3-i-unternehmen-nach-wirtschaftszweigen-data.pdf" data={[
+  { label: "All sectors", value: 21.8, display: "21.8 %" },
+  { label: "Manufacturing", value: 31.0, display: "31.0 %" },
+  { label: "Wholesale", value: 31.9, display: "31.9 %", highlight: true }
+]} />
+
+The UK picture has the same shape. At the end of 2024, the 101,213 businesses in UK wholesale held £72.9 billion of stocks and work in progress, and the 131,295 manufacturers £91.6 billion ([ONS, Annual Business Survey 2024 results, sections and divisions](https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas), released 26 May 2026).
+
+<Stats title="What sits in the warehouse" caption="ONS Annual Business Survey 2024 results (Division 46 and Section C); Deutsche Bundesbank Jahresabschlussstatistik, May 2026; Destatis press release 148 of 29 April 2026.">
+  <Stat value="£72.9bn" label="stocks and work in progress held by UK wholesalers at the end of 2024" source="ONS" href="https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas" />
+  <Stat value="31.9 %" label="of total assets held as inventories by German wholesalers with €10m to €50m revenue in 2024" source="Bundesbank" href="https://www.bundesbank.de/resource/blob/848516/6453545bdc9c5684b60a2f9aa7936ccf/472B63F073F071307366337C94F8C870/3-i-unternehmen-nach-wirtschaftszweigen-data.pdf" />
+  <Stat value="€45.00" label="average labour cost per hour worked at German businesses in 2025" source="Destatis" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" />
+</Stats>
+
+When a third of the balance sheet rests on one count, every percentage point of error moves profit. A wrong unit of measure on a few hundred lines, goods received but not booked, or a pallet counted twice can swing the result more than a good sales month. That is why the count gets so much attention, and why the weeks after it are so tedious.
+
+## What the rules ask for
+
+**UK.** If a company deals in goods, its accounting records must contain statements of stock held at the end of each financial year and "all statements of stocktakings" from which those statements were prepared ([Companies Act 2006, section 386(4)](https://www.legislation.gov.uk/ukpga/2006/46/section/386)). The count sheets are part of your records, not scrap paper.
+
+**Germany.** Every Kaufmann draws up an inventory for the end of each financial year, within the time a proper course of business allows ([§ 240 (2) HGB](https://www.gesetze-im-internet.de/hgb/__240.html)). [§ 241 HGB](https://www.gesetze-im-internet.de/hgb/__241.html) allows simplifications: statistical sampling, a perpetual inventory that makes a physical count on the balance sheet date unnecessary, and a count on a day within the three months before or two months after year end, rolled forward or back to the balance sheet date.
+
+**The audit.** Where inventory is material, the auditor attends the count, evaluates management's instructions, observes the counting, inspects the stock and performs test counts, then checks that the final inventory records reflect the actual count results ([ISA (UK) 501](https://media.frc.org.uk/documents/ISA_UK_501_-_Updated_May_2022_9TNlFvi.pdf), paragraph 4). Its guidance names one thing to look at in particular: the reasons for significant differences between the count and the perpetual inventory records (paragraph A11). Those reasons are exactly the work that drags on in January.
+
+## Where the hours go
+
+The count itself is a day or a weekend with everyone in the warehouse. The expensive part is what follows:
+
+- **Typing.** Handwritten sheets or tags are keyed into the ERP line by line. Illegible quantities, crossed-out item numbers and sheets that went missing get chased one by one.
+- **Matching.** Counters write what is on the shelf label, the supplier's part number or "blue fittings 22 mm". Someone has to find the right item, warehouse and unit.
+- **Explaining differences.** For every line where count and book stock disagree, someone opens goods receipts, picks, returns and transfers around the count date to find out why.
+- **Recounts.** Recount lists are drawn up by hand, often too long because nobody had time to sort out which differences are real.
+- **Valuation.** Slow-moving and damaged stock is listed for write-down discussions, usually from an export and a long spreadsheet.
+- **The audit file.** Instructions, sheets, difference lists, explanations and adjustments are put together for the auditor, who then asks follow-up questions about the largest differences.
+
+In a company of this size, it usually lands on two or three people in finance and logistics, in the same weeks as the year-end close.
+
+## What the AI layer does
+
+Nothing here replaces counting or your ERP. The layer sits between the count and the posting.
+
+<Flow title="From count sheet to posted adjustment" caption="AI reads, matches, sorts and drafts. People count, recount and decide every adjustment.">
+<Step title="Count" who="Warehouse team" tone="human" time="count day">Counting as today: sheets, tags or handhelds. Photos of handwritten sheets are enough.</Step>
+<Step title="Read and match" who="AI" tone="ai" time="same day">Sheets and exports read, quantities and units checked, each line matched to item, location and unit in the item master. Unclear lines flagged, not guessed.</Step>
+<Step title="Compare and sort" who="AI" tone="ai" time="same day">Count compared with book stock. Each difference checked against goods receipts, picks, returns and transfers around the count date and sorted by likely cause.</Step>
+<Step title="Recount what matters" who="Warehouse team" tone="human" time="1 to 2 days">A short recount list ordered by value at risk, not the full difference list.</Step>
+<Step title="Decide and document" who="Finance, then AI" tone="human" time="days, not weeks">Finance approves adjustments and write-offs; the system drafts the explanation and audit file for each.</Step>
+</Flow>
+
+The sorting step is where most time goes back. Many differences have boring causes that are visible in the data: a delivery received on 30 December and booked on 2 January, a pick confirmed in the system but still on the shelf, an item counted in boxes and booked in pieces, a transfer between warehouses that was only half posted. The system looks for these patterns, writes down which document explains the difference, and leaves the lines without an explanation for people. Those are the ones worth a recount and a conversation.
+
+<Matrix title="Which differences go where" caption="Value decides whether it is worth a recount. A clear cause in the documents decides whether a person has to dig." xLabel="Explained by documents around the count date" yLabel="Value at risk" quadrants={[
+  { title: "High value, no explanation: recount first", text: "Real losses, theft, wrong locations, counting errors. These go back to the warehouse the next morning." },
+  { title: "High value, explained: approve with the document", text: "Cut-off timing, unit of measure, half-posted transfers. Finance checks the linked document and approves the correction.", highlight: true },
+  { title: "Low value, no explanation: batch decision", text: "Small differences on cheap items, decided in one go by a clear rule rather than chased line by line." },
+  { title: "Low value, explained: prepared for posting", text: "Corrections drafted with the reason and document attached, posted after a sample check.", highlight: true }
+]} />
+
+## Buy a tool or build the layer?
+
+If you are choosing a new warehouse system anyway, check its stocktake and cycle-count module first. Mobile counting with barcode scanning removes the typing problem at the source, and that is worth having whatever else you do.
+
+The layer I would build is for the situations most mid-sized companies are actually in: an ERP that will stay for years, a mix of handhelds and paper, several warehouses or external stock, and differences that only make sense when you look at goods movements from three different modules. It reads what you have, uses your item master and posting data, and hands results back as import files or tasks in the systems you already use.
+
+<Calc title="Napkin math: a wholesaler with 80 staff and 6,000 stock items" caption="All inputs are assumptions for illustration, apart from the labour cost per hour, the Destatis average for German businesses in 2025. Replace them with your own numbers." rows={[
+  ["Count sheets to key in (assumption)", "300"],
+  ["Minutes per sheet to type and check (assumption)", "6"],
+  ["Lines with a count difference (assumption)", "900"],
+  ["Minutes per difference to research and explain (assumption)", "6"],
+  ["Recounting, lists and audit file, hours (assumption)", "40"],
+  ["Hours after the count", "about 160"],
+  ["Share of that time saved (assumption)", "60 %"],
+  ["Hours back per year", "about 95"],
+  ["Value at €45.00 labour cost per hour (Destatis)", "about €4,300 a year"]
+]} result={["What the math leaves out", "The larger effects are a correct closing stock, fewer audit questions, and data reliable enough to move from one big year-end count to cycle counts during the year"]} />
+
+On the hours alone, the year-end count is a modest case. The real payoff comes when the same matching and sorting runs every week on small cycle counts. A perpetual inventory with regular counts is what lets a German company skip the physical count on the balance sheet date under § 241 (2) HGB, and what gives a UK auditor reason to rely on your records. It only works if your differences get explained quickly and your book stock stays right, which is exactly what this layer does.
+
+## Where it goes wrong
+
+<Callout title="The software sorts. People decide what to post." tone="warning">
+No adjustment and no write-off should be posted because the software suggested it. Every correction carries its reason and document, and a person in finance approves it.
+</Callout>
+
+**Explanations that hide losses.** A cut-off pattern can be found for almost any difference if you look hard enough. Keep the rule strict: an explanation needs a specific document, and anything above your value threshold gets a recount even if a document seems to fit.
+
+**Guessing on unreadable sheets.** If a quantity can't be read, the line goes back to the counter. Reading "18" as "13" is worse than asking.
+
+**Changing count procedures without telling the auditor.** If photos replace original sheets, or counts move to a different date, agree it with your auditor beforehand. Under § 241 (3) HGB a count outside the balance sheet date has to sit in the three-month-before or two-month-after window.
+
+**Starting with valuation.** Write-down decisions on slow-moving stock involve judgement, tax and the auditor. Start with matching and differences. Valuation lists can come later.
+
+## A first project for your stocktake
+
+<Timeline title="Four-week stocktake pilot" caption="Scoped and quoted up front after a free first conversation. Your ERP and warehouse processes stay as they are. Nothing is posted without approval.">
+<Phase when="Week 1" title="Baseline and data">Last year-end count: sheets or exports, book stock at count date, goods movements around it and the adjustments finally posted. I measure how long typing, researching and recounts took and list the causes behind the differences.</Phase>
+<Phase when="Week 2" title="Reading and matching">Sheets and exports read and matched to your item master, with unclear lines flagged. Tested against the quantities your team keyed in by hand.</Phase>
+<Phase when="Weeks 3 and 4" title="Sorting, recounts and the audit file">The difference sorting and recount list run on last year's data and on a first live cycle count in one warehouse area. We compare its explanations with what your team found and draft the difference documentation for the auditor.</Phase>
+</Timeline>
+
+At the end you have a working reconciliation on your own data, a measured comparison with how long the last count took, a list of the difference causes that keep coming back and how to stop them at the source, and a clear decision: use it for the next count, move to cycle counts during the year, put the money into scanners and a warehouse module first, or stop. If a standard module solves your problem, I'll tell you that.
+
+<Checklist title="Before you start" items={[
+  "Keep this year's count sheets, photos and handheld exports, untouched",
+  "Export book stock at the count date and the goods movements a week either side",
+  "Note how many count lines had differences and how many recounts there were",
+  "Write down the adjustments posted after the count and their reasons, if recorded",
+  "Ask your auditor which differences they asked about and what evidence they wanted",
+  "Name one person in finance and one in the warehouse who decide on corrections"
+]} />
+
+## Questions about AI for stocktakes
+
+### What does AI do in a stocktake?
+
+It reads count sheets and exports, matches each line to your item master, compares counts with book stock, sorts differences by likely cause using goods movements around the count date, draws up a short recount list and drafts the explanations and audit documentation. People count and approve every adjustment.
+
+### Can AI replace the physical count?
+
+No. The count is still the evidence. What changes is how quickly differences get explained, and that is the precondition for replacing one big year-end count with regular cycle counts, which § 241 HGB in Germany and auditors in the UK accept when the perpetual records are reliable.
+
+### Does the auditor accept photos of count sheets?
+
+Agree it in advance. Under section 386(4) of the Companies Act 2006, UK companies have to keep the statements of stocktakings behind their year-end stock figure, and auditors usually want the originals or controlled copies. Keep the originals either way.
+
+### What causes most count differences?
+
+In wholesale and manufacturing, typical causes are timing around the count date, units of measure, wrong item numbers, half-posted transfers and goods stored in the wrong location. Real losses are usually a minority, which is why sorting by cause saves so much time.
+
+### How long does a first project take?
+
+About four weeks: one to gather last year's count and movement data, one to set up reading and matching, and two to run the difference sorting on past data and a first live cycle count.
+
+## Count once, explain fast
+
+The count day is hard work, but at least everyone knows what to do. The weeks afterwards, spent typing sheets and chasing reasons, are where most companies lose time and where the closing stock picks up its errors. That part can be faster and more reliable.
+
+If last year's stocktake kept your finance team busy into February, [tell me roughly how many items you carry and how you count](/contact?intent=improve). I'll tell you what a first month could look like. The same matching shows up when [supplier invoices are checked against goods received](/posts/ai-for-supplier-invoice-processing) and when [warehouse services are billed to clients](/posts/ai-for-3pl-warehouses-client-billing). Audit firms sit on the other side of the table with their [client request lists](/posts/ai-for-audit-firms-client-request-lists).
