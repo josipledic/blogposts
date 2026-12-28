@@ -1,0 +1,132 @@
+---
+id: "ai-for-wholesalers-supplier-rebates"
+title: "AI for Supplier Rebates: How Wholesalers Stop Leaving Year-End Bonuses Unclaimed"
+authorName: "Josip Ledić"
+date: "2026-12-28"
+tags: ["Retail & wholesale", "Wholesalers", "Purchasing and finance", "AI for small business"]
+description: "How a wholesaler or distributor with 20 to 250 staff can use AI to turn supplier rebate agreements into rules, calculate what each supplier owes from ERP purchase data, warn buyers before a tier is missed and draft the year-end claims and accruals, while buyers still negotiate and finance approves every claim. With Eurostat figures on wholesale margins, what German and UK VAT and limitation rules mean for rebates, and a four-week first project for January."
+excerpt: "How a wholesaler can use AI to turn rebate agreements into rules, calculate what suppliers owe, warn before a tier is missed and draft the year-end claims. With Eurostat margin figures, the VAT and limitation basics and a four-week first project."
+---
+
+AI for supplier rebates means that every rebate agreement you have with a supplier (the annual bonus letter, the tier table in the conditions agreement, the marketing contribution agreed by email after the annual review) is read once and turned into a rule your team can check. Each month the rules are applied to your ERP purchase data, so you know what every supplier owes you, which tiers you are about to miss, and which claims are still open. At year end the claim letters, the calculations behind them and the accrual list for your accountant are drafted for you. Buyers still negotiate the agreements, and a person in finance approves every claim before it goes out.
+
+This post is for the managing director, head of purchasing or head of finance of a wholesaler or distributor with 20 to 250 staff, and it is timed on purpose. The rebate year for most suppliers ends on 31 December, and January is when the claims get calculated.
+
+## Why rebates matter more than they look
+
+Wholesale is a business of large turnover and thin margins. In Germany, Eurostat counts 128,937 wholesale enterprises (NACE G46) with €1,288 billion of net turnover in 2024. Of that, €987 billion went on goods bought for resale, 77 % of turnover. The gross operating surplus, what is left after purchases and staff costs, was €65.9 billion, a gross operating rate of 5.1 % ([Eurostat, sbs_ovw_act](https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en), read on 28 December 2026).
+
+The mid-sized firms this post is about are not small. The 4,466 German wholesalers with 50 to 249 staff turned over €290 billion in 2024, about €64.9 million each on average. The 8,590 with 20 to 49 staff averaged about €16.1 million ([Eurostat, sbs_sc_ovw](https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en), averages calculated from turnover and enterprise counts).
+
+<Stats title="German wholesalers, 2024" caption="Eurostat, enterprise statistics by NACE Rev. 2 activity (sbs_ovw_act) and by size class (sbs_sc_ovw), wholesale trade except motor vehicles (G46). Shares and averages calculated from the published totals. Read on 28 December 2026.">
+  <Stat value="77 %" label="of turnover spent on goods bought for resale" source="Eurostat sbs_ovw_act" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en" />
+  <Stat value="5.1 %" label="gross operating rate: what is left after purchases and staff costs" source="Eurostat sbs_ovw_act" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en" />
+  <Stat value="€64.9m" label="average turnover of a wholesaler with 50 to 249 staff" source="Eurostat sbs_sc_ovw" href="https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table?lang=en" />
+</Stats>
+
+Put those numbers side by side. Across the sector, half a percent of purchases for resale is €4.9 billion, about 7.5 % of the whole operating surplus. Rebates are paid on purchases, but they land in profit. A bonus you earned and never claimed is not a purchasing detail. It is margin you gave back.
+
+How much goes unclaimed in a typical firm? I don't know, and neither does anyone else in public. Rebate software vendors publish figures, but none of them comes with a method you can check, so I don't repeat them here. What I can say is where the money gets lost, because the same patterns show up wherever the agreements live in folders and the calculations in spreadsheets.
+
+## Where rebate money gets lost
+
+**The agreement is not where the calculation is.** The annual review ends with a signed conditions sheet, a follow-up email with two extra points and a phone call about a promotion. The ERP knows the base discount. The tiered annual bonus, the growth bonus and the listing fee sit in a PDF in someone's folder.
+
+**Nobody watches the tiers during the year.** A 2 % bonus from €500,000 and 3 % from €750,000 only pays if someone notices in October that you are at €690,000 and could move volume from a second supplier. In most firms the first person to work out the tier is the bookkeeper in February.
+
+**Product groups don't match.** The agreement says "all fasteners except special orders". Your ERP has its own product groups, items coded as "miscellaneous" and drop-shipped orders that never touch the warehouse. Every mismatch is turnover missing from the calculation.
+
+**Conditions are forgotten.** Many bonuses only apply if you pay on time, list a minimum range, place a share of orders electronically or send sell-out data. Miss one condition and the supplier is entitled to refuse, and you only learn that when the credit note doesn't arrive.
+
+**Nobody checks what came back.** The supplier calculates its own credit note from its own data. If it is €8,000 short, someone has to notice, and that someone needs your own calculation to argue with.
+
+**The claim runs out of time.** In Germany, ordinary contract claims become time-barred after three years ([§ 195 BGB](https://dejure.org/gesetze/BGB/195.html)), counted from the end of the year in which the claim arose and you knew or should have known about it ([§ 199 (1) BGB](https://dejure.org/gesetze/BGB/199.html)), unless your contract says otherwise. Under the regular rule, a rebate that fell due during 2023 is time-barred at the end of 31 December 2026. In England and Wales the limit for a simple contract claim is six years from when the cause of action accrued ([Limitation Act 1980, section 5](https://www.legislation.gov.uk/ukpga/1980/58/section/5)). Check your own agreements and get advice on any old claim that is worth real money.
+
+## What the VAT rules mean for rebates
+
+A rebate is not just a payment. It reduces the price of goods you already bought, and that changes VAT on both sides.
+
+**Germany.** When the taxable amount of a supply changes, the supplier corrects the VAT it owes and the customer corrects its input VAT, for the period in which the change happened ([§ 17 (1) UStG](https://dejure.org/gesetze/UStG/17.html), sentences 1, 2 and 8). A year-end bonus of €30,000 net therefore means €5,700 less input VAT at 19 %, booked in the right period. A rebate received as a lump sum and booked as "other income" leaves your input VAT too high, and a tax audit will find it.
+
+**UK.** HMRC's VAT guide treats a discount that depends on something happening later, such as reaching a purchase target, as contingent: VAT is first based on the full price, and when the discount is earned the value is reduced and the VAT can be adjusted by credit note ([VAT Notice 700, paragraph 7.3.2](https://www.gov.uk/guidance/vat-guide-notice-700)). Where the customer can reclaim all the VAT, supplier and customer may agree not to adjust the original charge; otherwise both adjust, and the supplier issues a credit note and keeps a copy ([VAT Notice 700, paragraph 18.2.1](https://www.gov.uk/guidance/vat-guide-notice-700)).
+
+So the rebate file is also a tax file. Each claim needs the agreement, the calculation, the credit note or payment, and how VAT was handled. This is exactly the paperwork a structured process produces as a side effect.
+
+## What AI does, step by step
+
+<Flow title="From rebate agreement to booked credit note" caption="AI reads, calculates, watches and drafts. Buyers negotiate, finance approves every claim and booking.">
+<Step title="Read the agreements" who="AI" tone="ai" time="once per agreement">Conditions sheets, bonus letters and follow-up emails read and turned into structured terms: period, basis, tiers, product groups, exclusions, conditions, payment form. Every term keeps a link to the clause it came from.</Step>
+<Step title="Confirm the rules" who="Buyer" tone="human" time="minutes per supplier">The buyer who negotiated the deal checks the extracted terms and fixes anything ambiguous. Unclear clauses are flagged, never guessed.</Step>
+<Step title="Map the turnover" who="AI" tone="ai" time="monthly">Purchases from the ERP mapped to each agreement's product groups, including drop-shipments and items coded as miscellaneous. Lines that could belong to two agreements go to a person.</Step>
+<Step title="Watch the tiers" who="AI" tone="ai" time="monthly">Running total, forecast to year end and distance to the next tier per supplier. The buyer gets a short note when a tier is within reach or a condition is at risk.</Step>
+<Step title="Draft claims and accruals" who="AI" tone="ai" time="year end">Claim letter per supplier with the calculation attached, plus an accrual list with the VAT effect for finance and your accountant.</Step>
+<Step title="Approve and check" who="Finance" tone="human" time="January to March">Finance approves and sends the claims. Incoming credit notes are matched against them and differences are listed for follow-up.</Step>
+</Flow>
+
+The hard part is not the arithmetic. A spreadsheet can multiply turnover by a percentage. The hard parts are reading agreements written in every possible format and mapping messy ERP product data to what the agreement meant. That is where a language model is genuinely useful, as long as every extracted term stays traceable to its clause and a buyer signs it off once.
+
+<Callout title="The software calculates. People decide what to claim." tone="warning">
+No claim should go to a supplier because the software suggested it. Each claim carries the clause, the turnover it is based on and the calculation, and a person in finance approves it. Disputes with a supplier stay with the buyer who knows the relationship.
+</Callout>
+
+## What it is worth
+
+<Calc title="Napkin math: a wholesaler with 90 staff and €40 million turnover" caption="All inputs are assumptions for illustration, apart from the staff cost per hour, which is Eurostat's 2024 employee benefits expense per hour worked in German wholesale (sbs_ovw_act). Replace them with your own numbers." rows={[
+  ["Goods bought for resale (assumption, in line with the sector's 77 %)", "€30.8 million"],
+  ["Suppliers with a rebate agreement (assumption)", "60"],
+  ["Hours per supplier per year on calculation, claims and checking credit notes (assumption)", "6"],
+  ["Hours per year on rebates", "about 360"],
+  ["Value at €41.08 staff cost per hour (Eurostat), before overheads", "about €14,800 a year"],
+  ["Rebates missed today through tiers, mapping, conditions and short credit notes (assumption)", "0.3 % of purchases, €92,000"],
+  ["Recovered by watching tiers and checking every credit note (assumption: half of it)", "about €46,000 a year"]
+]} />
+
+The hours are the smaller part. The bigger number is the missed money, and that is also the number you can measure yourself before spending anything: recalculate last year's rebates for your ten biggest suppliers and compare the result with what you received.
+
+## A four-week first project
+
+<Timeline title="Four-week rebate pilot" caption="Scoped and quoted up front after a free first conversation. Your ERP stays as it is. Nothing is sent to a supplier without approval.">
+<Phase when="Week 1" title="Agreements and data">The 2026 agreements for your 20 biggest suppliers, the purchase data for the year and the credit notes received so far. I measure how long last year's rebate round took and who did what.</Phase>
+<Phase when="Week 2" title="Agreements into rules">Each agreement turned into structured terms with links to the clauses. Your buyers confirm them, and ambiguous clauses go on a list to clear with the supplier.</Phase>
+<Phase when="Week 3" title="Recalculate 2026">Turnover mapped to agreements and the 2026 rebates recalculated. The result is compared with what has been claimed and received, giving a list of open and short claims with the evidence for each.</Phase>
+<Phase when="Week 4" title="Claims, accruals and 2027">Claim drafts and the accrual list for the year-end accounts, with the VAT effect. The 2027 agreements loaded so the monthly tier watch can start in February.</Phase>
+</Timeline>
+
+At the end you have a recalculation of last year's rebates on your own data, a list of what is still owed, the claim drafts and a clear decision: roll it out to all suppliers, keep it for the top 20, put the money into your ERP's rebate module instead, or stop. If your ERP already has a rebate module that would do the job once the agreements are entered properly, I'll tell you that.
+
+<Checklist title="Before you start" items={[
+  "Collect this year's rebate agreements, bonus letters and the follow-up emails from annual reviews",
+  "Export purchases for 2026 by supplier, item and product group, including drop-shipments",
+  "List the credit notes and rebate payments received for 2026 and 2025",
+  "Note which claims were disputed or refused last year, and why",
+  "Ask your accountant how rebates and their VAT were booked in the last accounts",
+  "Name one buyer and one person in finance who sign off rules and claims"
+]} />
+
+## Questions about AI for supplier rebates
+
+### What does AI do with supplier rebates?
+
+It reads rebate agreements in any format and turns them into checkable rules, maps ERP purchases to each agreement, calculates what every supplier owes, warns buyers when a tier is within reach and drafts the year-end claims, the accrual list and the check of incoming credit notes. Buyers confirm the rules and finance approves every claim.
+
+### Don't ERP systems already handle rebates?
+
+Many have a rebate or bonus module, and if yours works, use it. The trouble is usually getting the agreements into it: tiered, growth and conditional bonuses, exclusions and side agreements by email. Reading those and keeping the module current is the manual work this replaces.
+
+### How long can I claim a missed rebate?
+
+In Germany the regular limitation period is three years from the end of the year in which the claim arose and you knew about it (§§ 195, 199 BGB), unless your agreement says otherwise. In England and Wales it is six years for a simple contract claim (Limitation Act 1980, s. 5). Many agreements set their own, shorter claim deadlines, so check them first.
+
+### Does a rebate change my VAT?
+
+Yes. In Germany a rebate reduces the taxable amount, so the supplier corrects its VAT and you correct your input VAT for the period of the change (§ 17 UStG). In the UK a target-based discount is adjusted by credit note, unless both sides agree not to adjust where the customer can reclaim all the VAT (VAT Notice 700, 18.2).
+
+### Does this work for the bonuses we give our own customers?
+
+The same reading and calculation works for customer rebates, with the roles reversed. Start with supplier rebates: the money flows to you, and a recalculation of last year shows quickly whether there is anything to find.
+
+## Recalculate last year before you sign next year
+
+January is the best month for this. Last year's rebate claims are being calculated, and the next round of annual reviews is about to start. A recalculation of 2026 tells you what you are owed, and it also shows which tiers and conditions were worth having when you sit down with your suppliers for 2027.
+
+If your rebate agreements live in folders and the calculation in a spreadsheet, [tell me roughly how many suppliers you have agreements with and which ERP you use](/contact?intent=improve). I'll tell you what a first month could look like. The same reading of supplier documents keeps [supplier price lists](/posts/ai-for-wholesalers-supplier-price-list-updates) current, checks [supplier order confirmations](/posts/ai-for-manufacturers-supplier-order-confirmations) and matches [supplier invoices](/posts/ai-for-supplier-invoice-processing) against orders and goods received.
