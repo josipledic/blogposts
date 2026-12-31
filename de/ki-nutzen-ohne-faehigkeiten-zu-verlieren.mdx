@@ -1,0 +1,144 @@
+---
+id: "ki-nutzen-ohne-faehigkeiten-zu-verlieren"
+translationOf: "use-ai-without-losing-skills"
+title: "KI nutzen, ohne die eigenen Fähigkeiten zu verlieren"
+authorName: "Josip Ledić"
+date: "2026-12-31"
+tags: ["Verständnisschulden", "KI-Einführung", "Kompetenzen", "Comprehension Debt"]
+description: "KI erledigt Arbeit schneller, als ein Team sie verstehen kann. Woran Sie Verständnisschulden erkennen, sechs Gewohnheiten, die vorbeugen, und ein 30-Tage-Plan für Entwicklungsteams und Büro gleichermaßen."
+excerpt: "KI erledigt Arbeit schneller, als ein Team sie verstehen kann. Woran Sie Verständnisschulden erkennen, sechs Gewohnheiten, die vorbeugen, und ein 30-Tage-Plan für Entwicklungsteams und Büro gleichermaßen."
+---
+
+Am schnellsten verliert man eine Fähigkeit, wenn man sie nicht mehr ausübt, aber weiterhin für das Ergebnis verantwortlich ist. In genau diese Lage bringt KI derzeit viele Menschen. Der Assistent schreibt den Code, entwirft das Angebot, ordnet die Belege zu, beantwortet die Kundenanfrage. Ein Mensch gibt frei. Monate später passiert etwas, mit dem der Assistent nicht zurechtkommt, und die Person, die freigibt, stellt fest, dass sie die ersetzte Arbeit selbst nicht mehr beherrscht.
+
+In [Verständnisschulden: Die versteckten Kosten von KI-generiertem Code](/de/posts/verstaendnisschulden-ki-code) habe ich die Forschung dazu zusammengefasst: die Lücke zwischen der Arbeit, die ein Team erzeugt, und dem Teil davon, den noch jemand versteht. Dieser Beitrag ist die praktische Fortsetzung. Woran erkennt man, dass sich solche Schulden aufbauen? Und wie hält man das Verständnis mit dem Output Schritt, ohne auf das Tempo zu verzichten?
+
+Das betrifft zuerst Entwicklerinnen und Entwickler, weil das Problem in der Softwareentwicklung am besten untersucht ist. Dasselbe Muster sehe ich aber in jedem Unternehmen, das ich bei der Automatisierung begleite. Die zweite Hälfte richtet sich deshalb an alle.
+
+## Der Grundsatz dahinter
+
+Das ist das Prinzip, nach dem ich arbeite, und der Rest dieses Beitrags entfaltet es:
+
+<Callout title="Die Arbeit automatisieren, nicht das Verständnis">
+Lassen Sie die KI tippen, entwerfen und suchen. Behalten Sie jemanden, der das Ergebnis erklären und prüfen kann und es von Hand erledigen kann, wenn das Werkzeug ausfällt.
+</Callout>
+
+Das ist keine Nostalgie. Die besten verfügbaren Daten zeigen, dass dasselbe Werkzeug Menschen schärfer oder stumpfer machen kann, je nachdem, wie sie es nutzen. In der [Studie von Anthropic aus dem Jahr 2026](https://www.anthropic.com/research/AI-assistance-coding-skills) erreichten Entwickler, die sich Code schreiben ließen und dann so lange nachfragten, bis sie ihn verstanden, 86 % in einem Verständnisquiz. Wer einfach alles abgab, kam auf 39 %, wer die KI vor allem zum Debuggen einsetzte, auf 24 %. Derselbe Assistent, dieselbe Aufgabe, dieselbe Zeit.
+
+## Wo Verständnisschulden entstehen
+
+Sie entstehen dort, wo drei Dinge zusammenkommen: Die KI erledigt einen großen Teil der Arbeit, die Arbeit ist wichtig, und die Verantwortlichen verstehen sie weniger gut als früher.
+
+<Matrix title="Wo Verständnisschulden entstehen" caption="Das Feld oben links ist das Problem: viel KI-Arbeit, die im Team niemand nachvollziehen oder prüfen könnte. Ziel ist, Arbeit nach rechts zu verschieben, nicht nach unten." xLabel="Wie gut das Team die Arbeit versteht" yLabel="Wie viel der Arbeit die KI erledigt" quadrants={[
+  { title: "Verständnisschulden", text: "Die KI erledigt das meiste, und niemand könnte es sicher prüfen, ändern oder selbst machen. Wirkt effizient, bis etwas bricht.", highlight: true },
+  { title: "Echte Hebelwirkung", text: "Die KI erledigt das meiste, und das Team versteht es gut genug, um Fehler zu erkennen und zu übernehmen. Hier wollen Sie hin.", highlight: true },
+  { title: "Lernfeld", text: "Wenig KI und noch wenig Verständnis: neue Mitarbeitende, neue Systeme. Hier ist KI als Lehrer sinnvoll, nicht als Ghostwriter." },
+  { title: "Von Hand und sicher", text: "Verstanden und manuell erledigt. Oft ein guter Kandidat für behutsame Automatisierung." }
+]} />
+
+In der Softwareentwicklung ist das Feld oben links die Codebasis, die niemand mehr mit gutem Gefühl ändert. Im Betrieb sieht es eher so aus:
+
+- **Preise und Angebote**, die eine KI aus früheren Aufträgen ableitet, während sich niemand mehr erinnert, wie die Kalkulation ursprünglich zustande kam.
+- **Buchungskategorien**, die ein Werkzeug vorschlägt und die ein Jahr lang übernommen werden, bis die Steuerberaterin fragt, warum ein Aufwand so gebucht wurde.
+- **Kundenantworten**, die eine KI entwirft und die sich langsam von dem entfernen, was das Unternehmen tatsächlich anbietet, weil sie niemand mehr genau liest.
+- **Automatisierungen** zwischen Shop, CRM und Rechnungsprogramm, an einem Nachmittag mit KI-Hilfe gebaut, die niemand reparieren kann, wenn sich eines der Systeme ändert.
+- **Verträge und Richtlinien** aus Vorlagen, die im Unternehmen niemand einem Kunden Klausel für Klausel erklären könnte.
+
+In keinem dieser Fälle versagt die KI. Es versagt die Übergabe zwischen der KI und den Menschen, die verantwortlich bleiben.
+
+## Warnsignale
+
+Verständnisschulden sind schwer zu erkennen, weil die Ergebnisse weiterhin gut aussehen. Auf diese Zeichen achte ich, bei Entwicklungsteams wie bei allen anderen:
+
+<Checklist title="Anzeichen, dass sich Verständnisschulden aufbauen" items={[
+  "Kleine Änderungen werden aufgeschoben, weil niemand absehen kann, was sie sonst noch berühren",
+  "Nur eine Person kann ein System gefahrlos anfassen, und sie promptet eher neu, als dass sie es durchdenkt",
+  "Antworten auf die Frage nach dem Warum beginnen mit: Das hat die KI so vorgeschlagen",
+  "Wenn das KI-Werkzeug ein Problem nicht lösen kann, bleibt es ungelöst",
+  "Kleine Änderungen dauern länger als vor einem Jahr, obwohl insgesamt mehr entsteht",
+  "Neue Kolleginnen und Kollegen können die Arbeit nicht von denen lernen, die sie machen",
+  "Seit Monaten hat niemand die Aufgabe von Hand erledigt, und niemand ist sicher, ob er es noch könnte"
+]} />
+
+Wenn Ihnen drei oder mehr davon bekannt vorkommen, sind die Schulden schon da. Das ist kein Grund zur Sorge, wohl aber ein Grund, sie abzubauen, bevor ein Ausfall, eine Prüfung oder eine Kündigung es erzwingt.
+
+## Sechs Gewohnheiten, mit denen das Verständnis Schritt hält
+
+Sie stammen aus der Forschung und aus dem, was sich in der Praxis bewährt hat. Keine davon braucht ein neues Werkzeug, die meisten kosten Minuten, nicht Tage.
+
+### 1. Die Erklärregel
+
+Bevor etwas, das eine KI erstellt hat, das Team verlässt, muss eine Person es ohne geöffnetes Werkzeug erklären können: was es tut, warum es so gemacht ist und was passiert, wenn es falsch ist. Margaret-Anne Storey, die [kognitive Schulden in Softwareteams untersucht](https://margaretstorey.com/blog/2026/02/09/cognitive-debt/), empfiehlt, dass mindestens ein Mensch jede KI-generierte Änderung vollständig versteht, bevor sie ausgeliefert wird.
+
+Für Entwickler heißt das, dass sie den Pull Request im Review erläutern können. Im Büro heißt es, dass die Person, die ein Angebot verschickt, für jede Zahl sagen kann, woher sie kommt.
+
+### 2. Die Gründe festhalten, nicht nur die Ergebnisse
+
+KI liefert Ergebnisse. Gründe bewahrt sie nicht auf. Halten Sie in ein, zwei Sätzen fest, warum etwas so entschieden wurde, und zwar dort, wo später jemand nachsieht: im Pull Request, im Ticket, als Notiz zur Preisliste, als Kommentar in der Automatisierung. Peter Naur hat schon 1985 argumentiert, dass ein Programm eigentlich die Theorie in den Köpfen seiner Entwickler ist. Die Gründe sind der Teil dieser Theorie, den man sichern kann, bevor er das Unternehmen verlässt.
+
+### 3. Arbeitspakete klein genug halten
+
+Eine Änderung mit 2.000 Zeilen oder 40 KI-Entwürfe auf einmal werden schnell durchgewunken, weil gründliches Lesen anstrengend ist. Also wird überflogen und freigegeben. Machen Sie die Einheiten kleiner: kürzere Pull Requests, weniger Entwürfe pro Prüfrunde, eine Automatisierungsstufe nach der anderen. Die Einheit der Prüfung ist die Einheit des Verstehens.
+
+### 4. Erst fragen, dann abgeben
+
+Der größte Unterschied in der Anthropic-Studie lag zwischen Menschen, die sich von der KI etwas erklären ließen, und Menschen, die sie einfach machen ließen. Machen Sie das Fragen zur Gewohnheit. Lassen Sie sich vor dem Übernehmen von Code den Ansatz und die verworfenen Alternativen erklären. Fragen Sie vor dem Versenden eines Entwurfs, warum er so formuliert ist. Die meisten KI-Werkzeuge bieten inzwischen auch Lern- oder Erklärmodi an. Nutzen Sie sie für Arbeit, für die Sie später geradestehen.
+
+### 5. Bewusst von Hand üben
+
+Die Luftfahrt hat das auf die harte Tour gelernt. 2013 veröffentlichte die US-Luftfahrtbehörde FAA einen [Sicherheitshinweis](https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO13002.pdf), in dem sie Fluggesellschaften aufforderte, Piloten mehr manuell fliegen zu lassen, nachdem ihre Daten eine Zunahme von Fehlern beim Handflug gezeigt hatten. Die Einsicht geht auf Lisanne Bainbridges Aufsatz [„Ironies of Automation“](https://doi.org/10.1016/0005-1098(83)90046-8) von 1983 zurück: Je mehr die Automatisierung übernimmt, desto weniger Übung haben Menschen genau für die Momente, in denen sie übernehmen müssen.
+
+Planen Sie diese Übung in die Woche ein. Entwickler beheben in ihren eigenen Systemen einige Fehler und bauen einige Funktionen ohne Assistenten. Wer KI-Buchungsvorschläge freigibt, bucht einmal im Jahr einen Monat von Hand. Wer die Automatisierungen betreut, skizziert eine davon einmal von Grund auf neu. Eine [Studie mit Endoskopikern](https://doi.org/10.1016/S2468-1253(25)00133-5) fand, dass ihre Erkennungsrate ohne KI innerhalb weniger Monate der Arbeit mit KI von 28,4 % auf 22,4 % sank. Fähigkeiten schwinden schnell, wenn das Werkzeug immer eingeschaltet ist.
+
+### 6. Wissen nie bei einer einzigen Person lassen
+
+Am gefährlichsten sind Verständnisschulden, wenn das verbliebene Verständnis in einem einzigen Kopf steckt. Wechseln Sie ab, wer was prüft. Stellen Sie jedem kritischen System und jedem kritischen Ablauf eine zweite Person zur Seite. Gehen Sie ein paar Mal im Jahr gemeinsam durch, wie die wichtigen Teile tatsächlich funktionieren. Storey nennt Pair Programming, Refactoring und regelmäßigen Wissensaustausch als Wege, gemeinsames Verständnis wieder aufzubauen.
+
+## Wie man es ungefähr misst
+
+Eine Standardkennzahl gibt es noch nicht, die Forschung nennt das als offene Frage. Eine [Auswertung von 76 Praxisberichten aus dem Jahr 2026](https://arxiv.org/abs/2610.37888) schlägt vor allem indirekte Signale vor. Diese drei finde ich nützlich, weil sie wenig Aufwand machen:
+
+| Signal | Wie man es prüft | Wie eine gesunde Antwort aussieht |
+| --- | --- | --- |
+| Personen pro System | Für jedes wichtige System und jeden wichtigen Ablauf zählen, wer es ohne KI sicher ändern könnte | Mindestens zwei für alles, was wichtig ist |
+| Änderungsaufwand | Vergleichen, wie lange kleine Routineänderungen heute dauern und wie lange vor einem Jahr | Gleich oder kürzer, nicht länger, während der Output wächst |
+| Erklärquote | Wie oft kann jemand im Review seine Änderung ohne geöffnetes Werkzeug erklären? | Fast immer |
+
+## Ein 30-Tage-Plan
+
+Sie brauchen dafür kein Programm und kein Richtliniendokument. Für ein kleines Team reicht das hier:
+
+<Timeline title="Verständnisschulden in 30 Tagen abbauen" caption="Funktioniert im Entwicklungsteam, im Büro und in gemischten Teams. KI wird die ganze Zeit weiter genutzt.">
+<Phase when="Woche 1" title="Bestandsaufnahme">Wichtige Systeme und Abläufe auflisten. Zu jedem notieren, wer es ohne KI ändern oder selbst erledigen könnte. Alles mit einem oder keinem Namen markieren.</Phase>
+<Phase when="Woche 2" title="Erklärregel einführen">Alles, was eine KI erstellt und das Team verlässt, muss jemand erklären können: Code, Angebote, Kundenantworten, Buchungen.</Phase>
+<Phase when="Woche 3" title="Üben">Jede Person erledigt eine echte Aufgabe aus einem markierten Bereich von Hand und erklärt sie einer Kollegin oder einem Kollegen. Wiederentdeckte Gründe werden aufgeschrieben.</Phase>
+<Phase when="Woche 4" title="Verteilen">Jedem markierten Bereich eine zweite Person zuordnen. Einen festen Termin für einen kurzen Rundgang und eine Übungsaufgabe von Hand einplanen.</Phase>
+</Timeline>
+
+Nach einem Monat wissen Sie, wo das Risiko liegt, Sie bauen keine neuen Schulden mehr auf und haben begonnen, die alten abzutragen. Und zwar ohne die Bereiche zu bremsen, in denen KI wirklich hilft.
+
+## Wie ich das in Kundenprojekten handhabe
+
+Der Großteil meiner Arbeit besteht darin, kleinen Unternehmen zu helfen, Handarbeit mit KI zu automatisieren. Verständnisschulden sind der Teil, den ich dabei am ernstesten nehme. Ein Betrieb, der zehn Stunden pro Woche spart und dann nicht mehr arbeitsfähig ist, wenn das Werkzeug ausfällt, hat ein schlechtes Geschäft gemacht.
+
+Deshalb gehören zu jedem Projekt drei Dinge. Eine schriftliche Erklärung in verständlicher Sprache, was die Automatisierung tut und warum. Ein Übergabetermin, bei dem die Verantwortlichen mir den Ablauf erklären, nicht umgekehrt. Und ein manueller Ersatzweg, den jemand im Team tatsächlich geübt hat. Die Automatisierung soll Ihr Team schneller machen, nicht zu Fremden in der eigenen Arbeit.
+
+Wenn Sie KI im Unternehmen einführen und dabei keine solchen Schulden aufbauen möchten, [schreiben Sie mir, was Sie automatisieren wollen](/de/kontakt?intent=improve). Ich sage Ihnen ehrlich, wo KI hilft und wo ein Mensch klar das letzte Wort behalten sollte.
+
+## Häufige Fragen
+
+### Macht KI Menschen schlechter in ihrem Beruf?
+
+Nicht zwangsläufig. Die Forschung zeigt, dass es auf die Nutzung ankommt. Wer das Denken abgibt, verliert Fähigkeiten. Wer KI zum Erklären, Hinterfragen und Prüfen nutzt, kann sie erhalten und lernt manchmal sogar schneller.
+
+### Sollten Berufseinsteiger auf KI verzichten?
+
+Nein, aber sie sollten sie anders nutzen. Einsteiger bauen gerade das Verständnis auf, auf das sich Erfahrene später verlassen. Sie profitieren am meisten davon, sich von der KI erklären zu lassen statt sie produzieren zu lassen. Geben Sie ihnen Aufgaben, deren Ergebnis sie anschließend erklären müssen.
+
+### Ist das nicht dasselbe wie beim Taschenrechner?
+
+Teilweise. Den Taschenrechner haben wir akzeptiert, weil Rechnen selten der Teil der Arbeit ist, der Urteilsvermögen verlangt. KI ist anders, weil sie inzwischen auch die denkenden Teile übernimmt: Entwurf, Diagnose, Formulierung, Kalkulation. Genau diese Fähigkeiten braucht man, wenn etwas schiefgeht.
+
+### Was ist der Unterschied zwischen Verständnisschulden und kognitiven Schulden?
+
+Beide Begriffe beschreiben dasselbe Problem. Verständnisschulden (Comprehension Debt), ein Begriff aus der Softwareentwicklung, betonen die Lücke zwischen Output und Verständnis. Kognitive Schulden, wie Margaret-Anne Storey und eine Studie des MIT Media Lab sie nennen, betonen das Verständnis, das in den Köpfen und im Team fehlt.

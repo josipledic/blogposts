@@ -1,0 +1,160 @@
+---
+id: "verstaendnisschulden-ki-code"
+translationOf: "comprehension-debt"
+title: "Verständnisschulden: Die versteckten Kosten von KI-generiertem Code"
+authorName: "Josip Ledić"
+date: "2026-12-31"
+tags: ["Verständnisschulden", "KI in der Softwareentwicklung", "Softwareentwicklung", "Comprehension Debt"]
+description: "Verständnisschulden (Comprehension Debt) sind die Lücke zwischen dem Code, den ein Team ausliefert, und dem, was davon noch jemand versteht. Was die Forschung zeigt und warum das Problem hinter grünen Tests verborgen bleibt."
+excerpt: "Verständnisschulden (Comprehension Debt) sind die Lücke zwischen dem Code, den ein Team ausliefert, und dem, was davon noch jemand versteht. Was die Forschung zeigt und warum das Problem hinter grünen Tests verborgen bleibt."
+---
+
+Wer seit einem Jahr mit KI-Programmierwerkzeugen arbeitet, kennt diese Situation. Eine Fehlermeldung kommt herein, zu einer Funktion, die vor Monaten live gegangen ist. Der Code sieht ordentlich aus, die Tests sind grün, der Pull Request wurde freigegeben. Dann öffnet jemand die Datei, um eine eigentlich kleine Änderung zu machen, und merkt: Niemand im Team kann erklären, warum der Code so funktioniert, wie er funktioniert. Die Kollegin, die ihn übernommen hat, erinnert sich an den Prompt. An eine Entscheidung erinnert sie sich nicht.
+
+Für dieses Problem gibt es inzwischen einen Begriff: **Verständnisschulden**, im Englischen *Comprehension Debt*. Gemeint ist die wachsende Lücke zwischen der Menge an Code in einem System und dem Teil davon, den ein Mensch wirklich versteht. In diesem Beitrag geht es darum, woher der Begriff kommt, was die Forschung bisher zeigt und warum Verständnisschulden ein anderes und gefährlicheres Problem sind als die technischen Schulden, über die wir längst zu reden gelernt haben.
+
+Ich schreibe das nicht gegen KI-Werkzeuge. Ich arbeite jeden Tag mit ihnen und begleite Unternehmen bei der Einführung. Ich schreibe es, weil die Branche derzeit vor allem misst, wie schnell KI-gestützte Arbeit ist, und kaum, was sie kostet. Und eine Schuld, die man nicht misst, kann man auch nicht steuern.
+
+## Eine kurze Definition
+
+Der Begriff stammt von Jason Gorman, der ihn im September 2025 in einem Beitrag mit dem Titel [„Comprehension debt: the ticking time bomb of LLM-generated code“](https://codemanship.wordpress.com/2025/09/30/comprehension-debt-the-ticking-time-bomb-of-llm-generated-code/) einführte. Seine Definition ist praktisch: Verständnisschulden sind die zusätzliche Zeit, die man braucht, um Code zu verstehen, bevor man ihn ändern kann, ohne etwas kaputt zu machen. Wenn ein Team schneller Code erzeugt, als es ihn versteht, häuft sich diese Zeit an.
+
+Bekannt gemacht hat die Idee Anfang 2026 Addy Osmani mit einem Essay, den später auch [O'Reilly Radar](https://www.oreilly.com/radar/comprehension-debt-the-hidden-cost-of-ai-generated-code/) veröffentlichte. Margaret-Anne Storey, Professorin für Software Engineering an der University of Victoria, spricht von [kognitiven Schulden](https://margaretstorey.com/blog/2026/02/09/cognitive-debt/): Schulden, die nicht im Code liegen, sondern in den Köpfen der Entwicklerinnen und Entwickler.
+
+<Callout title="Verständnisschulden in einem Satz">
+Code, den Ihr Team ausgeliefert hat, aber ohne das Werkzeug, das ihn geschrieben hat, nicht sicher erklären, ändern oder debuggen könnte.
+</Callout>
+
+## Die Idee ist älter als KI
+
+Neu ist der Gedanke nicht, und gerade deshalb nehme ich ihn ernst.
+
+1985 schrieb der dänische Informatiker Peter Naur den Aufsatz [„Programming as Theory Building“](https://pages.cs.wisc.edu/~remzi/Naur.pdf). Seine These: Ein Programm ist nicht eigentlich sein Quellcode. Es ist eine Theorie in den Köpfen der Menschen, die es gebaut haben. Wozu das Programm da ist, warum jeder Teil so gestaltet ist, wie er ist, und wie man es ändern kann, ohne seinen Zweck zu verfehlen. Der Code ist nur die schriftliche Spur dieser Theorie. Verlässt das Team, das die Theorie trägt, das Projekt, ist das Programm nach Naur praktisch tot, auch wenn der Code weiterläuft.
+
+Zwei Jahre zuvor hatte die Psychologin Lisanne Bainbridge [„Ironies of Automation“](https://doi.org/10.1016/0005-1098(83)90046-8) veröffentlicht, einen kurzen Aufsatz über Leitstände in der Industrie, der in Luftfahrt und Anlagensicherheit bis heute zitiert wird. Ihr Punkt: Wer die Routinearbeit automatisiert, lässt dem Menschen die schwierigste Aufgabe übrig, nämlich einzugreifen, wenn die Automatisierung versagt. Wer aber nur noch überwacht, übt kaum noch. Fähigkeiten und Systemverständnis schwinden genau dann, wenn man sie am dringendsten braucht.
+
+Zusammen ergibt das die Form der Verständnisschulden. KI kann heute die schriftliche Spur erzeugen, ohne dass irgendjemand die Theorie dazu bildet. Und je zuverlässiger sie das tut, desto weniger Übung bekommen die Menschen darin.
+
+## Was die Forschung bisher zeigt
+
+Die Forschung ist jung. Die meisten Studien sind klein, manche beruhen auf Selbstauskünften. Aber sie zeigen in dieselbe Richtung, und einige sind sorgfältig angelegt.
+
+<Stats title="Vier Ergebnisse, die man kennen sollte" caption="Kleine Stichproben und kurze Zeiträume in den meisten Studien. Als übereinstimmende Warnsignale lesen, nicht als endgültige Messwerte.">
+  <Stat value="17 Punkte" label="niedrigeres Quizergebnis (50 % statt 67 %) bei Entwicklern, die eine neue Bibliothek mit KI-Hilfe lernten, ohne nennenswerte Zeitersparnis" source="Anthropic, randomisierte Studie mit 52 Entwicklern, 2026" href="https://www.anthropic.com/research/AI-assistance-coding-skills" />
+  <Stat value="19 %" label="langsamer arbeiteten erfahrene Open-Source-Entwickler mit KI, hielten sich aber für 20 % schneller" source="METR, randomisierte Studie mit 16 Entwicklern, 2025" href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" />
+  <Stat value="28,4 % → 22,4 %" label="Adenom-Erkennungsrate von Endoskopikern ohne KI, vor und nach einigen Monaten Arbeit mit KI" source="Lancet Gastroenterology & Hepatology, 2025" href="https://doi.org/10.1016/S2468-1253(25)00133-5" />
+  <Stat value="6,6 %" label="der Entwickler würden KI-Ergebnissen bei wichtigen Entscheidungen vertrauen" source="Stack Overflow Developer Survey 2026, laut The Register" href="https://theregister.com/software/2026/10/10/stack-overflow-survey-finds-devs-hooked-on-ai-but-not-totally-sold-on-its-judgment/5301662" />
+</Stats>
+
+### Mit KI lernen: schneller fertig, weniger verstanden
+
+Die bisher klarste Studie stammt von Anthropic selbst. In einer [randomisierten kontrollierten Studie vom Januar 2026](https://www.anthropic.com/research/AI-assistance-coding-skills) lernten 52 überwiegend junge Entwicklerinnen und Entwickler Trio kennen, eine Python-Bibliothek, die keiner von ihnen kannte, und bauten damit zwei kleine Funktionen. Die Hälfte hatte einen KI-Assistenten, die andere Hälfte programmierte von Hand. Danach beantworteten alle ein Quiz zu den Konzepten, die sie gerade verwendet hatten.
+
+Die KI-Gruppe war etwa zwei Minuten schneller, ein Unterschied, der statistisch nicht belastbar ist. Im Quiz erreichte sie 50 %, die Handarbeitsgruppe 67 %. Am größten war der Abstand bei Fragen zur Fehlersuche, also genau bei der Fähigkeit, die man braucht, wenn KI-Code versagt.
+
+Interessanter ist das Detail. Wie die Teilnehmenden den Assistenten nutzten, war wichtiger als die Frage, ob sie ihn nutzten.
+
+<Bars title="Quizergebnis nach Art der KI-Nutzung" unit=" %" caption="Durchschnittliches Quizergebnis je Nutzungsmuster. Sehr kleine Gruppen (2 bis 7 Personen), also als Muster lesen, nicht als genaue Rangfolge. Die Handarbeitsgruppe erreichte im Schnitt 67 %." source="Anthropic, How AI assistance impacts the formation of coding skills" href="https://www.anthropic.com/research/AI-assistance-coding-skills" data={[
+  { label: "Code erzeugen lassen, dann nachgefragt, bis er verstanden war", value: 86 },
+  { label: "Code zusammen mit Erklärungen angefordert", value: 68 },
+  { label: "Nur Verständnisfragen gestellt, Fehler selbst behoben", value: 65 },
+  { label: "Den gesamten Code der KI überlassen", value: 39, highlight: true },
+  { label: "Erst gefragt, dann nach und nach alles abgegeben", value: 35, highlight: true },
+  { label: "KI zum Debuggen und Prüfen statt zum Verstehen genutzt", value: 24, highlight: true }
+]} />
+
+Die drei schwachen Muster haben eines gemeinsam: Die KI hat gedacht, der Mensch hat abgenickt. Bei den drei starken Mustern blieb der Mensch im Verständnis eingebunden, auch wenn die KI den Großteil des Codes schrieb. Die Autoren formulieren es deutlich: Geistige Anstrengung, „und sogar schmerzhaftes Steckenbleiben“, gehört vermutlich dazu, wenn echte Beherrschung entstehen soll.
+
+### Die Wahrnehmungslücke
+
+In einer [Studie der Forschungsgruppe METR aus dem Jahr 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) bearbeiteten 16 erfahrene Open-Source-Maintainer 246 echte Aufgaben in Codebasen, die sie gut kannten. Zufällig wurde festgelegt, ob KI erlaubt war oder nicht. Mit KI brauchten sie 19 % länger. Vorher hatten sie mit 24 % Zeitersparnis gerechnet, und hinterher schätzten sie immer noch, die KI habe ihnen 20 % gespart.
+
+Die Studie ist klein und wurde mit Werkzeugen von Anfang 2025 durchgeführt. METR warnt selbst davor, daraus „KI macht Entwickler langsamer“ abzuleiten. Ich zitiere sie aus einem anderen Grund: Sie zeigt, dass Menschen schlecht einschätzen können, was KI mit ihrer Arbeit macht. Wer eine Verlangsamung um 19 % nicht spürt, wird kaum spüren, wie sein Verständnis einer Codebasis nachlässt.
+
+### Auch außerhalb der Software schwinden Fähigkeiten
+
+Das eindrücklichste Ergebnis kommt aus der Medizin. Eine [multizentrische Studie aus Polen](https://doi.org/10.1016/S2468-1253(25)00133-5), 2025 in The Lancet Gastroenterology & Hepatology erschienen, untersuchte erfahrene Endoskopiker, die ein KI-System zur Polypenerkennung in der Darmspiegelung einsetzten. Als dieselben Ärztinnen und Ärzte später ohne KI untersuchten, war ihre Erkennungsrate von 28,4 % auf 22,4 % gesunken. Die Studie ist eine Beobachtungsstudie, andere Faktoren können mitspielen. Aber es ist ein gemessener Rückgang einer echten Fähigkeit, bei erfahrenen Fachleuten, innerhalb von Monaten.
+
+Ähnliche Signale gibt es in der Wissensarbeit allgemein. In einer [Befragung von 319 Wissensarbeitern](https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf) durch Microsoft Research und die Carnegie Mellon University ging hohes Vertrauen in KI mit weniger kritischem Denken einher, hohes Vertrauen in die eigenen Fähigkeiten mit mehr. Und eine [Studie des MIT Media Lab](https://www.media.mit.edu/publications/your-brain-on-chatgpt/), die beim Schreiben von Aufsätzen die Hirnaktivität maß, fand in der ChatGPT-Gruppe die schwächste neuronale Beteiligung und das geringste Gefühl, den eigenen Text wirklich verfasst zu haben. Die Forschenden nannten das „kognitive Schulden“. Die Studie erschien als Preprint mit einer kleinen Stichprobe, ist also ein Hinweis und kein Beweis. Aber sie passt ins Bild.
+
+## Warum Verständnisschulden schlimmer sind als technische Schulden
+
+Technische Schulden sind eine brauchbare Metapher, und Teams haben gelernt, mit ihnen umzugehen. Verständnisschulden verhalten sich in drei wichtigen Punkten anders.
+
+<Split title="Technische Schulden und Verständnisschulden im Vergleich" leftTitle="Technische Schulden" rightTitle="Verständnisschulden" left={[
+  "Liegen im Code",
+  "Sichtbar: Duplikate, verworrene Module, langsame Builds",
+  "Erzeugen täglich Reibung und fallen deshalb auf",
+  "Meist weiß jemand, wo sie liegen und warum man sie eingegangen ist",
+  "Werden durch Refactoring abgebaut"
+]} right={[
+  "Liegen in den Köpfen, genauer: in der Lücke, wo Verständnis sein sollte",
+  "Unsichtbar: Der Code kann sauber und gut getestet sein",
+  "Erzeugen falsche Sicherheit, bis etwas bricht",
+  "Oft hat niemand entschieden, sie einzugehen",
+  "Werden nur abgebaut, indem Menschen das System neu verstehen"
+]} />
+
+**Sie verstecken sich hinter guten Signalen.** Technische Schulden machen sich bemerkbar. Verständnisschulden tun das Gegenteil: KI-Code ist oft aufgeräumter und besser getestet als das, was ein müder Mensch schreibt. Eine aktuelle [Auswertung von 76 Praxisberichten](https://arxiv.org/abs/2610.37888), an der auch Storey beteiligt ist, beschreibt kognitive Schulden als etwas, das sich „unbemerkt hinter funktionierendem Code und bestandenen Tests“ ansammeln kann. Geschwindigkeit, Anzahl der Pull Requests und Testabdeckung sehen gut aus, bis sie es plötzlich nicht mehr tun.
+
+**Man geht sie unbeabsichtigt ein.** Technische Schulden nimmt ein Team aus einem Grund in Kauf: eine Frist, ein Prototyp, der zum Produkt wurde. Bei Verständnisschulden gibt es diesen Moment meist nicht. Sie entstehen Pull Request für Pull Request, und jeder einzelne war für sich genommen vernünftig.
+
+**Sie werden im ungünstigsten Moment fällig.** Bezahlt wird, wenn etwas Unerwartetes passiert: ein nächtlicher Ausfall, eine Sicherheitslücke, ein Kunde mit einem Sonderfall, eine neue gesetzliche Vorgabe oder das KI-Werkzeug selbst, das sich an einem Fehler im Kreis dreht. Genau dann braucht man jemanden, der das System versteht, und genau dann ist keine Zeit, es zu lernen.
+
+## Wie die Rechnung kommt
+
+Storey erzählt von einem studentischen Team, das sie betreute. Es kam schnell voran und lieferte mühelos Funktionen. In der siebten Woche konnte es keine einfache Änderung mehr vornehmen, ohne an anderer Stelle etwas zu beschädigen. Zuerst gab das Team unordentlichem Code die Schuld. Das eigentliche Problem war aber, dass niemand mehr erklären konnte, warum das System so aufgebaut war. Das gemeinsame Verständnis, schreibt sie, war „zersplittert oder ganz verschwunden“.
+
+Eine [Studie mit 207 Studierenden der Universität Karlstad](https://arxiv.org/abs/2604.13277), die 621 Tagebucheinträge aus einem achtwöchigen Projekt auswertete, fand dieselben Mechanismen im Detail. Studierende übernahmen KI-Code, den sie nicht verstanden, und bezahlten dafür, als sie ihn ändern mussten. Manche erkannten Fehler der KI nicht, weil ihnen das Wissen zur Prüfung fehlte, und die Fehler zeigten sich erst zur Laufzeit. Ein Student schrieb, die KI sei für ihn zur „Krücke“ geworden. Die Studie fand aber auch das Gegenmittel: Wer die KI nutzte, um sich Code erklären zu lassen, und generierten Code so lange umschrieb, bis er ihn verstand, geriet nicht in dieselbe Falle.
+
+In Unternehmen kommt die Rechnung meist in einer dieser Formen:
+
+- **Das Ein-Personen-System.** Nur eine Person kann einen Teil des Codes gefahrlos anfassen, und bei genauerem Hinsehen promptet auch sie eher neu, als dass sie das System durchdenkt.
+- **Die Endlosschleife.** Der Assistent kann einen Fehler in seinem eigenen Code nicht beheben, und kein Mensch kann einspringen, weil niemand das nötige Verständnis aufgebaut hat.
+- **Die gefürchtete Änderung.** Eine kleine fachliche Anforderung dauert Wochen, weil niemand vorhersagen kann, was eine Änderung sonst noch berührt.
+- **Die Einarbeitungsmauer.** Neue Kolleginnen und Kollegen können das System nicht von denen lernen, die es gebaut haben, weil diese es selbst nie ganz verstanden haben.
+
+## Was man dagegen tun kann
+
+Die Antwort ist nicht, auf KI zu verzichten. Die Anthropic-Daten zeigen, dass dasselbe Werkzeug zu Ergebnissen über oder weit unter der Handarbeitsgruppe führen kann, je nachdem, wie man es nutzt. Das Problem ist die Gewohnheit, nicht das Werkzeug.
+
+Einige Vorgehensweisen sind durch Forschung und Erfahrung gut gestützt:
+
+<Checklist title="Damit das Verständnis mit dem Output Schritt hält" items={[
+  "Jemand kann jede Änderung vor dem Merge erklären, ohne dass das Werkzeug offen ist",
+  "Pull Requests bleiben klein genug, um wirklich geprüft zu werden: Die Einheit der Prüfung ist die Einheit des Verstehens",
+  "Entscheidungen werden mit ihrer Begründung festgehalten, nicht nur mit dem Ergebnis",
+  "KI wird genutzt, um Code zu erklären und zu hinterfragen, nicht nur, um ihn zu erzeugen",
+  "Entwicklerinnen und Entwickler beheben in ihren eigenen Systemen regelmäßig Fehler von Hand",
+  "Das Team geht mehrmals im Jahr gemeinsam durch die kritischen Teile des Systems"
+]} />
+
+Wie das im Alltag aussieht, woran man Warnsignale früh erkennt und was das für Teams außerhalb der Softwareentwicklung bedeutet, beschreibe ich im zweiten Teil: [KI nutzen, ohne die eigenen Fähigkeiten zu verlieren](/de/posts/ki-nutzen-ohne-faehigkeiten-zu-verlieren).
+
+## Eine nüchterne Einordnung
+
+Die Debatte über KI und Arbeit zerfällt oft in zwei Lager. Das eine sagt, mit KI müsse man nichts mehr verstehen. Das andere sagt, KI mache uns dumm und gehöre verbannt. Beides deckt sich nicht mit den Daten.
+
+Die Daten sagen etwas Engeres und Nützlicheres. KI kann Arbeit schneller erzeugen, als Menschen sie verstehen. Wer diese Arbeit übernimmt, ohne sie zu verstehen, verliert Fähigkeiten, die er später braucht, und merkt es meist nicht. Wer dieselben Werkzeuge nutzt, um zu fragen, zu erklären und zu prüfen, behält seine Fähigkeiten und lernt manchmal sogar schneller.
+
+Schon 2023, bevor die meisten Teams mit Coding-Agenten arbeiteten, habe ich über [den Verlust an Tiefe in der Softwareentwicklung](/posts/downfall-of-modern-devs-and-academia) geschrieben (auf Englisch). Die Werkzeuge haben sich seitdem stark verändert. Der Grundsatz nicht: Jemand muss das System verstehen, sonst gehört es einem nach und nach nicht mehr.
+
+Wenn Ihr Team viel KI-generierten Code ausliefert und Sie einen Blick von außen möchten, wo das Verständnis dünn geworden ist, [schreiben Sie mir kurz, wie Sie arbeiten](/de/kontakt?intent=improve). Ich schaue es mir gern mit Ihnen an.
+
+## Häufige Fragen
+
+### Wer hat den Begriff Comprehension Debt geprägt?
+
+Jason Gorman führte ihn im September 2025 in seinem Blog Codemanship ein. Addy Osmani machte ihn 2026 bekannt. Margaret-Anne Storey beschreibt mit „kognitiven Schulden“ dasselbe Problem aus der Sicht des Teams.
+
+### Sind Verständnisschulden dasselbe wie technische Schulden?
+
+Nein. Technische Schulden liegen im Code und machen sich durch Reibung bemerkbar. Verständnisschulden liegen im fehlenden Verständnis der Menschen, die für den Code verantwortlich sind, und verstecken sich oft hinter sauberem Code und grünen Tests.
+
+### Führt KI immer zu Verständnisschulden?
+
+Nein. In der Anthropic-Studie schnitten Entwickler, die sich Code erklären ließen oder nur Verständnisfragen stellten, genauso gut oder besser ab als die Handarbeitsgruppe. Die Schulden entstehen, wenn man das Denken abgibt, nicht durch das Werkzeug an sich.
+
+### Wie misst man Verständnisschulden?
+
+Eine Standardkennzahl gibt es noch nicht, die Forschung nennt das ausdrücklich als offene Frage. Brauchbare Näherungen sind: Wie viele Personen können jeden Teil des Systems gefahrlos ändern? Wie lange dauern kleine Änderungen im Verhältnis zu ihrer Größe? Und können Entwickler eine Änderung erklären, ohne dass das KI-Werkzeug offen ist?

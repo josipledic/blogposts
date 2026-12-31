@@ -1,0 +1,159 @@
+---
+id: "comprehension-debt"
+title: "Comprehension Debt: The Hidden Cost of AI-Written Code"
+authorName: "Josip Ledić"
+date: "2026-12-31"
+tags: ["Comprehension debt", "AI-assisted development", "Software engineering", "Cognitive debt"]
+description: "Comprehension debt is the gap between how much code your team ships and how much of it anyone understands. What the research says, why it hides behind passing tests, and how it comes due."
+excerpt: "Comprehension debt is the gap between how much code your team ships and how much of it anyone understands. What the research says, why it hides behind passing tests, and how it comes due."
+---
+
+Every team that has used AI coding tools for a year knows a certain kind of afternoon. A bug report comes in for a feature that shipped months ago. The code looks clean, the tests pass, the pull request was approved. Then someone opens the file to make what should be a ten-minute change and realises that nobody on the team can say why it works the way it does. The person who merged it remembers prompting for it. They do not remember deciding anything.
+
+That afternoon has a name now: **comprehension debt**. It is the growing gap between how much code a system contains and how much of it any person genuinely understands. This post explains where the term comes from, what the evidence says so far, and why it is a different and more dangerous problem than the technical debt we already know how to talk about.
+
+I am not writing this to argue against AI tools. I build with them every day and I help businesses adopt them. I am writing it because the industry is currently measuring the speed of AI-assisted work and not its cost, and a debt you don't measure is a debt you don't manage.
+
+## A short definition
+
+The term was introduced by Jason Gorman in September 2025, in a post titled ["Comprehension debt: the ticking time bomb of LLM-generated code"](https://codemanship.wordpress.com/2025/09/30/comprehension-debt-the-ticking-time-bomb-of-llm-generated-code/). His framing is practical: comprehension debt is the extra time it takes to understand code before you can change it without breaking it. When a team produces code faster than it understands it, that extra time piles up.
+
+Addy Osmani made the idea widely known in early 2026 with an essay later republished by [O'Reilly Radar](https://www.oreilly.com/radar/comprehension-debt-the-hidden-cost-of-ai-generated-code/), defining it as the gap between how much code exists and how much of it any human understands. Margaret-Anne Storey, a software engineering professor at the University of Victoria, uses the closely related term [cognitive debt](https://margaretstorey.com/blog/2026/02/09/cognitive-debt/): debt that lives in the minds of the developers rather than in the code.
+
+<Callout title="Comprehension debt in one sentence">
+Code your team has shipped but could not confidently explain, change or debug without the tool that wrote it.
+</Callout>
+
+## The idea is older than AI
+
+None of this is new in principle, and that is part of why I take it seriously.
+
+In 1985 the computer scientist Peter Naur wrote an essay called ["Programming as Theory Building"](https://pages.cs.wisc.edu/~remzi/Naur.pdf). His argument was that a program is not really its source code. It is a theory held in the heads of the people who built it: what the program is for, why each part is shaped the way it is, and how it can be changed without breaking its purpose. The code is only a written trace of that theory. When the team that holds the theory leaves, Naur said, the program effectively dies, even if the code keeps running. Anyone who later tries to modify it without the theory will make changes that fit badly.
+
+Two years earlier, the psychologist Lisanne Bainbridge had published ["Ironies of Automation"](https://doi.org/10.1016/0005-1098(83)90046-8), a short paper about industrial control rooms that is still cited in aviation and process safety. Her point was that automating the routine work leaves the human operator with the hardest job: stepping in when the automation fails. But an operator who only monitors gets little practice, so their skills and their understanding of the system fade exactly when they are most needed.
+
+Put the two together and you have the shape of comprehension debt. AI can now produce the written trace without anyone forming the theory. And the more reliably it does so, the less practice the humans get at forming it.
+
+## What the evidence says so far
+
+The research is young. Most studies are small, and some are self-reported. But they point in the same direction, and a few of them are well designed.
+
+<Stats title="Four findings worth knowing" caption="Small samples and short time frames in most studies. Read them as consistent warning signs, not as final measurements.">
+  <Stat value="17 points" label="lower quiz score (50 % vs 67 %) for developers who learned a new library with AI help, with no significant time saved" source="Anthropic, RCT with 52 engineers, 2026" href="https://www.anthropic.com/research/AI-assistance-coding-skills" />
+  <Stat value="19 %" label="slower task completion for experienced open-source developers using AI, who still believed it had made them 20 % faster" source="METR, RCT with 16 developers, 2025" href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" />
+  <Stat value="28.4 % → 22.4 %" label="adenoma detection rate of endoscopists working without AI, before and after months of working with it" source="Lancet Gastroenterology & Hepatology, 2025" href="https://doi.org/10.1016/S2468-1253(25)00133-5" />
+  <Stat value="6.6 %" label="of developers who would trust AI output for important decisions" source="Stack Overflow Developer Survey 2026, via The Register" href="https://theregister.com/software/2026/10/10/stack-overflow-survey-finds-devs-hooked-on-ai-but-not-totally-sold-on-its-judgment/5301662" />
+</Stats>
+
+### Learning with AI: faster to finish, slower to understand
+
+The clearest study so far comes from Anthropic itself. In a [randomised controlled trial published in January 2026](https://www.anthropic.com/research/AI-assistance-coding-skills), 52 mostly junior engineers learned Trio, a Python library none of them knew, by building two small features. Half had an AI assistant, half coded by hand. Afterwards everyone took a quiz on the concepts they had just used.
+
+The AI group finished about two minutes faster, a difference too small to be statistically meaningful. They scored 50 % on the quiz against 67 % for the hand-coders. The biggest gap was on debugging questions, which is precisely the skill you need when AI-written code fails.
+
+The more interesting result is in the detail. How people used the assistant mattered more than whether they used it.
+
+<Bars title="Quiz score by how participants used the AI assistant" unit=" %" caption="Average quiz score per interaction pattern. Very small groups (2 to 7 people each), so read this as a pattern, not a precise ranking. The hand-coding control group averaged 67 %." source="Anthropic, How AI assistance impacts the formation of coding skills" href="https://www.anthropic.com/research/AI-assistance-coding-skills" data={[
+  { label: "Generated code, then asked questions to understand it", value: 86 },
+  { label: "Asked for code together with explanations", value: 68 },
+  { label: "Asked only conceptual questions, fixed errors alone", value: 65 },
+  { label: "Delegated all the code to the AI", value: 39, highlight: true },
+  { label: "Started asking, then gradually delegated everything", value: 35, highlight: true },
+  { label: "Used the AI to debug and verify instead of to understand", value: 24, highlight: true }
+]} />
+
+The three low-scoring patterns have something in common: the AI did the thinking and the person did the accepting. The three high-scoring patterns kept the person in the loop of understanding, even when the AI wrote most of the code. The authors put it plainly: cognitive effort, "and even getting painfully stuck", is likely part of how mastery forms.
+
+### The perception gap
+
+A [2025 trial by the research group METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) gave 16 experienced open-source maintainers 246 real tasks on codebases they knew well, randomly allowing or forbidding AI tools. With AI, they took 19 % longer. Before the study they had predicted a 24 % speed-up, and afterwards they still estimated AI had saved them 20 %.
+
+This study is small and was run with early-2025 tools, and METR itself cautions against reading it as "AI makes developers slower". I cite it for a different reason. It shows that people are poor judges of what AI is doing to their work. If developers cannot feel a 19 % slowdown, they are unlikely to feel their understanding of a codebase thinning out either.
+
+### Skills fade outside software too
+
+The most striking evidence comes from medicine. A [multicentre study in Poland](https://doi.org/10.1016/S2468-1253(25)00133-5), published in The Lancet Gastroenterology & Hepatology in 2025, looked at experienced endoscopists who started using an AI system that highlights possible polyps during colonoscopy. When the same doctors later performed colonoscopies without the AI, their detection rate had dropped from 28.4 % to 22.4 %. The study is observational, so other factors may play a part. But it is a measured drop in a real-world skill, in experienced professionals, within months.
+
+Similar signals show up in knowledge work generally. In a [survey of 319 knowledge workers](https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf) by Microsoft Research and Carnegie Mellon, higher confidence in AI went with less critical thinking, and higher confidence in one's own skills went with more. And an [MIT Media Lab study](https://www.media.mit.edu/publications/your-brain-on-chatgpt/) that measured brain activity while students wrote essays found the weakest neural engagement and the lowest sense of ownership in the group using ChatGPT. Its authors called the effect "cognitive debt". It was released as a preprint with a small sample of students, so it is a signal rather than proof, but it fits the pattern.
+
+## Why it is worse than technical debt
+
+Technical debt is a decent metaphor, and teams have learned to live with it. Comprehension debt behaves differently in three ways that matter.
+
+<Split title="Technical debt versus comprehension debt" leftTitle="Technical debt" rightTitle="Comprehension debt" left={[
+  "Lives in the code",
+  "You can see it: duplication, tangled modules, slow builds",
+  "Creates friction every day, so it gets noticed",
+  "Someone usually knows where it is and why it was taken on",
+  "Paid down by refactoring"
+]} right={[
+  "Lives in people's heads, or in the gap where understanding should be",
+  "Invisible: the code can be clean and well tested",
+  "Creates false confidence until something breaks",
+  "Often nobody decided to take it on",
+  "Paid down only by people re-learning the system"
+]} />
+
+**It hides behind good signals.** Technical debt makes itself felt. Comprehension debt does the opposite: AI-written code is often tidier and better tested than what a tired human would write. A recent [review of 76 practitioner reports](https://arxiv.org/abs/2610.37888), co-authored by Storey, describes cognitive debt as something that can "accumulate unnoticed behind working code and passing tests". Velocity, pull request counts and coverage all look healthy right up to the moment they don't.
+
+**It is taken on by accident.** Teams take on technical debt with a reason: a deadline, a prototype that became a product. Comprehension debt usually has no such moment. It accumulates one approved pull request at a time, each one reasonable on its own.
+
+**It comes due at the worst time.** You pay comprehension debt when something unexpected happens: an outage at night, a security issue, a customer with an edge case, a change in regulation, or the AI tool itself going in circles on a bug it cannot fix. These are exactly the moments when you need someone who understands the system, and there is no time to learn it.
+
+## How it comes due
+
+Storey tells the story of a student team she taught. They moved fast and shipped features with ease. By week seven they could no longer make simple changes without breaking something else. They first blamed messy code, but the real problem was that nobody could explain why the system was designed the way it was. Their shared understanding, she writes, "had fragmented or disappeared entirely".
+
+A [study of 207 students at Karlstad University](https://arxiv.org/abs/2604.13277), based on 621 diary entries over an eight-week project, found the same mechanisms in more detail. Students committed AI code they did not understand and paid for it when they had to change it. Some could not spot AI mistakes because they lacked the knowledge to check them, so errors surfaced later at runtime. One student described the assistant as having "become a crutch". The study also found the antidote: students who used AI to explain code, and who rewrote generated code until they understood it, did not fall into the same trap.
+
+In companies, the bill tends to arrive in a few familiar forms:
+
+- **The one-person system.** Only one engineer can safely touch a part of the codebase, and on closer inspection even they are mostly re-prompting rather than reasoning.
+- **The doom loop.** The assistant cannot fix a bug in code it wrote, and no human can step in because nobody built the mental model.
+- **The scary change.** A small business requirement takes weeks, because no one can predict what else a change will affect.
+- **The onboarding wall.** New hires cannot learn the system from the people who built it, because those people never fully learned it either.
+
+## What to do about it
+
+The answer is not to stop using AI. The Anthropic data shows the same tool can produce scores above the hand-coding group or far below it, depending on how it is used. The problem is the habit, not the tool.
+
+A few practices have solid support from both research and experience:
+
+<Checklist title="Practices that keep understanding in step with output" items={[
+  "One person can explain every change before it merges, without the tool open",
+  "Pull requests stay small enough to actually be reviewed: the unit of review is the unit of understanding",
+  "Decision records note why something was built this way, not only what changed",
+  "Use AI to explain and question code, not only to generate it",
+  "Developers regularly fix bugs and make changes by hand in the systems they own",
+  "Teams walk through critical parts of the system together a few times a year"
+]} />
+
+I go into these in practical detail, including how to spot the warning signs early and what this means for teams outside software, in the companion piece: [How to use AI without losing the ability to do the work](/posts/use-ai-without-losing-skills).
+
+## The voice of reason
+
+The debate about AI and work tends to split into two camps. One says AI will replace the need to understand anything. The other says AI rots our brains and should be kept out. Neither matches the evidence.
+
+What the evidence says is narrower and more useful. AI can produce work faster than people can understand it. When people accept that work without understanding it, they lose skills they will need later, and they usually don't notice it happening. When they use the same tools to question, explain and check, they can keep their skills and sometimes even learn faster.
+
+I wrote about [the loss of depth in software engineering](/posts/downfall-of-modern-devs-and-academia) back in 2023, before most teams had coding agents. The tools have changed a lot since then. The principle hasn't: someone has to understand the system, or it slowly stops being yours.
+
+If your team ships a lot of AI-written code and you want an outside view of where understanding has thinned out, [tell me about your setup](/contact?intent=improve). I'm happy to look at it with you.
+
+## Frequently asked questions
+
+### Who coined the term comprehension debt?
+
+Jason Gorman introduced it on his Codemanship blog in September 2025. Addy Osmani popularised it in 2026. Margaret-Anne Storey's "cognitive debt" describes the same problem from the team's perspective.
+
+### Is comprehension debt the same as technical debt?
+
+No. Technical debt lives in the code and shows itself through friction. Comprehension debt lives in the missing understanding of the people responsible for the code, and it often hides behind clean code and passing tests.
+
+### Does AI always cause comprehension debt?
+
+No. In Anthropic's trial, developers who asked the AI to explain code, or who only asked conceptual questions, scored as well as or better than those coding by hand. The debt comes from delegating the thinking, not from using the tool.
+
+### How do you measure comprehension debt?
+
+There is no standard metric yet, and researchers list it as an open problem. Useful proxies are how many people can safely change each part of the system, how long small changes take compared with their size, and whether engineers can explain a change without the AI tool open.
