@@ -1,0 +1,143 @@
+---
+id: "use-ai-without-losing-skills"
+title: "How to Use AI Without Losing the Ability to Do the Work"
+authorName: "Josip Ledić"
+date: "2026-12-31"
+tags: ["Comprehension debt", "AI adoption", "Skills", "Cognitive debt"]
+description: "AI can do the work faster than your team can understand it. Warning signs of comprehension debt, six habits that prevent it, and a 30-day plan for developers and business teams alike."
+excerpt: "AI can do the work faster than your team can understand it. Warning signs of comprehension debt, six habits that prevent it, and a 30-day plan for developers and business teams alike."
+---
+
+The fastest way to lose a skill is to stop using it while still being responsible for the result. That is the position AI puts a lot of people in right now. The assistant writes the code, drafts the quote, categorises the receipts, answers the customer. The person signs it off. Months later something goes wrong that the assistant can't handle, and the person who signs things off discovers they can no longer do the work it replaced.
+
+In [Comprehension debt: the hidden cost of AI-written code](/posts/comprehension-debt) I went through the research behind this: the gap between how much work a team produces and how much of it anyone understands. This post is the practical follow-up. How do you notice the debt building, and what do you do to keep understanding in step with output, without giving up the speed?
+
+It applies to developers first, because software is where the problem has been studied most. But I see the same pattern in every business I help with automation, so the second half is for everyone else.
+
+## The rule underneath everything
+
+Here is the principle I work from, and the one the rest of this post unpacks:
+
+<Callout title="Automate the work, not the understanding">
+Let AI do the typing, the drafting and the searching. Keep a person who can explain the result, check it, and do it by hand when the tool fails.
+</Callout>
+
+This is not nostalgia. The best evidence we have says the same tool can make people sharper or duller depending on how they use it. In [Anthropic's 2026 trial](https://www.anthropic.com/research/AI-assistance-coding-skills), developers who let the AI write code and then asked it questions until they understood the result scored 86 % on a comprehension quiz. Developers who simply delegated scored 39 %, and those who mainly used it to debug for them scored 24 %. Same assistant, same task, same time limit.
+
+## Where comprehension debt builds up
+
+It builds up wherever three things meet: AI is doing a lot of the work, the work matters, and the people responsible for it understand it less than they used to.
+
+<Matrix title="Where comprehension debt builds up" caption="The top-left corner is the problem: lots of AI output that nobody on the team could reproduce or check. The goal is to move work to the right, not down." xLabel="How well the team understands the work" yLabel="How much of the work AI does" quadrants={[
+  { title: "Comprehension debt", text: "AI does most of it and nobody could confidently check, change or redo it. Looks efficient until something breaks.", highlight: true },
+  { title: "Real leverage", text: "AI does most of it and the team understands it well enough to spot mistakes and take over. This is where you want to be.", highlight: true },
+  { title: "Learning zone", text: "Little AI and little understanding yet: new hires, new systems. A good place to use AI as a tutor, not a ghostwriter." },
+  { title: "Manual and safe", text: "Understood and done by hand. Often a good candidate for careful automation." }
+]} />
+
+In software, the top-left corner is the codebase nobody can change confidently. In a business it looks like:
+
+- **Pricing and quotes** that an AI drafts from old jobs, where nobody remembers how the margins were calculated in the first place.
+- **Bookkeeping categories** suggested by a tool and accepted for a year, until the tax adviser asks why a cost was booked the way it was.
+- **Customer replies** drafted by AI, which slowly drift away from what the company actually offers, because nobody reads them closely any more.
+- **Automations** connecting the shop, the CRM and the invoicing tool, built in an afternoon with AI help, which nobody can repair when one of the systems changes.
+- **Contracts and policies** generated from templates, which nobody in the company could explain to a customer clause by clause.
+
+None of these are failures of the AI. They are failures of the handover between the AI and the people who stay responsible.
+
+## Warning signs
+
+Comprehension debt is hard to see because the output keeps looking good. These are the signs I look for, in teams of developers and non-developers alike:
+
+<Checklist title="Signs your team is building comprehension debt" items={[
+  "People hesitate to change something small because they can't predict what else it affects",
+  "Only one person can safely touch a system, and they mostly re-prompt rather than reason about it",
+  "Answers to 'why is it done this way?' start with 'the AI suggested it'",
+  "When the AI tool can't fix a problem, the problem stays unfixed",
+  "Small changes take longer than they did a year ago, even though output volume is up",
+  "New colleagues can't learn the work from the people doing it",
+  "Nobody has done the task by hand in months, and nobody is sure they still could"
+]} />
+
+If three or more of these sound familiar, the debt is already there. That is not a reason to panic. It is a reason to start paying it down before an outage, an audit or a resignation forces the issue.
+
+## Six habits that keep understanding in step
+
+These are drawn from the research and from what works in practice. None of them needs a new tool, and most cost minutes, not days.
+
+### 1. The explain-back rule
+
+Before anything AI-made goes out, one person must be able to explain it without the tool open: what it does, why it is done this way, and what would break if it were wrong. Margaret-Anne Storey, who has [studied cognitive debt in software teams](https://margaretstorey.com/blog/2026/02/09/cognitive-debt/), recommends requiring at least one human to fully understand every AI-generated change before it ships. Practitioners call this a comprehension gate.
+
+For a developer, that means being able to walk a reviewer through the pull request. For an office team, it means the person sending a quote can say where every number came from.
+
+### 2. Keep the reasons, not just the results
+
+AI produces results. It does not keep reasons. Write down why a decision was made, in one or two sentences, in the place where people will look later: the pull request, the ticket, a note next to the price list, a comment in the automation. Peter Naur argued in 1985 that a program is really the theory in its builders' heads. The reasons are the part of that theory you can save before it walks out of the door.
+
+### 3. Keep batches small enough to understand
+
+It is easy to accept a 2,000-line change or a 40-email batch of AI drafts because reading it all properly is exhausting. So people skim and approve. Make the units smaller: shorter pull requests, fewer drafts per review session, one automation step at a time. The unit of review is the unit of understanding.
+
+### 4. Ask before you delegate
+
+The single biggest difference in the Anthropic study was between people who asked the AI to explain things and people who asked it to just do things. Make asking a habit. Before accepting code, ask the assistant to explain the approach and the alternatives it rejected. Before sending a draft, ask why it chose that wording. Most AI tools now also offer learning or explanation modes. Use them for work you will be responsible for later.
+
+### 5. Practise by hand on purpose
+
+Aviation learned this the hard way. In 2013 the US Federal Aviation Administration issued a [safety alert](https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO13002.pdf) encouraging airlines to give pilots more manual flying, after its data showed an increase in manual handling errors. The insight goes back to Lisanne Bainbridge's 1983 paper ["Ironies of Automation"](https://doi.org/10.1016/0005-1098(83)90046-8): the more the automation does, the less practice people get at the very moments when they must take over.
+
+Build that practice into the week. Developers fix some bugs and write some features without the assistant, in the systems they own. The person who approves AI-categorised bookings does a month by hand once a year. Whoever looks after the automations rebuilds one from scratch on paper. A [study of endoscopists](https://doi.org/10.1016/S2468-1253(25)00133-5) found their unaided detection rate dropped from 28.4 % to 22.4 % within months of working with AI. Skills fade quickly when the tool is always on.
+
+### 6. Never let knowledge sit with one person
+
+Comprehension debt is most dangerous when the little understanding that remains sits in one head. Rotate who reviews what. Pair a second person on every critical system or process. A few times a year, walk the team through how the important parts actually work. Storey suggests pairing, refactoring and regular knowledge-sharing sessions as ways to rebuild shared understanding once it has faded.
+
+## How to measure it, roughly
+
+There is no standard metric yet, and researchers list it as an open problem. A [2026 review of 76 practitioner reports](https://arxiv.org/abs/2610.37888) mostly suggests indirect signals. These are the three I find useful, because they are cheap to track:
+
+| Signal | How to check | What a healthy answer looks like |
+| --- | --- | --- |
+| People per system | For each important system or process, count who could safely change it without AI | At least two for anything that matters |
+| Change effort | Compare how long small, routine changes take now with a year ago | Flat or falling, not rising while output grows |
+| Explain-back rate | In reviews, how often can the author explain the change without the tool open? | Nearly always |
+
+## A 30-day plan
+
+You don't need a programme or a policy document to start. This is enough for a small team:
+
+<Timeline title="Paying down comprehension debt in 30 days" caption="Works for a development team, an office team or a mixed one. Keep using AI the whole time.">
+<Phase when="Week 1" title="Map it">List your important systems and processes. For each, write who could change or redo it without AI. Circle the ones with one name or none.</Phase>
+<Phase when="Week 2" title="Gate it">Introduce the explain-back rule for anything AI-made that leaves the team: code, quotes, customer replies, bookings.</Phase>
+<Phase when="Week 3" title="Practise it">Each person does one real task in a circled area by hand, then explains it to a colleague. Write down the reasons you rediscover.</Phase>
+<Phase when="Week 4" title="Spread it">Pair a second person on every circled area. Set a recurring date for a short walkthrough and a by-hand practice task.</Phase>
+</Timeline>
+
+After a month you will know where the risk sits, you will have stopped adding to it, and you will have started paying it back. All without slowing down the parts where AI is genuinely helping.
+
+## How I handle this when I automate for clients
+
+Most of my work is helping small businesses automate manual work with AI. Comprehension debt is the part of that work I take most seriously, because a business that saves ten hours a week and then can't operate when the tool breaks has made a bad deal.
+
+So every project I deliver comes with three things. A written explanation of what the automation does and why, in plain language. A handover session where the people who own the process explain it back to me. And a manual fallback that someone on the team has actually practised. The automation should make your team faster, not make them strangers to their own work.
+
+If you are adopting AI in your business and want to do it without building this kind of debt, [tell me what you're automating](/contact?intent=improve). I'll tell you honestly where AI will help and where you should keep a person firmly in charge.
+
+## Frequently asked questions
+
+### Does using AI make people worse at their jobs?
+
+Not necessarily. The research shows it depends on how it is used. Delegating the thinking erodes skills. Using AI to explain, question and check can keep them sharp, and in some cases helps people learn faster.
+
+### Should junior staff avoid AI tools?
+
+No, but they should use them differently. Juniors are building the understanding that seniors rely on, so they benefit most from asking AI to explain rather than to produce. Set them tasks where they must explain the result back.
+
+### Isn't this just the calculator argument again?
+
+Partly. We accepted calculators because arithmetic is rarely the part of the job that needs judgment. AI is different because it now does the reasoning parts of the work too: design, diagnosis, wording, pricing. Those are exactly the skills you need when something goes wrong.
+
+### What is the difference between comprehension debt and cognitive debt?
+
+They describe the same problem. Comprehension debt, a term from software engineering, focuses on the gap between output and understanding. Cognitive debt, used by Margaret-Anne Storey and an MIT Media Lab study, focuses on the understanding missing from people's minds and teams.
